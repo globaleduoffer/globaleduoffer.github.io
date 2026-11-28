@@ -1,7 +1,6 @@
 /* Qatar-only extensions to the published Editorial V2 system. */
 .ga-qatar-legalization-v2 .ed-heading{padding-bottom:20px;margin-bottom:28px}
 .ga-qatar-legalization-v2 .ed-meta .article-meta{color:inherit;font-weight:400}
-.ga-qatar-legalization-v2 .qatar-breadcrumb{font-size:14px;color:#617589;margin-bottom:20px}
 .ga-qatar-legalization-v2 .ed-figure img{width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;object-position:center}
 .ga-qatar-legalization-v2 .qatar-quick{background:#edf6ff;border-left:3px solid #1682d0;padding:23px 27px;border-radius:0 8px 8px 0}
 .ga-qatar-legalization-v2 .qatar-quick>h2{margin-top:0}
@@ -36,3 +35,5 @@
 @media(max-width:767px){.ga-qatar-legalization-v2 .ed-final .qatar-cta-secondary{flex-direction:column;align-items:flex-start;gap:4px;margin-top:22px}.ga-qatar-legalization-v2 .ed-final .qatar-cta-secondary-link{font-size:14px;min-height:44px}}
 @media(max-width:575.98px){.ga-qatar-legalization-v2 .qatar-check-items{grid-template-columns:1fr}.ga-qatar-legalization-v2 .qatar-tool,.ga-qatar-legalization-v2 .qatar-quick{padding:21px}.ga-qatar-legalization-v2 .ed-final .hero-actions .btn{white-space:normal;min-width:0;text-align:center;overflow-wrap:break-word}.ga-qatar-legalization-v2 .qatar-actions{align-items:stretch;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.ga-qatar-legalization-v2 *{transition:none;scroll-behavior:auto}}
+
+
