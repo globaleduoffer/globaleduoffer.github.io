@@ -90,3 +90,18 @@
 @media(max-width:991.98px){.chsi-extension-v2 .ed-layout{grid-template-columns:1fr;max-width:850px}.chsi-extension-v2 .ed-sidebar{display:none}.chsi-extension-v2 .ed-mobile-toc{display:block}.chsi-extension-v2 .ed-mobile-toc ol{margin-bottom:0}.chsi-extension-v2 .ed-mobile-toc li{margin-bottom:9px}}
 @media(max-width:575.98px){.chsi-extension-v2 .chsi-fields,.chsi-extension-v2 .chsi-resource-grid{grid-template-columns:1fr}.chsi-extension-v2 .chsi-checker{padding:21px}.chsi-extension-v2 .chsi-quick{padding:21px}.chsi-extension-v2 .chsi-quick h2{font-size:22px}.chsi-extension-v2 .chsi-actions{flex-direction:column}.chsi-extension-v2 .chsi-actions>*{width:100%}.chsi-extension-v2 .chsi-final{padding:24px}.chsi-extension-v2 .process-steps>li{padding:46px 18px 19px}.chsi-extension-v2 .process-steps>li::before{left:18px;top:17px}.chsi-extension-v2 .chsi-resource-card{padding:21px}}
 @media(prefers-reduced-motion:reduce){.chsi-extension-v2 *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Phase0.2: mutually exclusive local content boundaries; never move/hide the public link. */
+body:has(>main.chsi-extension-v2) [data-p02-mode="pad"][data-p02-active]{padding-inline-end:var(--p02-end,0px);min-inline-size:0;overflow-wrap:break-word}
+body:has(>main.chsi-extension-v2) [data-p02-mode="margin"][data-p02-active]{margin-inline-end:var(--p02-end,0px);max-inline-size:min(var(--p02-native-max,100%),calc(100% - var(--p02-extra,0px)));min-inline-size:0;overflow-wrap:break-word}
+body:has(>main.chsi-extension-v2) [data-p02-active] :is(button,input,select,textarea,a){max-inline-size:100%;min-inline-size:0}
+body:has(>main.chsi-extension-v2) [data-p02-active] :is(button,a.btn,a[class*="button"],a.ed-review-link){white-space:normal;overflow-wrap:break-word}
+body:has(>main.chsi-extension-v2) [data-p02-active] > *{min-inline-size:0}
+body:has(>main.chsi-extension-v2) [data-p02-active] .hero-actions .btn{white-space:normal!important;min-inline-size:0!important;max-inline-size:100%}
+body:has(>main.chsi-extension-v2) .ga-footer > .ga-footer-shell[data-p02-active]{padding-inline-end:var(--p02-end,0px)!important}
+body:has(>main.chsi-extension-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-top,.ga-footer-brand,.ga-footer-columns,.ga-footer-column){min-width:0}
+body:has(>main.chsi-extension-v2) .ga-footer-shell[data-p02-active] .ga-footer-column a{white-space:normal;overflow-wrap:break-word}
+body:has(>main.chsi-extension-v2) .ed-sidebar nav[data-p02-toc]{max-height:var(--p02-toc-height,38vh);overflow-y:auto}
+body:has(>main.chsi-extension-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-logo,.ga-footer-review-preview){max-width:100%;min-width:0}
+body:has(>main.chsi-extension-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-logo img,.ga-footer-review-star-strip){max-width:100%;height:auto;object-fit:contain}
+body:has(>main.chsi-extension-v2) .ga-footer-shell[data-p02-active] .ga-footer-review-row{flex-wrap:wrap;row-gap:8px;min-width:0}
