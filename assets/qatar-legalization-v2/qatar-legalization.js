@@ -74,18 +74,79 @@ if(tool&&wa&&feedback&&selects.every(Boolean)&&reqs.length){
  }
  $('#review-copy')?.addEventListener('click',()=>{const r=update();copyText(message()+'\n\nPreliminary guidance only:\n'+['route','preparation','jurisdiction','additional','next'].map(k=>r[k]).join('\n\n'),feedback)});
  $('#review-reset')?.addEventListener('click',()=>{selects.forEach(s=>s.value='');reqs.forEach(b=>b.checked=false);update();feedback.textContent='Review selections reset';const a=feedback.parentNode.querySelector('.qatar-copy-fallback');if(a)a.remove()});
- let nextOpenAt=0;
- wa.addEventListener('click',e=>{
-  e.preventDefault();const now=Date.now();if(now<nextOpenAt){feedback.textContent='Please wait a moment before opening another enquiry.';return}nextOpenAt=now+800;
+ const handledReviewEvents=new WeakSet();
+ function onReviewWhatsApp(e){
+  if((e.type==='click'&&e.button!==0)||(e.type==='auxclick'&&e.button!==1)||handledReviewEvents.has(e))return;
+  handledReviewEvents.add(e);
+  // Custom review navigation intentionally replaces this anchor's fixed fallback URL.
+  e.preventDefault();e.stopImmediatePropagation();
   // The DOM href stays a constant base URL: selections/text never reach link analytics.
   const url='https://wa.me/8617620130150?text='+encodeURIComponent(message());
   if(typeof window.trackGAEvent==='function')window.trackGAEvent('whatsapp_click',{event_category:'engagement',event_label:'qatar_legalization_review_tool'});
   try{window.open(url,'_blank','noopener,noreferrer');feedback.textContent='A WhatsApp window was requested. If it did not open, wait a moment and try again.'}catch{feedback.textContent='WhatsApp could not be opened. Please use another contact option.'}
- });
+ }
+ wa.addEventListener('click',onReviewWhatsApp);wa.addEventListener('auxclick',onReviewWhatsApp);
 }
+// Own static WhatsApp conversion events without cancelling native navigation.
+// Existing inline handlers would otherwise double-count; capture is restricted to this URL.
+const handledStaticEvents=new WeakSet();
+function onStaticWhatsApp(e){
+ if((e.type==='click'&&e.button!==0)||(e.type==='auxclick'&&e.button!==1)||handledStaticEvents.has(e))return;
+ const t=e.target instanceof Element?e.target:null,a=t&&t.closest('a[href]');if(!a||a===wa)return;
+ let u;try{u=new URL(a.href,location.href)}catch(_){return}
+ if(u.origin!=='https://wa.me'||u.pathname!=='/8617620130150')return;
+ handledStaticEvents.add(e);e.stopImmediatePropagation();
+ const authored=(a.getAttribute('onclick')||'').match(/event_label\s*:\s*['"]([^'"]+)['"]/);
+ const label=authored?authored[1]:a.closest('.wa-float')?'qatar_floating_whatsapp':a.closest('footer')?'qatar_footer_whatsapp':'qatar_content_whatsapp';
+ if(typeof window.trackGAEvent==='function')window.trackGAEvent('whatsapp_click',{event_category:'engagement',event_label:label,link_url:'https://wa.me/8617620130150'});
+ else if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',{event_category:'engagement',event_label:label,link_url:'https://wa.me/8617620130150'});
+}
+document.addEventListener('click',onStaticWhatsApp,true);document.addEventListener('auxclick',onStaticWhatsApp,true);
 if('IntersectionObserver'in window){
  const links=all('.ed-toc a,.ed-mobile-toc a'),seen=new Set();
  const io=new IntersectionObserver(es=>{const hit=es.find(e=>e.isIntersecting);if(!hit)return;links.forEach(a=>{if(a.hash==='#'+hit.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})},{rootMargin:'-10% 0px -65% 0px'});
  links.forEach(a=>{const h=document.getElementById(a.hash.slice(1));if(h&&!seen.has(h)){seen.add(h);io.observe(h)}});
 }
 })();
+
+/* Phase0.2: Contact observes once; native navigation is never delayed for analytics. */
+(function(){const handled=new WeakSet();function onContact(e){if((e.type==='click'&&e.button!==0)||(e.type==='auxclick'&&e.button!==1)||handled.has(e))return;const t=e.target instanceof Element?e.target:null,a=t&&t.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(_){return}if(![location.origin,'https://globalattest.com'].includes(u.origin)||u.pathname!=='/contact-en.html')return;handled.add(e);e.stopImmediatePropagation();const authored=(a.getAttribute('onclick')||'').match(/event_label\s*:\s*['"]([^'"]+)['"]/);const label=authored?authored[1]:'qatar_legalization_'+(a.closest('.navbar')?'header':a.closest('footer')?'footer':'content')+'_contact';if(typeof window.trackGAEvent==='function')window.trackGAEvent('contact_click',{event_category:'engagement',event_label:label,link_url:'/contact-en.html'});else if(typeof window.gtag==='function')window.gtag('event','contact_click',{event_category:'engagement',event_label:label,link_url:'/contact-en.html'})}document.addEventListener('click',onContact,true);document.addEventListener('auxclick',onContact,true)})();
+
+/* Phase0.2: page-local safe content boundaries. The public floating link is read only. */
+(function(){'use strict';function init(){
+ const root=document.querySelector('main.ga-qatar-legalization-v2'),floating=document.querySelector('body>a.wa-float');if(!root||!floating||root.dataset.p02Ready)return;root.dataset.p02Ready='true';
+ const records=new Map();let frame=0,dirty=true,nativeTocHeight=0;
+ const panels='.chsi-checker,.tt-checker,.embassy-tool,.commercial-tool,.pcc-tool,.poa-tool,.qatar-tool,.chsi-final,.tt-final,.ed-final,.cg-final,.embassy-checklist,.ed-checklist';
+ const groups='.ed-meta,.chsi-resource-grid,.tt-resource-grid,.wes-source-grid,.ed-resource-grid,.embassy-resource-grid,.embassy-guide-grid,.cg-document-details,.cg-types,.cg-function-grid,.cg-route-notes,.wes-role-grid,.wes-service-grid,.hero-actions,.chsi-actions,.tt-actions,.embassy-actions,.embassy-final-actions,.qatar-actions,.pcc-cta-secondary,.poa-cta-secondary,.commercial-cta-secondary';
+ function add(e,mode){if(!e||records.has(e))return;for(const p of records.keys())if(p.contains(e))return;for(const[p]of records)if(e.contains(p)){p.removeAttribute('data-p02-mode');p.removeAttribute('data-p02-active');p.style.removeProperty('--p02-end');records.delete(p)}records.set(e,{mode,extra:0})}
+ function rebuild(){
+  for(const[e]of records)if(!e.isConnected){records.delete(e)}
+  const candidates=[...root.querySelectorAll(panels+','+groups+',.ed-sidebar,details,.article-table-wrap,.cg-table-wrap'),...document.querySelectorAll('.ga-footer-shell')];
+  candidates.sort((a,b)=>a===b?0:a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  for(const e of candidates)add(e,e.matches('.article-table-wrap,.cg-table-wrap')?'margin':'pad');
+  for(const e of root.querySelectorAll('p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,figcaption,form,fieldset'))add(e,e.matches('form,fieldset')?'pad':'margin');
+  // Whole anchors outside a protected content group retain their entire clickable border box.
+  for(const e of root.querySelectorAll('a[href],button,input,select,textarea,summary')){let protectedByParent=false;for(const p of records.keys())if(p!==e&&p.contains(e)){protectedByParent=true;break}if(protectedByParent)continue;const block=e.closest('p,h1,h2,h3,h4,h5,h6,li,label,dd,dt');add(block||e,'margin')}
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const p=node.parentElement;if(!node.textContent.trim()||!p||p.closest('script,style,noscript,.visually-hidden,[aria-hidden="true"]'))continue;let covered=false;for(const z of records.keys())if(z.contains(p)){covered=true;break}if(covered)continue;let b=p;while(b&&b!==root&&(['inline','inline-block','contents','inline-flex','inline-grid'].includes(getComputedStyle(b).display)||b.matches('span,strong,em,small,b,i,time')))b=b.parentElement;if(b&&b!==root&&!b.matches('.tt-article,.ed-article'))add(b,'pad')}
+  const mobile=document.querySelector('nav.navbar .navbar-collapse');if(mobile&&innerWidth<1200)add(mobile,'pad');else if(mobile&&records.has(mobile)){mobile.removeAttribute('data-p02-mode');mobile.style.removeProperty('--p02-end');records.delete(mobile)}
+  // Sample the original responsive CSS in one synchronous pass; no cumulative child insets.
+  for(const[e]of records)e.removeAttribute('data-p02-active');
+  const nav=root.querySelector('.ed-sidebar nav');if(nav){nav.removeAttribute('data-p02-toc');nativeTocHeight=nav.getBoundingClientRect().height}
+  for(const[e,r]of records){const s=getComputedStyle(e);r.padding=parseFloat(s.paddingRight)||0;r.margin=parseFloat(s.marginRight)||0;r.max=s.maxWidth==='none'?'100%':s.maxWidth;r.extra=0;e.style.setProperty('--p02-native-max',r.max);e.setAttribute('data-p02-mode',r.mode)}
+  dirty=false;
+ }
+ function measure(){frame=0;if(dirty)rebuild();const safe=floating.getBoundingClientRect().left-16;
+  for(const[e,r]of records){if(!e.getClientRects().length)continue;const box=e.getBoundingClientRect(),s=getComputedStyle(e);let value;
+   if(r.mode==='pad')r.extra=Math.max(0,box.right-(parseFloat(s.borderRightWidth)||0)-r.padding-safe);
+   else if(r.extra>0||box.right>safe){const p=e.parentElement,ps=getComputedStyle(p),pr=p.getBoundingClientRect();const naturalEnd=pr.right-(parseFloat(ps.paddingRight)||0)-(parseFloat(ps.borderRightWidth)||0);r.extra=Math.max(0,naturalEnd-r.margin-safe)}else r.extra=0;
+   value=(r.mode==='pad'?r.padding:r.margin)+r.extra;
+   const next=(Math.ceil(Math.max(0,value)*64)/64)+'px';if(e.style.getPropertyValue('--p02-end')!==next)e.style.setProperty('--p02-end',next);e.style.setProperty('--p02-extra',r.extra+'px');e.toggleAttribute('data-p02-active',r.extra>.01);
+  }
+  const side=root.querySelector('.ed-sidebar'),nav=side&&side.querySelector('nav');if(side&&nav&&side.getClientRects().length){nav.setAttribute('data-p02-toc','');const sticky=side.querySelector('.tt-sticky,.chsi-sticky,.ed-sticky')||side;const chrome=sticky.getBoundingClientRect().height-nav.getBoundingClientRect().height;const available=Math.max(80,Math.floor(innerHeight-24-16-chrome));nav.style.setProperty('--p02-toc-height',Math.min(nativeTocHeight||available,available)+'px')}
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(measure)}function invalidate(){dirty=true;schedule()}
+ measure();addEventListener('scroll',schedule,{passive:true});addEventListener('resize',invalidate,{passive:true});addEventListener('orientationchange',invalidate,{passive:true});addEventListener('load',invalidate,{once:true});
+ for(const name of['change','reset','submit','toggle','shown.bs.collapse','hidden.bs.collapse'])document.addEventListener(name,invalidate,true);
+ const observer=new MutationObserver(invalidate);observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
+ if(window.ResizeObserver){const ro=new ResizeObserver(schedule);ro.observe(root);ro.observe(floating)}if(document.fonts)document.fonts.ready.then(invalidate);
+ }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
