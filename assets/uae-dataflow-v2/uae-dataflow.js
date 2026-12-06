@@ -33,15 +33,15 @@
   form.addEventListener('submit',e=>{e.preventDefault();if(validate())render();});form.addEventListener('change',invalidate);root.querySelector('[data-uae-reset]').addEventListener('click',()=>{form.reset();invalidate();});
   function message(){return 'Hello Global Attest,\n\nI would like assistance with Chinese degree verification for use in the UAE.\n\n'+labels.map((label,i)=>label+': '+controls[i].selectedOptions[0].textContent).join('\n')+'\n\nCould you please advise on the possible next steps?\n\nThank you.';}
   // The dynamic message never enters an href, form payload, browser storage or analytics.
-  let lastWhatsApp=-Infinity;
-  function onWhatsApp(e){if(e.type==='auxclick'&&e.button!==1)return;const target=e.target instanceof Element?e.target:null;if(!target)return;const tool=target.closest('[data-uae-chat]'),link=target.closest('a[href]');let url;
+  const handledWhatsAppEvents=new WeakSet();
+  function onWhatsApp(e){if((e.type==='click'&&e.button!==0)||(e.type==='auxclick'&&e.button!==1)||handledWhatsAppEvents.has(e))return;const target=e.target instanceof Element?e.target:null;if(!target)return;const tool=target.closest('[data-uae-chat]'),link=target.closest('a[href]');let url;
    if(tool&&root.contains(tool)){e.preventDefault();e.stopImmediatePropagation();if(result.hidden||!validate())return;url='https://wa.me/8617620130150?text='+encodeURIComponent(message());}
    else if(link){try{const u=new URL(link.href,location.href);if(u.origin==='https://wa.me'&&u.pathname==='/8617620130150')url='https://wa.me/8617620130150';}catch(_){}}
-   if(!url)return;e.preventDefault();e.stopImmediatePropagation();const now=Date.now();if(now-lastWhatsApp<800)return;lastWhatsApp=now;
+   if(!url)return;handledWhatsAppEvents.add(e);e.stopImmediatePropagation();
    const locationLabel=tool?'checker':link.closest('.navbar')?'header':link.closest('footer')?'footer':link.closest('.wa-float')?'floating':link.closest('.uae-help')?'sidebar':'content';
    const params={event_category:'engagement',event_label:'uae_dataflow_'+locationLabel+'_whatsapp',link_url:'https://wa.me/8617620130150'};
    if(typeof window.trackGAEvent==='function')window.trackGAEvent('whatsapp_click',params);else if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',params);
-   window.open(url,'_blank','noopener');
+   if(tool)window.open(url,'_blank','noopener');
   }
   document.addEventListener('click',onWhatsApp,true);document.addEventListener('auxclick',onWhatsApp,true);
   // Observe Contact without canceling native navigation or scheduling a redirect.
