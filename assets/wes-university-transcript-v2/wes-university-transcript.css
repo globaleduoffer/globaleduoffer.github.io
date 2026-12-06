@@ -144,7 +144,7 @@
 .wes-university-transcript-page .tt-sticky{top:var(--wes-sticky-top,24px)}
 .wes-university-transcript-page .tt-toc nav{max-height:var(--wes-toc-height,42vh);min-height:0}
 .wes-university-transcript-page .tt-article>section{min-width:0}
-.wes-university-transcript-page .tt-actions{padding-inline-end:var(--wes-action-clearance,0px)}
+
 .wes-university-transcript-page .tt-help .tt-actions{padding:0}
 .wes-university-transcript-page .tt-result{padding:20px 16px}
 @media(max-width:991.98px){.wes-university-transcript-page .wes-role-grid{grid-template-columns:1fr}}
@@ -158,7 +158,7 @@
 }
 /* Keep the whole navigation / assistance rail outside the public floating hit area,
    including before sticky reaches its top and in short windows. */
-.wes-university-transcript-page .tt-sticky{padding-inline-end:var(--wes-sidebar-clearance,80px)}
+
 @media(min-width:992px) and (max-width:1099.98px){
 .wes-university-transcript-page .ed-layout{grid-template-columns:1fr;max-width:850px}
 .wes-university-transcript-page .ed-sidebar{display:none}
@@ -220,5 +220,20 @@
 /* Reuse the existing measured control clearance inside this new link grid.
    Medium-screen source padding is 20px versus the checker's 28px: reserve
    that 8px difference too. Mobile source padding already exceeds form padding. */
-@media(min-width:768px) and (max-width:1099.98px){.wes-university-transcript-page .wes-official-sources .wes-source-grid{padding-inline-end:calc(var(--wes-action-clearance,0px) + 8px)}}
-@media(max-width:767.98px){.wes-university-transcript-page .wes-official-sources .wes-source-grid{padding-inline-end:var(--wes-action-clearance,0px)}}
+
+
+
+/* Phase0.2: mutually exclusive local content boundaries; never move/hide the public link. */
+body:has(>main.wes-university-transcript-page) [data-p02-mode="pad"][data-p02-active]{padding-inline-end:var(--p02-end,0px);min-inline-size:0;overflow-wrap:break-word}
+body:has(>main.wes-university-transcript-page) [data-p02-mode="margin"][data-p02-active]{margin-inline-end:var(--p02-end,0px);max-inline-size:min(var(--p02-native-max,100%),calc(100% - var(--p02-extra,0px)));min-inline-size:0;overflow-wrap:break-word}
+body:has(>main.wes-university-transcript-page) [data-p02-active] :is(button,input,select,textarea,a){max-inline-size:100%;min-inline-size:0}
+body:has(>main.wes-university-transcript-page) [data-p02-active] :is(button,a.btn,a[class*="button"],a.ed-review-link){white-space:normal;overflow-wrap:break-word}
+body:has(>main.wes-university-transcript-page) [data-p02-active] > *{min-inline-size:0}
+body:has(>main.wes-university-transcript-page) [data-p02-active] .hero-actions .btn{white-space:normal!important;min-inline-size:0!important;max-inline-size:100%}
+body:has(>main.wes-university-transcript-page) .ga-footer > .ga-footer-shell[data-p02-active]{padding-inline-end:var(--p02-end,0px)!important}
+body:has(>main.wes-university-transcript-page) .ga-footer-shell[data-p02-active] :is(.ga-footer-top,.ga-footer-brand,.ga-footer-columns,.ga-footer-column){min-width:0}
+body:has(>main.wes-university-transcript-page) .ga-footer-shell[data-p02-active] .ga-footer-column a{white-space:normal;overflow-wrap:break-word}
+body:has(>main.wes-university-transcript-page) .ed-sidebar nav[data-p02-toc]{max-height:var(--p02-toc-height,38vh);overflow-y:auto}
+body:has(>main.wes-university-transcript-page) .ga-footer-shell[data-p02-active] :is(.ga-footer-logo,.ga-footer-review-preview){max-width:100%;min-width:0}
+body:has(>main.wes-university-transcript-page) .ga-footer-shell[data-p02-active] :is(.ga-footer-logo img,.ga-footer-review-star-strip){max-width:100%;height:auto;object-fit:contain}
+body:has(>main.wes-university-transcript-page) .ga-footer-shell[data-p02-active] .ga-footer-review-row{flex-wrap:wrap;row-gap:8px;min-width:0}
