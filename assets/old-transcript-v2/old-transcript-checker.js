@@ -35,11 +35,11 @@
   function render(){const v=state(),g=guidance(v);result.replaceChildren();const h=document.createElement('h3');h.textContent='Suggested Starting Route';const p=document.createElement('p');p.textContent=g.route;result.append(h,p);for(const [heading,items]of [['Documents to Prepare',g.documents],['Potential Record-Matching Issues',g.matching],['Recommended Next Steps',g.next],['Receiving Organization Requirements',g.recipient],['Important Notes',g.notes]]){const title=document.createElement('h4');title.textContent=heading;const ul=document.createElement('ul');for(const text of items){const li=document.createElement('li');li.textContent=text;ul.append(li);}result.append(title,ul);}const fine=document.createElement('p');fine.className='tt-small';fine.textContent=disclaimer;const actions=document.createElement('div');actions.className='tt-actions';const review=document.createElement('a');review.href='contact-en.html';review.className='tt-button tt-primary';review.textContent='Request a Transcript Case Review';const chat=document.createElement('button');chat.type='button';chat.className='tt-button tt-secondary';chat.setAttribute('data-tt-chat','');const icon=document.createElement('i');icon.className='fa-brands fa-whatsapp';icon.setAttribute('aria-hidden','true');chat.append(icon,document.createTextNode(' Chat on WhatsApp'));actions.append(review,chat);result.append(fine,actions);result.hidden=false;const key=names.map(n=>v[n]).join('|');if(key!==lastCompletionKey){track('old_transcript_checker_complete',{event_category:'engagement',event_label:'old_transcript_checker'});lastCompletionKey=key;}}
   form.addEventListener('submit',e=>{e.preventDefault();if(validate())render();});form.addEventListener('change',invalidate);root.querySelector('[data-tt-reset]').addEventListener('click',()=>{form.reset();invalidate();lastCompletionKey=null;});
   function message(){return 'Hello Global Attest, I would like assistance retrieving an old Chinese university transcript.\n\n'+labels.map((label,i)=>label+':\n'+controls[i].selectedOptions[0].textContent).join('\n\n')+'\n\nCould you please advise on the possible university or archive request route?\n\nThank you.';}
-  let lastWhatsApp=-Infinity;
-  function onWhatsApp(e){if(e.type==='auxclick'&&e.button!==1)return;const target=e.target instanceof Element?e.target:null;if(!target)return;const tool=target.closest('[data-tt-chat]'),link=target.closest('a[href]');let url;
+  const handledWhatsAppEvents=new WeakSet();
+  function onWhatsApp(e){if((e.type==='click'&&e.button!==0)||(e.type==='auxclick'&&e.button!==1)||handledWhatsAppEvents.has(e))return;const target=e.target instanceof Element?e.target:null;if(!target)return;const tool=target.closest('[data-tt-chat]'),link=target.closest('a[href]');let url;
    if(tool&&root.contains(tool)){e.preventDefault();e.stopImmediatePropagation();if(result.hidden||!validate())return;url='https://wa.me/8617620130150?text='+encodeURIComponent(message());}
    else if(link){try{const u=new URL(link.href,location.href);if(u.origin==='https://wa.me'&&u.pathname==='/8617620130150')url='https://wa.me/8617620130150';}catch(_){}}
-   if(!url)return;e.preventDefault();e.stopImmediatePropagation();const now=Date.now();if(now-lastWhatsApp<800)return;lastWhatsApp=now;const placement=tool?'checker':link.closest('.navbar')?'header':link.closest('footer')?'footer':link.closest('.wa-float')?'floating':link.closest('.tt-help')?'sidebar':'cta';track('whatsapp_click',{event_category:'engagement',event_label:'old_transcript_'+placement+'_whatsapp',link_url:'https://wa.me/8617620130150'});window.open(url,'_blank','noopener');
+   if(!url)return;handledWhatsAppEvents.add(e);e.stopImmediatePropagation();const placement=tool?'checker':link.closest('.navbar')?'header':link.closest('footer')?'footer':link.closest('.wa-float')?'floating':link.closest('.tt-help')?'sidebar':'cta';track('whatsapp_click',{event_category:'engagement',event_label:'old_transcript_'+placement+'_whatsapp',link_url:'https://wa.me/8617620130150'});if(tool)window.open(url,'_blank','noopener');
   }
   document.addEventListener('click',onWhatsApp,true);document.addEventListener('auxclick',onWhatsApp,true);
   function onContact(e){if(e.type==='auxclick'&&e.button!==1)return;const target=e.target instanceof Element?e.target:null,a=target&&target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href);}catch(_){return;}if(u.origin!==location.origin||u.pathname!=='/contact-en.html')return;const placement=a.closest('.navbar')?'header':a.closest('footer')?'footer':a.closest('.tt-help')?'sidebar':a.closest('.tt-result')?'checker':'cta';track('contact_click',{event_category:'engagement',event_label:'old_transcript_'+placement+'_contact',link_url:'/contact-en.html'});}
@@ -49,3 +49,42 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+
+/* Phase0.2: page-local safe content boundaries. The public floating link is read only. */
+(function(){'use strict';function init(){
+ const root=document.querySelector('main.old-transcript-v2'),floating=document.querySelector('body>a.wa-float');if(!root||!floating||root.dataset.p02Ready)return;root.dataset.p02Ready='true';
+ const records=new Map();let frame=0,dirty=true,nativeTocHeight=0;
+ const panels='.chsi-checker,.tt-checker,.embassy-tool,.commercial-tool,.pcc-tool,.poa-tool,.qatar-tool,.chsi-final,.tt-final,.ed-final,.cg-final,.embassy-checklist,.ed-checklist';
+ const groups='.ed-meta,.chsi-resource-grid,.tt-resource-grid,.wes-source-grid,.ed-resource-grid,.embassy-resource-grid,.embassy-guide-grid,.cg-document-details,.cg-types,.cg-function-grid,.cg-route-notes,.wes-role-grid,.wes-service-grid,.hero-actions,.chsi-actions,.tt-actions,.embassy-actions,.embassy-final-actions,.qatar-actions,.pcc-cta-secondary,.poa-cta-secondary,.commercial-cta-secondary';
+ function add(e,mode){if(!e||records.has(e))return;for(const p of records.keys())if(p.contains(e))return;for(const[p]of records)if(e.contains(p)){p.removeAttribute('data-p02-mode');p.removeAttribute('data-p02-active');p.style.removeProperty('--p02-end');records.delete(p)}records.set(e,{mode,extra:0})}
+ function rebuild(){
+  for(const[e]of records)if(!e.isConnected){records.delete(e)}
+  const candidates=[...root.querySelectorAll(panels+','+groups+',.ed-sidebar,details,.article-table-wrap,.cg-table-wrap'),...document.querySelectorAll('.ga-footer-shell')];
+  candidates.sort((a,b)=>a===b?0:a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  for(const e of candidates)add(e,e.matches('.article-table-wrap,.cg-table-wrap')?'margin':'pad');
+  for(const e of root.querySelectorAll('p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,figcaption,form,fieldset'))add(e,e.matches('form,fieldset')?'pad':'margin');
+  // Whole anchors outside a protected content group retain their entire clickable border box.
+  for(const e of root.querySelectorAll('a[href],button,input,select,textarea,summary')){let protectedByParent=false;for(const p of records.keys())if(p!==e&&p.contains(e)){protectedByParent=true;break}if(protectedByParent)continue;const block=e.closest('p,h1,h2,h3,h4,h5,h6,li,label,dd,dt');add(block||e,'margin')}
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const p=node.parentElement;if(!node.textContent.trim()||!p||p.closest('script,style,noscript,.visually-hidden,[aria-hidden="true"]'))continue;let covered=false;for(const z of records.keys())if(z.contains(p)){covered=true;break}if(covered)continue;let b=p;while(b&&b!==root&&(['inline','inline-block','contents','inline-flex','inline-grid'].includes(getComputedStyle(b).display)||b.matches('span,strong,em,small,b,i,time')))b=b.parentElement;if(b&&b!==root&&!b.matches('.tt-article,.ed-article'))add(b,'pad')}
+  const mobile=document.querySelector('nav.navbar .navbar-collapse');if(mobile&&innerWidth<1200)add(mobile,'pad');else if(mobile&&records.has(mobile)){mobile.removeAttribute('data-p02-mode');mobile.style.removeProperty('--p02-end');records.delete(mobile)}
+  // Sample the original responsive CSS in one synchronous pass; no cumulative child insets.
+  for(const[e]of records)e.removeAttribute('data-p02-active');
+  const nav=root.querySelector('.ed-sidebar nav');if(nav){nav.removeAttribute('data-p02-toc');nativeTocHeight=nav.getBoundingClientRect().height}
+  for(const[e,r]of records){const s=getComputedStyle(e);r.padding=parseFloat(s.paddingRight)||0;r.margin=parseFloat(s.marginRight)||0;r.max=s.maxWidth==='none'?'100%':s.maxWidth;r.extra=0;e.style.setProperty('--p02-native-max',r.max);e.setAttribute('data-p02-mode',r.mode)}
+  dirty=false;
+ }
+ function measure(){frame=0;if(dirty)rebuild();const safe=floating.getBoundingClientRect().left-16;
+  for(const[e,r]of records){if(!e.getClientRects().length)continue;const box=e.getBoundingClientRect(),s=getComputedStyle(e);let value;
+   if(r.mode==='pad')r.extra=Math.max(0,box.right-(parseFloat(s.borderRightWidth)||0)-r.padding-safe);
+   else if(r.extra>0||box.right>safe){const p=e.parentElement,ps=getComputedStyle(p),pr=p.getBoundingClientRect();const naturalEnd=pr.right-(parseFloat(ps.paddingRight)||0)-(parseFloat(ps.borderRightWidth)||0);r.extra=Math.max(0,naturalEnd-r.margin-safe)}else r.extra=0;
+   value=(r.mode==='pad'?r.padding:r.margin)+r.extra;
+   const next=(Math.ceil(Math.max(0,value)*64)/64)+'px';if(e.style.getPropertyValue('--p02-end')!==next)e.style.setProperty('--p02-end',next);e.style.setProperty('--p02-extra',r.extra+'px');e.toggleAttribute('data-p02-active',r.extra>.01);
+  }
+  const side=root.querySelector('.ed-sidebar'),nav=side&&side.querySelector('nav');if(side&&nav&&side.getClientRects().length){nav.setAttribute('data-p02-toc','');const sticky=side.querySelector('.tt-sticky,.chsi-sticky,.ed-sticky')||side;const chrome=sticky.getBoundingClientRect().height-nav.getBoundingClientRect().height;const available=Math.max(80,Math.floor(innerHeight-24-16-chrome));nav.style.setProperty('--p02-toc-height',Math.min(nativeTocHeight||available,available)+'px')}
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(measure)}function invalidate(){dirty=true;schedule()}
+ measure();addEventListener('scroll',schedule,{passive:true});addEventListener('resize',invalidate,{passive:true});addEventListener('orientationchange',invalidate,{passive:true});addEventListener('load',invalidate,{once:true});
+ for(const name of['change','reset','submit','toggle','shown.bs.collapse','hidden.bs.collapse'])document.addEventListener(name,invalidate,true);
+ const observer=new MutationObserver(invalidate);observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
+ if(window.ResizeObserver){const ro=new ResizeObserver(schedule);ro.observe(root);ro.observe(floating)}if(document.fonts)document.fonts.ready.then(invalidate);
+ }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();

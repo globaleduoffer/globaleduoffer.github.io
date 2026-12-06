@@ -122,3 +122,18 @@
 .old-transcript-v2 .tt-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1199.98px){.old-transcript-v2 .tt-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767.98px){.old-transcript-v2 .tt-resource-grid,.old-transcript-v2 .ot-office-grid{grid-template-columns:1fr}}
+
+/* Phase0.2: mutually exclusive local content boundaries; never move/hide the public link. */
+body:has(>main.old-transcript-v2) [data-p02-mode="pad"][data-p02-active]{padding-inline-end:var(--p02-end,0px);min-inline-size:0;overflow-wrap:break-word}
+body:has(>main.old-transcript-v2) [data-p02-mode="margin"][data-p02-active]{margin-inline-end:var(--p02-end,0px);max-inline-size:min(var(--p02-native-max,100%),calc(100% - var(--p02-extra,0px)));min-inline-size:0;overflow-wrap:break-word}
+body:has(>main.old-transcript-v2) [data-p02-active] :is(button,input,select,textarea,a){max-inline-size:100%;min-inline-size:0}
+body:has(>main.old-transcript-v2) [data-p02-active] :is(button,a.btn,a[class*="button"],a.ed-review-link){white-space:normal;overflow-wrap:break-word}
+body:has(>main.old-transcript-v2) [data-p02-active] > *{min-inline-size:0}
+body:has(>main.old-transcript-v2) [data-p02-active] .hero-actions .btn{white-space:normal!important;min-inline-size:0!important;max-inline-size:100%}
+body:has(>main.old-transcript-v2) .ga-footer > .ga-footer-shell[data-p02-active]{padding-inline-end:var(--p02-end,0px)!important}
+body:has(>main.old-transcript-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-top,.ga-footer-brand,.ga-footer-columns,.ga-footer-column){min-width:0}
+body:has(>main.old-transcript-v2) .ga-footer-shell[data-p02-active] .ga-footer-column a{white-space:normal;overflow-wrap:break-word}
+body:has(>main.old-transcript-v2) .ed-sidebar nav[data-p02-toc]{max-height:var(--p02-toc-height,38vh);overflow-y:auto}
+body:has(>main.old-transcript-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-logo,.ga-footer-review-preview){max-width:100%;min-width:0}
+body:has(>main.old-transcript-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-logo img,.ga-footer-review-star-strip){max-width:100%;height:auto;object-fit:contain}
+body:has(>main.old-transcript-v2) .ga-footer-shell[data-p02-active] .ga-footer-review-row{flex-wrap:wrap;row-gap:8px;min-width:0}
