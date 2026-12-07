@@ -1,0 +1,2 @@
+/* Chinese home only: a single action-column reservation. */
+html[lang^="zh"] body.ga-home .premium-cta .col-lg-4{padding-inline-end:calc(var(--bs-gutter-x,1.5rem)*.5 + var(--p0-home-clearance,0px))}
