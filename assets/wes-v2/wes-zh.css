@@ -683,3 +683,6 @@ html[lang="zh-CN"][data-service-template="wes-en"] body .wes-v2 .wv2-hero h1 {
   html[lang="zh-CN"][data-service-template="wes-en"] .wes-v2 .wv2-panel-layer { bottom: 120px; }
 }
 
+
+/* Phase 0: reserve only this final action row, once. */
+html[lang^="zh"] main.wes-v2 .wv2-final .wv2-actions{padding-inline-end:var(--p0-wes-zh-clearance,0px)}
