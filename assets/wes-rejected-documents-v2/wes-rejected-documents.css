@@ -238,9 +238,15 @@
 .wes-rejected-documents-page .tt-hero img{aspect-ratio:auto}
 /* Whole key targets reserve the actual public floating hit area at every scroll position. */
 .wes-rejected-documents-page .tt-checker .tt-fields,.wes-rejected-documents-page .tt-faq-item,.wes-rejected-documents-page .tt-resource-grid{margin-inline-end:var(--wr-content-clearance,0px)}
-@media(max-width:767.98px){.wes-rejected-documents-page .wr-status-grid,.wes-rejected-documents-page .wr-problem-grid,.wes-rejected-documents-page .wr-resubmit-list{grid-template-columns:1fr}.wes-rejected-documents-page .tt-result .tt-actions{padding-inline-end:0}}
+@media(max-width:767.98px){.wes-rejected-documents-page .wr-status-grid,.wes-rejected-documents-page .wr-problem-grid,.wes-rejected-documents-page .wr-resubmit-list{grid-template-columns:1fr}}
 
 .wes-rejected-documents-page .wes-official-sources .wes-source-grid{padding-inline-end:var(--wr-source-clearance,0px)}
 
 /* Preserve readable text as well as buttons beside the shared fixed hit area. */
-.wes-rejected-documents-page :is(.wr-status-grid,.wr-problem-grid,.wes-role-grid,.wes-service-grid,.wes-service-overview>p,.wes-service-overview>.article-checklist,.wes-service-note>h3,.wes-service-note>p,.tt-quick>h2,.tt-quick>p,.tt-quick>.article-note,.tt-section>h2,.tt-section>h3,.tt-section>p,.tt-section>ul,.tt-section>ol,.tt-final>h2,.tt-final>h3,.tt-final>p,.tt-final>ul,.wes-source-note){margin-inline-end:var(--wr-reading-clearance,0px)}
+.wes-rejected-documents-page :is(.wr-status-grid,.wr-problem-grid,.wes-role-grid,.wes-service-grid,.wes-service-overview>p,.wes-service-overview>.article-checklist,.wes-service-note>h3,.wes-service-note>p,.tt-quick>h2,.tt-quick>p,.tt-quick>.article-note,.tt-section>h2,.tt-section>h3,.tt-section>p,.tt-section>ul,.tt-section>ol,.tt-final>h2,.tt-final>h3,.tt-final>p,.tt-final>ul,.wes-source-note,.tt-result>:not(.tt-actions)){margin-inline-end:var(--wr-reading-clearance,0px)}
+
+/* Phase 0: this page's footer only; shared footer markup/assets are unchanged. */
+body:has(>main.wes-rejected-documents-page) .ga-footer :is(.ga-footer-logo,.ga-footer-review-preview){max-width:calc(100% - var(--p0-footer-width,0px));min-width:0}
+body:has(>main.wes-rejected-documents-page) .ga-footer :is(.ga-footer-logo img,.ga-footer-review-star-strip){max-width:100%;height:auto;object-fit:contain}
+body:has(>main.wes-rejected-documents-page) .ga-footer .ga-footer-review-row{flex-wrap:wrap;row-gap:8px;min-width:0}
+body:has(>main.wes-rejected-documents-page) .ga-footer :is(p,.ga-footer-column){margin-inline-end:var(--p0-footer-reading,0px)}

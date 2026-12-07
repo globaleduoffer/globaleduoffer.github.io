@@ -2,11 +2,12 @@
 function init(){
  const root=document.querySelector('main.wes-rejected-documents-page');if(!root||root.dataset.wesReady)return;root.dataset.wesReady='true';
  const form=root.querySelector('#wes-form'),controls=[...form.querySelectorAll('select')],result=root.querySelector('[data-wes-result]'),validation=root.querySelector('#wes-validation');
- let completed=null,lastWhatsApp=-Infinity,lastContact=-Infinity;
+ let completed=null;
+ const handledClicks=new WeakSet();
  const base='https://wa.me/8617620130150';
  const generic='Hello Global Attest, I need assistance with a Chinese academic document issue for my WES evaluation. Could you help me review my case?';
  const track=(name,location)=>{if(typeof window.gtag==='function')window.gtag('event',name,{page_type:'academic_guide',page_path:'/blog-wes-rejected-chinese-documents.html',button_location:location});};
- function invalidate(){result.hidden=true;result.replaceChildren();validation.textContent='';controls.forEach(c=>c.removeAttribute('aria-invalid'));}
+ function invalidate(){result.hidden=true;result.replaceChildren();validation.textContent='';requestAnimationFrame(measure);controls.forEach(c=>c.removeAttribute('aria-invalid'));}
  function guidance(v){
   const [destination,status,documentType,issue,cssd]=v;
   const next=[],prepare=['Keep the complete current WES notice and Required Documents instructions available for a private review. Do not post personal reference numbers or academic records publicly.'],limits=['This guidance cannot determine acceptance, credential equivalency or evaluation timing. Do not substitute translation, notarization or Apostille for a specified academic verification or delivery route.'];
@@ -54,19 +55,20 @@ function init(){
  form.addEventListener('submit',e=>{e.preventDefault();const missing=controls.filter(c=>!c.value);controls.forEach(c=>c.setAttribute('aria-invalid',String(!c.value)));if(missing.length){invalidate();validation.textContent='Please choose an option for all five questions before checking your route.';missing[0].setAttribute('aria-invalid','true');missing[0].focus();return;}
   const values=controls.map(c=>Number(c.value)),g=guidance(values);result.replaceChildren();const h=document.createElement('h3');h.textContent='Likely Issue Category: '+g.title;result.append(h);result.dataset.resultType=g.type;block('What This May Mean',[g.meaning]);block('What to Check Next',g.next);block('Which Institution May Need to Be Contacted',[g.institution]);block('Documents or Information to Prepare',g.prepare);block('Important Limitations',g.limits);
   const p=document.createElement('p');p.className='tt-small';p.textContent='This tool provides preliminary guidance only. Actual document requirements, verification procedures and evaluation outcomes remain subject to WES and the relevant institutions.';result.append(p);
-  const actions=document.createElement('div');actions.className='tt-actions';const contact=document.createElement('a');contact.href='contact-en.html';contact.className='tt-button tt-primary';contact.textContent='Request a WES Document Review';const chat=document.createElement('button');chat.type='button';chat.className='tt-button tt-secondary';chat.dataset.wesChat='';chat.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Chat on WhatsApp';actions.append(contact,chat);result.append(actions);result.hidden=false;const key=values.join('|');if(key!==completed){track('wes_rejected_documents_checker_complete','checker');completed=key;}
+  const actions=document.createElement('div');actions.className='tt-actions';const contact=document.createElement('a');contact.href='contact-en.html';contact.className='tt-button tt-primary';contact.textContent='Request a WES Document Review';const chat=document.createElement('button');chat.type='button';chat.className='tt-button tt-secondary';chat.dataset.wesChat='';chat.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Chat on WhatsApp';actions.append(contact,chat);result.append(actions);result.hidden=false;requestAnimationFrame(measure);const key=values.join('|');if(key!==completed){track('wes_rejected_documents_checker_complete','checker');completed=key;}
  });
  form.addEventListener('change',invalidate);form.addEventListener('reset',()=>{invalidate();completed=null;});
  function placement(e){return e.closest('.navbar')?'header':e.closest('footer')?'footer':e.closest('.wa-float')?'floating':e.closest('.tt-result')?'checker':e.closest('.tt-help')?'sidebar':'cta';}
- function onClick(e){if(e.type==='auxclick'&&e.button!==1)return;const t=e.target instanceof Element?e.target:null;if(!t)return;const tool=t.closest('[data-wes-chat]'),a=t.closest('a[href]');let u;try{if(a)u=new URL(a.href,location.href);}catch(_){return;}
-  if(tool&&root.contains(tool)||u&&u.origin==='https://wa.me'&&u.pathname==='/8617620130150'){
-   e.preventDefault();e.stopImmediatePropagation();if(tool&&result.hidden)return;const now=Date.now();if(now-lastWhatsApp<800)return;lastWhatsApp=now;track('whatsapp_click',tool?'checker':placement(a));window.open(base+(tool?'?text='+encodeURIComponent(generic):''),'_blank','noopener');
-  }else if(u&&u.origin===location.origin&&u.pathname==='/contact-en.html'){
-   // Stop redundant inline/bubbling analytics while preserving native link navigation.
-   e.stopImmediatePropagation();const now=Date.now();if(now-lastContact<800){e.preventDefault();return;}lastContact=now;track('contact_click',placement(a));
-  }
+ // This page owns conversion events; main.js is navigation compatibility only and the shared safe-position script records no analytics.
+ function onClick(e){
+  if((e.type==='click'&&e.button!==0)||(e.type==='auxclick'&&e.button!==1)||handledClicks.has(e))return;
+  const t=e.target instanceof Element?e.target:null;if(!t)return;const tool=t.closest('[data-wes-chat]'),a=t.closest('a[href]');
+  if(tool&&root.contains(tool)){if(result.hidden)return;handledClicks.add(e);track('whatsapp_click','checker');window.open(base+'?text='+encodeURIComponent(generic),'_blank','noopener');return;}
+  if(!a)return;let u;try{u=new URL(a.href,location.href);}catch(_){return;}
+  if(u.origin==='https://wa.me'&&u.pathname==='/8617620130150'){handledClicks.add(e);track('whatsapp_click',placement(a));}
+  else if(u.origin===location.origin&&u.pathname==='/contact-en.html'){handledClicks.add(e);track('contact_click',placement(a));}
  }
- document.addEventListener('click',onClick,true);document.addEventListener('auxclick',onClick,true);
+ document.addEventListener('click',onClick);document.addEventListener('auxclick',onClick);
  root.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>d.querySelector('summary').setAttribute('aria-expanded',String(d.open))));
  const toc=[...root.querySelectorAll('nav[aria-label="On this page"] a')],targets=[...root.querySelectorAll('.tt-article h2[id]')];
  function mark(){let h=targets[0];for(const x of targets){if(x.getBoundingClientRect().top<=110)h=x;}let selected=h&&toc.some(a=>a.hash==='#'+h.id)?h.id:null;if(!selected&&h){const before=targets.slice(0,targets.indexOf(h)+1).reverse().find(x=>toc.some(a=>a.hash==='#'+x.id));selected=before&&before.id;}toc.forEach(a=>a.hash==='#'+selected?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));}
@@ -80,8 +82,10 @@ function init(){
   const source=root.querySelector('.wes-source-grid');if(source){const parent=source.parentElement.getBoundingClientRect();const pad=parseFloat(getComputedStyle(source.parentElement).paddingRight)||0;root.style.setProperty('--wr-source-clearance',Math.ceil(Math.max(0,parent.right-pad-safe))+'px');}
   // The natural parent content edge is stable even after the child margin changes.
   // This avoids an oscillating measurement and reserves only the needed space.
-  root.querySelectorAll('.wr-status-grid,.wr-problem-grid,.wes-role-grid,.wes-service-grid,.wes-service-overview>p,.wes-service-overview>.article-checklist,.wes-service-note>h3,.wes-service-note>p,.tt-quick>h2,.tt-quick>p,.tt-quick>.article-note,.tt-section>h2,.tt-section>h3,.tt-section>p,.tt-section>ul,.tt-section>ol,.tt-final>h2,.tt-final>h3,.tt-final>p,.tt-final>ul,.wes-source-note').forEach(e=>{const p=e.parentElement,r=p.getBoundingClientRect(),style=getComputedStyle(p);const naturalEnd=r.right-(parseFloat(style.paddingRight)||0)-(parseFloat(style.borderRightWidth)||0);const value=Math.ceil(Math.max(0,naturalEnd-safe))+'px';if(e.style.getPropertyValue('--wr-reading-clearance')!==value)e.style.setProperty('--wr-reading-clearance',value);});
+  root.querySelectorAll('.wr-status-grid,.wr-problem-grid,.wes-role-grid,.wes-service-grid,.wes-service-overview>p,.wes-service-overview>.article-checklist,.wes-service-note>h3,.wes-service-note>p,.tt-quick>h2,.tt-quick>p,.tt-quick>.article-note,.tt-section>h2,.tt-section>h3,.tt-section>p,.tt-section>ul,.tt-section>ol,.tt-final>h2,.tt-final>h3,.tt-final>p,.tt-final>ul,.wes-source-note,.tt-result>:not(.tt-actions)').forEach(e=>{const p=e.parentElement,r=p.getBoundingClientRect(),style=getComputedStyle(p);const naturalEnd=r.right-(parseFloat(style.paddingRight)||0)-(parseFloat(style.borderRightWidth)||0);const value=Math.ceil(Math.max(0,naturalEnd-safe))+'px';if(e.style.getPropertyValue('--wr-reading-clearance')!==value)e.style.setProperty('--wr-reading-clearance',value);});
   const article=root.querySelector('.tt-article');if(article)root.style.setProperty('--wr-content-clearance',Math.ceil(Math.max(0,article.getBoundingClientRect().right-safe))+'px');
+  document.querySelectorAll('.ga-footer :is(.ga-footer-logo,.ga-footer-review-preview)').forEach(e=>{const p=e.parentElement,r=p.getBoundingClientRect(),s=getComputedStyle(p);e.style.setProperty('--p0-footer-width',Math.ceil(Math.max(0,r.right-(parseFloat(s.paddingRight)||0)-(parseFloat(s.borderRightWidth)||0)-safe))+'px');});
+  document.querySelectorAll('.ga-footer :is(p,.ga-footer-column)').forEach(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e),naturalEnd=r.right+(parseFloat(s.marginRight)||0);const v=Math.ceil(Math.max(0,naturalEnd-safe))+'px';if(e.style.getPropertyValue('--p0-footer-reading')!==v)e.style.setProperty('--p0-footer-reading',v);});
   if(side&&getComputedStyle(side.parentElement).display!=='none'){
    root.style.setProperty('--wes-sidebar-clearance',Math.ceil(Math.max(0,side.getBoundingClientRect().right-safe))+'px');
    const top=24,help=side.querySelector('.tt-help'),tocBox=side.querySelector('.tt-toc'),nav=tocBox.querySelector('nav');
@@ -90,7 +94,7 @@ function init(){
    root.style.setProperty('--wes-toc-height',Math.max(70,Math.floor(available))+'px');
   }
  }
- measure();addEventListener('resize',measure,{passive:true});if(document.fonts)document.fonts.ready.then(measure);
+ measure();addEventListener('load',measure,{once:true});addEventListener('resize',measure,{passive:true});addEventListener('orientationchange',measure,{passive:true});if(document.fonts)document.fonts.ready.then(measure);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
