@@ -403,3 +403,6 @@ html[lang="zh-CN"]:where([data-page-template="contact-en"]) body .contact-v2 :is
 html[lang="zh-CN"]:where([data-page-template="contact-en"]) body .contact-v2 .cv2-hero .cv2-actions > .cv2-btn {flex-basis:100%;}
 }
 
+
+/* Phase 0: one form margin; no additional field/Select padding. */
+html[lang^="zh"] main.contact-v2 #contactForm{margin-inline-end:var(--p0-contact-clearance,0px)}
