@@ -122,22 +122,22 @@
       z-index: -2;
     }
 
-    /* individual city background images (replace URLs with your real images) */
+    /* Existing city photographs; attribution and licenses linked below the grid. */
     .city-other::before    { background-image: linear-gradient(135deg,#020617,#020617); opacity: 0.98; }
-    .city-beijing::before  { background-image: url("beijing.jpg"); }
-    .city-shanghai::before { background-image: url("shanghai.jpg"); }
-    .city-guangzhou::before{ background-image: url("guangzhou.jpg"); }
-    .city-shenyang::before { background-image: url("shenyang.jpg"); }
-    .city-tianjin::before  { background-image: url("tianjin.jpg"); }
-    .city-shenzhen::before { background-image: url("shenzhen.jpg"); }
-    .city-chengdu::before  { background-image: url("chengdu.jpg"); }
-    .city-xiamen::before   { background-image: url("xiamen.jpg"); }
-    .city-sanya::before    { background-image: url("sanya.jpg"); }
-    .city-suzhou::before   { background-image: url("suzhou.jpg"); }
-    .city-dalian::before   { background-image: url("dalian.jpg"); }
-    .city-chongqing::before{ background-image: url("chongqing.jpg"); }
-    .city-wuhan::before    { background-image: url("wuhan.jpg"); }
-    .city-hangzhou::before { background-image: url("hangzhou.jpg"); }
+    .city-beijing::before  { background-image: url("assets/city-guides-v2/beijing-temple-of-heaven.webp"); }
+    .city-shanghai::before { background-image: url("assets/city-guides-v2/shanghai.webp"); }
+    .city-guangzhou::before{ background-image: url("assets/city-guides-v2/guangzhou.webp"); }
+    .city-shenyang::before { background-image: url("assets/city-guides-v2/shenyang.webp"); }
+    .city-tianjin::before  { background-image: url("assets/city-guides-v2/tianjin.webp"); }
+    .city-shenzhen::before { background-image: url("assets/city-guides-v2/shenzhen.webp"); }
+    .city-chengdu::before  { background-image: url("assets/city-guides-v2/chengdu.webp"); }
+    .city-xiamen::before   { background-image: url("assets/city-guides-v2/xiamen.webp"); }
+    .city-sanya::before    { background-image: url("assets/city-guides-v2/sanya.webp"); }
+    .city-suzhou::before   { background-image: url("assets/city-guides-v2/suzhou.webp"); }
+    .city-dalian::before   { background-image: url("assets/city-guides-v2/dalian.webp"); }
+    .city-chongqing::before{ background-image: url("assets/city-guides-v2/chongqing.webp"); }
+    .city-wuhan::before    { background-image: url("assets/city-guides-v2/wuhan.webp"); }
+    .city-hangzhou::before { background-image: url("assets/city-guides-v2/hangzhou.webp"); }
 
     .city-card::after {
       content: "";
@@ -256,6 +256,11 @@
 }
 </script>
 
+<style id="phase1b-city-interaction-clearance">
+.card-grid, .phase1b-image-credits, body > footer > p { margin-inline-end: var(--city-interaction-clearance, 0px); }
+body > footer > p.footer-text { width: auto !important; margin-inline-end: var(--city-interaction-clearance, 0px) !important; }
+.phase1b-image-credits a { color: #dbeafe; text-underline-offset: .2em; }
+</style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg">
@@ -376,6 +381,7 @@
         </a>
       </div>
     </section>
+    <p class="phase1b-image-credits text-center small mt-3"><a href="city-guides-image-credits.html">城市图片来源与授权说明</a></p>
   </div>
 
 <footer class="py-4 bg-dark text-light text-center"><p class="mb-0 footer-text">© <span id="y"></span> Global Attest™. All Rights Reserved.</p></footer>
@@ -383,5 +389,79 @@
 <script src="assets/main.js"></script>
 <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
 <a class="wa-float" href="https://wa.me/8617620130150" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+<script>
+/* Protect this page's city links using one measured boundary per target. */
+(() => {
+  const targets = document.querySelectorAll('.card-grid, .phase1b-image-credits, body > footer > p');
+  const floating = document.querySelector('body > .wa-float');
+  if (!floating) return;
+  let pending = false;
+  function update() {
+    pending = false;
+    const boundary = floating.getBoundingClientRect().left - 16;
+    targets.forEach(target => {
+      const current = parseFloat(getComputedStyle(target).marginInlineEnd) || 0;
+      const naturalRight = target.getBoundingClientRect().right + current;
+      const clearance = Math.max(0, Math.ceil((naturalRight - boundary) * 64) / 64);
+      target.style.setProperty('--city-interaction-clearance', clearance + 'px');
+    });
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  addEventListener('resize', schedule, { passive: true });
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('orientationchange', schedule);
+  addEventListener('load', schedule);
+  if (document.fonts) document.fonts.ready.then(schedule);
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(floating);
+    observer.observe(document.querySelector('.card-grid-wrapper'));
+  }
+  schedule();
+})();
+</script>
+<script id="phase1b1-consultation-events">
+(() => {
+  if (window.gaLegacyConsultationAttached) return;
+  window.gaLegacyConsultationAttached = true;
+  const measurement = 'G-VDC1P9N84P';
+  const queue = window.dataLayer = window.dataLayer || [];
+  const configured = window.gaRound1Initialized || queue.some(item => item && item[0] === 'config' && item[1] === measurement);
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  if (!configured) {
+    window.gtag('js', new Date());
+    // This repair observes consultation events, without adding an automatic page view.
+    window.gtag('config', measurement, {
+      page_location: location.origin + location.pathname,
+      page_referrer: '',
+      send_page_view: false
+    });
+    if (![...document.scripts].some(script => /googletagmanager\.com\/gtag\/js/.test(script.src))) {
+      const loader = document.createElement('script');
+      loader.async = true;
+      loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
+      document.head.appendChild(loader);
+    }
+  }
+  const handled = new WeakSet();
+  function observe(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!target || handled.has(event)) return;
+    let url;
+    try { url = new URL(target.href, location.href); } catch (_) { return; }
+    if (url.origin !== 'https://wa.me' || url.pathname !== '/8617620130150') return;
+    handled.add(event);
+    const placement = target.matches('.wa-float') ? 'floating' : target.closest('.navbar') ? 'navbar' : target.closest('footer') ? 'footer' : 'content';
+    window.gtag('event', 'whatsapp_click', {
+      event_category: 'engagement',
+      event_label: placement + '_whatsapp_click',
+      link_url: 'https://wa.me/8617620130150'
+    });
+  }
+  document.addEventListener('click', observe);
+  document.addEventListener('auxclick', observe);
+})();
+</script>
 </body>
 </html>
