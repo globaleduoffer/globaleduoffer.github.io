@@ -178,9 +178,35 @@ html[lang="en"] .guide-hero .guide-title {
 }
 </style>
 <link href="assets/globalattest-layout.css" rel="stylesheet">
+<style id="phase1b-zh-navigation-breakpoint">
+/* This page uses Bootstrap xl expansion so the complete Chinese navigation fits. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar.navbar-expand-xl .navbar-collapse > .d-flex {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    margin-left: 0 !important;
+    margin-top: 1rem !important;
+  }
+  .navbar.navbar-expand-xl .navbar-collapse .cta-btn,
+  .navbar.navbar-expand-xl .navbar-collapse .nav-wa-text { width: 100%; text-align: center; }
+  .navbar.navbar-expand-xl .navbar-collapse .ms-lg-2 { margin-left: 0 !important; }
+}
+</style>
+<style id="phase1b1-resources-clearance">
+.resource-content > section > .row.g-4 { margin-inline-end: calc(-.5 * var(--bs-gutter-x, 1.5rem) + var(--resources-safe-end, 0px)); }
+.resource-hero .resource-title, .resource-hero .resource-lead, .resource-content .resource-note { margin-inline-end: var(--resources-safe-end, 0px); }
+.resource-content .resource-card { padding: 0; }
+.resource-content .resource-card > a { display: block; height: 100%; padding: 1.25rem; border-radius: inherit; }
+.resource-content .resource-card > a:focus-visible { outline: 3px solid #0878cc; outline-offset: 3px; }
+.footer-main > .container.resource-shell[data-resources-safe-padding],
+.navbar .navbar-collapse[data-resources-safe-padding] { padding-inline-end: calc(var(--resources-safe-base, 0px) + var(--resources-safe-end, 0px)) !important; }
+@media (max-width: 1199.98px) {
+  .navbar .navbar-collapse[data-resources-safe-padding] .dropdown-menu { min-width: 0 !important; max-width: 100%; }
+}
+</style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg">
+<nav class="navbar navbar-expand-xl">
 <div class="container">
 <a class="navbar-brand d-flex align-items-center" href="/zh/">
 <img alt="Global Attest Logo" src="assets/images/logo-global-attest.png" style="height:36px; width:auto; max-height:36px;" decoding="async" width="1211" height="198" loading="eager">
@@ -190,7 +216,7 @@ html[lang="en"] .guide-hero .guide-title {
 <span class="navbar-toggler-icon"></span>
 </button>
 <div class="collapse navbar-collapse" id="nav">
-<ul class="navbar-nav ms-auto align-items-lg-center">
+<ul class="navbar-nav ms-auto align-items-xl-center">
 <li class="nav-item"><a class="nav-link" href="/zh/">首页</a></li>
 <li class="nav-item dropdown">
 <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="/#services" id="serviceDropdownZh" role="button">服务</a>
@@ -242,7 +268,7 @@ html[lang="en"] .guide-hero .guide-title {
 <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
 <li class="nav-item"><a class="nav-link" href="reviews.html">客户评价</a></li>
 </ul>
-<div class="d-flex flex-column flex-lg-row align-items-lg-center ms-lg-3 mt-3 mt-lg-0 gap-2">
+<div class="d-flex flex-column flex-lg-row align-items-xl-center ms-lg-3 mt-3 mt-lg-0 gap-2">
 <a class="btn btn-success btn-sm rounded-pill px-3 fw-semibold cta-btn" href="contact-zh.html">联系我们</a>
 <a class="nav-wa-text" href="https://wa.me/8617620130150" rel="noopener" target="_blank">WhatsApp</a>
 <div class="ms-lg-2 d-flex gap-2">
@@ -369,5 +395,98 @@ html[lang="en"] .guide-hero .guide-title {
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/main.js"></script>
 <a class="wa-float" href="https://wa.me/8617620130150" rel="noopener" target="_blank"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+<script id="phase1b1-resources-safety">
+(() => {
+  const floating = document.querySelector('body > .wa-float');
+  if (!floating) return;
+  const targets = [];
+  function add(selector, mode) {
+    document.querySelectorAll(selector).forEach(element => {
+      const base = mode === 'padding' ? parseFloat(getComputedStyle(element).paddingInlineEnd) || 0 : 0;
+      if (mode === 'padding') {
+        element.style.setProperty('--resources-safe-base', base + 'px');
+        element.setAttribute('data-resources-safe-padding', '');
+      }
+      targets.push({ element, mode, base });
+    });
+  }
+  add('.resource-content > section > .row.g-4', 'grid');
+  add('.resource-hero .resource-title, .resource-hero .resource-lead, .resource-content .resource-note', 'margin');
+  add('.footer-main > .container.resource-shell, .navbar-collapse', 'padding');
+  let pending = false;
+  function update() {
+    pending = false;
+    const boundary = floating.getBoundingClientRect().left - 16;
+    targets.forEach(({ element, mode, base }) => {
+      if (!element.getClientRects().length || (element.matches('.navbar-collapse') && innerWidth >= 1200)) {
+        element.style.setProperty('--resources-safe-end', '0px');
+        return;
+      }
+      const current = parseFloat(element.style.getPropertyValue('--resources-safe-end')) || 0;
+      const rect = element.getBoundingClientRect();
+      const inset = mode === 'grid' ? parseFloat(getComputedStyle(element.firstElementChild).paddingInlineEnd) || 0 : base;
+      const naturalRight = rect.right + (mode === 'padding' ? 0 : current) - inset;
+      element.style.setProperty('--resources-safe-end', Math.max(0, Math.ceil((naturalRight - boundary) * 64) / 64) + 'px');
+    });
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  addEventListener('resize', schedule, { passive: true });
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('load', schedule);
+  addEventListener('orientationchange', schedule);
+  document.addEventListener('transitionend', schedule, true);
+  if (document.fonts) document.fonts.ready.then(schedule);
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(floating);
+    targets.forEach(({ element }) => observer.observe(element));
+  }
+  new MutationObserver(schedule).observe(document.querySelector('.navbar-collapse'), { attributes: true, attributeFilter: ['class'] });
+  schedule();
+})();
+</script>
+<script id="phase1b1-consultation-events">
+(() => {
+  if (window.gaLegacyConsultationAttached) return;
+  window.gaLegacyConsultationAttached = true;
+  const measurement = 'G-VDC1P9N84P';
+  const queue = window.dataLayer = window.dataLayer || [];
+  const configured = window.gaRound1Initialized || queue.some(item => item && item[0] === 'config' && item[1] === measurement);
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  if (!configured) {
+    window.gtag('js', new Date());
+    // This repair observes consultation events, without adding an automatic page view.
+    window.gtag('config', measurement, {
+      page_location: location.origin + location.pathname,
+      page_referrer: '',
+      send_page_view: false
+    });
+    if (![...document.scripts].some(script => /googletagmanager\.com\/gtag\/js/.test(script.src))) {
+      const loader = document.createElement('script');
+      loader.async = true;
+      loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
+      document.head.appendChild(loader);
+    }
+  }
+  const handled = new WeakSet();
+  function observe(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!target || handled.has(event)) return;
+    let url;
+    try { url = new URL(target.href, location.href); } catch (_) { return; }
+    if (url.origin !== 'https://wa.me' || url.pathname !== '/8617620130150') return;
+    handled.add(event);
+    const placement = target.matches('.wa-float') ? 'floating' : target.closest('.navbar') ? 'navbar' : target.closest('footer') ? 'footer' : 'content';
+    window.gtag('event', 'whatsapp_click', {
+      event_category: 'engagement',
+      event_label: placement + '_whatsapp_click',
+      link_url: 'https://wa.me/8617620130150'
+    });
+  }
+  document.addEventListener('click', observe);
+  document.addEventListener('auxclick', observe);
+})();
+</script>
 </body>
 </html>
