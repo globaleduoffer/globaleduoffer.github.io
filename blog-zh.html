@@ -200,10 +200,24 @@ html[lang="en"] .guide-hero .guide-title {
 }
 </style>
 <link href="assets/globalattest-layout.css" rel="stylesheet">
+<style id="phase1b-zh-navigation-breakpoint">
+/* This page uses Bootstrap xl expansion so the complete Chinese navigation fits. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar.navbar-expand-xl .navbar-collapse > .d-flex {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    margin-left: 0 !important;
+    margin-top: 1rem !important;
+  }
+  .navbar.navbar-expand-xl .navbar-collapse .cta-btn,
+  .navbar.navbar-expand-xl .navbar-collapse .nav-wa-text { width: 100%; text-align: center; }
+  .navbar.navbar-expand-xl .navbar-collapse .ms-lg-2 { margin-left: 0 !important; }
+}
+</style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg">
+<nav class="navbar navbar-expand-xl">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center" href="/zh/">
       <img alt="Global Attest Logo" src="/assets/images/logo-global-attest.png" decoding="async" width="1211" height="198" loading="eager">
@@ -213,7 +227,7 @@ html[lang="en"] .guide-hero .guide-title {
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
+      <ul class="navbar-nav ms-auto align-items-xl-center">
         <li class="nav-item"><a class="nav-link" href="/zh/">首页</a></li>
         <li class="nav-item dropdown">
           <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="/#services" id="serviceDropdownZh" role="button">服务</a>
@@ -267,7 +281,7 @@ html[lang="en"] .guide-hero .guide-title {
         <li class="nav-item"><a class="nav-link" href="/about.html">关于我们</a></li>
         <li class="nav-item"><a class="nav-link" href="/reviews.html">客户评价</a></li>
       </ul>
-      <div class="d-flex flex-column flex-lg-row align-items-lg-center ms-lg-3 mt-3 mt-lg-0 gap-2">
+      <div class="d-flex flex-column flex-lg-row align-items-xl-center ms-lg-3 mt-3 mt-lg-0 gap-2">
         <a class="btn btn-success btn-sm rounded-pill px-3 fw-semibold cta-btn" href="/contact-zh.html">联系我们</a>
         <a class="nav-wa-text" href="https://wa.me/8617620130150" target="_blank" rel="noopener">WhatsApp</a>
         <div class="ms-lg-2 d-flex gap-2">
