@@ -1,0 +1,9 @@
+/* Shenzhen city guide: allow the existing stacked grid to shrink on small screens. */
+@media (max-width:960px){
+ .guide-shell .guide-layout{grid-template-columns:minmax(0,1fr)}
+ .guide-shell .guide-main,.guide-shell .guide-sidebar{min-width:0}
+}
+/* One boundary only. Children keep their existing padding and visual design. */
+.guide-shell .guide-layout{padding-inline-end:var(--sz-wa-reserve,0px)}
+@media (min-width:641px) and (max-width:1200px){.guide-shell .guide-layout{--sz-wa-reserve:128px}}
+@media (max-width:640px){.guide-shell .guide-layout{--sz-wa-reserve:40px}}
