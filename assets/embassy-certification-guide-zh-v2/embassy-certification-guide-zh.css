@@ -1,0 +1,135 @@
+/* Page extensions only. Public navigation and Footer remain owned by shared styles. */
+.ga-embassy-certification-v2{--embassy-line:#d8e4ef;--embassy-blue:#0878c9;--embassy-ink:#102b49}
+.ga-embassy-certification-v2 .cg-symbols{position:absolute;width:0;height:0;overflow:hidden}
+.ga-embassy-certification-v2 .cg-icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
+.ga-embassy-certification-v2 .embassy-hero img{display:block;width:100%;height:auto;aspect-ratio:1764/1160;object-fit:contain}
+.ga-embassy-certification-v2 figcaption{font-size:13px;line-height:1.6;color:#65778b;margin-top:10px}
+.ga-embassy-certification-v2 .embassy-quick{padding:24px;background:#edf6ff;border-left:3px solid var(--embassy-blue);border-radius:0 8px 8px 0;margin:28px 0}
+.ga-embassy-certification-v2 .embassy-quick h2{margin-top:0}
+.ga-embassy-certification-v2 .embassy-section{margin:42px 0;padding:0}
+.ga-embassy-certification-v2 .cg-eyebrow{font-size:12px;letter-spacing:.07em;color:#54738f;font-weight:600}
+.ga-embassy-certification-v2 .cg-heading h2{margin-top:8px}
+.ga-embassy-certification-v2 .embassy-actions,.ga-embassy-certification-v2 .embassy-final-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.ga-embassy-certification-v2 .cg-button,.ga-embassy-certification-v2 button,.ga-embassy-certification-v2 .embassy-final-actions a{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:46px;max-width:100%;padding:11px 18px;border:1px solid #bdd1e3;border-radius:7px;color:#143b5b;background:#fff;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:normal}
+.ga-embassy-certification-v2 .cg-primary,.ga-embassy-certification-v2 [data-embassy-chat],.ga-embassy-certification-v2 .embassy-primary{background:#0878c9;color:#fff;border-color:#0878c9}
+.ga-embassy-certification-v2 :is(button,a,input,select,summary):focus-visible{outline:3px solid #47a7e4;outline-offset:3px}
+.ga-embassy-certification-v2 button:hover{border-color:#0878c9}
+.ga-embassy-certification-v2 .cg-document-details,.ga-embassy-certification-v2 .cg-types,.ga-embassy-certification-v2 .cg-function-grid,.ga-embassy-certification-v2 .cg-route-notes,.ga-embassy-certification-v2 .embassy-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.ga-embassy-certification-v2 :is(.cg-document-details,.cg-types,.cg-function-grid,.cg-route-notes)>*,.ga-embassy-certification-v2 .embassy-resource-grid>a{min-width:0;border:1px solid var(--embassy-line);border-radius:9px;padding:20px;background:#f8fbfe}
+.ga-embassy-certification-v2 :is(.cg-document-details,.cg-types,.cg-function-grid,.cg-route-notes) h3{margin:4px 0 12px;font-size:19px}
+.ga-embassy-certification-v2 .cg-document-details>article:last-child{grid-column:1/-1}
+.ga-embassy-certification-v2 .cg-table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--embassy-line);border-radius:9px;margin:24px 0}
+.ga-embassy-certification-v2 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}
+.ga-embassy-certification-v2 :is(th,td){padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--embassy-line);overflow-wrap:anywhere}
+.ga-embassy-certification-v2 th{background:#eef5fb;color:#173b5d}
+.ga-embassy-certification-v2 .cg-steps{display:grid;gap:16px;margin:24px 0}
+.ga-embassy-certification-v2 .cg-step{position:relative;padding:22px 22px 22px 76px;border:1px solid var(--embassy-line);border-radius:9px}
+.ga-embassy-certification-v2 .cg-step-number{position:absolute;left:20px;top:24px;color:#0878c9;font-size:23px;font-weight:700}
+.ga-embassy-certification-v2 .cg-step h3{margin:0 0 10px}
+.ga-embassy-certification-v2 .cg-notice{padding:18px 22px;background:#f3f7fb;border-left:3px solid #a6bfd6;border-radius:5px;margin:24px 0}
+.ga-embassy-certification-v2 .cg-samples-panel{padding:24px;border:1px solid var(--embassy-line);border-radius:9px;background:#f5f9fd}
+.ga-embassy-certification-v2 .embassy-original-illustration img{width:100%;height:auto;display:block;border-radius:9px}
+.ga-embassy-certification-v2 .embassy-original-illustration{margin-top:26px}
+.ga-embassy-certification-v2 .cg-faq details{border-bottom:1px solid var(--embassy-line);padding:18px 0}
+.ga-embassy-certification-v2 .cg-faq summary{cursor:pointer;color:var(--embassy-ink);font-size:18px;font-weight:600;line-height:1.5}
+.ga-embassy-certification-v2 .cg-faq details>div{padding-top:14px}
+.ga-embassy-certification-v2 .embassy-sidebar-toc,.ga-embassy-certification-v2 .embassy-sidebar-help{background:#fff;border:1px solid var(--embassy-line);border-radius:9px;padding:22px;margin-bottom:20px}
+.ga-embassy-certification-v2 .embassy-sidebar-toc nav{max-height:calc(65vh - 130px);overflow:auto}
+.ga-embassy-certification-v2 .ed-sidebar h2{font-size:19px;margin:0 0 16px}
+.ga-embassy-certification-v2 .ed-sidebar :is(p,a){font-size:14px;line-height:1.65}
+.ga-embassy-certification-v2 .ed-sidebar ol{padding-left:20px;margin:0}
+.ga-embassy-certification-v2 .ed-sidebar li{margin:0 0 10px}
+.ga-embassy-certification-v2 .ed-sidebar a{color:#53677b;text-decoration:none}
+.ga-embassy-certification-v2 .ed-sidebar a[aria-current="location"]{color:#0878c9;font-weight:600}
+.ga-embassy-certification-v2 .embassy-sidebar-help>a{display:block;padding:9px 0;color:#0878c9}
+.ga-embassy-certification-v2 .embassy-checklist,.ga-embassy-certification-v2 .embassy-tool{border:1px solid var(--embassy-line);padding:26px;border-radius:10px;margin:36px 0;background:#f9fbfd}
+.ga-embassy-certification-v2 .embassy-check-items{display:grid;gap:15px}
+.ga-embassy-certification-v2 .embassy-check-items label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:16px;line-height:1.65}
+.ga-embassy-certification-v2 input[type="checkbox"]{width:19px;height:19px;accent-color:#0878c9;flex:none;margin-top:4px}
+.ga-embassy-certification-v2 fieldset{border:0;padding:0;margin:20px 0}
+.ga-embassy-certification-v2 progress{width:100%;height:12px;accent-color:#0878c9}
+.ga-embassy-certification-v2 .embassy-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ga-embassy-certification-v2 .embassy-fields label{display:block;font-size:15px;font-weight:600;margin-bottom:7px}
+.ga-embassy-certification-v2 .embassy-fields :is(input,select){width:100%;max-width:100%;min-width:0;min-height:48px;background:#fff;border:1px solid #aebfd0;border-radius:6px;padding:10px;font:inherit;font-size:15px;color:#17334e}
+.ga-embassy-certification-v2 .embassy-summary{background:#fff;border-left:3px solid #0878c9;padding:22px;margin-top:24px}
+.ga-embassy-certification-v2 .embassy-summary:has([data-review-summary]:empty){display:none}
+.ga-embassy-certification-v2 .embassy-summary p{font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.ga-embassy-certification-v2 [data-copy-fallback]{width:100%;min-height:220px;font:inherit;font-size:15px}
+.ga-embassy-certification-v2 .embassy-resource-grid>a{text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.ga-embassy-certification-v2 .embassy-resource-grid>a:hover{border-color:#0878c9}
+.ga-embassy-certification-v2 .embassy-resource-grid h3{font-size:20px;margin:0}
+.ga-embassy-certification-v2 .embassy-resource-grid p{font-size:15px;color:#52677d;margin:0}
+.ga-embassy-certification-v2 .ed-final{padding:30px;background:#0d213b;border-radius:10px;color:#c7d8e8}
+.ga-embassy-certification-v2 .ed-final :is(h2,h3){color:#fff}
+.ga-embassy-certification-v2 .ed-final a:not(.embassy-primary):not(.embassy-secondary){color:#c5e3fa;text-decoration:none;text-underline-offset:3px}
+.ga-embassy-certification-v2 .ed-final a:hover{text-decoration:underline}
+.ga-embassy-certification-v2 .ed-final :is(.embassy-actions,.embassy-final-actions){margin-bottom:24px}
+.ga-embassy-certification-v2 .ed-final .embassy-secondary{color:#fff;background:transparent;border-color:#89a1ba}
+.ga-embassy-certification-v2 .ed-final .embassy-primary{color:#fff;background:#0878c9}
+.ga-embassy-certification-v2 [id]{scroll-margin-top:100px}
+@media(max-width:991.98px){.ga-embassy-certification-v2 :is(.cg-document-details,.cg-types,.cg-function-grid,.cg-route-notes){grid-template-columns:1fr}}
+@media(max-width:575.98px){.ga-embassy-certification-v2 :is(.embassy-fields,.embassy-resource-grid){grid-template-columns:1fr}.ga-embassy-certification-v2 :is(.embassy-tool,.embassy-checklist){padding:19px}.ga-embassy-certification-v2 :is(.embassy-actions,.embassy-final-actions){flex-direction:column}.ga-embassy-certification-v2 :is(.embassy-actions,.embassy-final-actions)>*{width:100%}.ga-embassy-certification-v2 .ed-final{padding:24px}.ga-embassy-certification-v2 :is(th,td){padding:10px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.ga-embassy-certification-v2{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.ga-embassy-certification-v2 *{scroll-behavior:auto;transition:none}}
+.ga-embassy-certification-v2 .ed-final :is(p,li){color:#c7d8e8}
+.ga-embassy-certification-v2 .embassy-quick h2{margin-top:0}
+.ga-embassy-certification-v2 .embassy-sidebar-help a:focus-visible{outline:3px solid #47a7e4;outline-offset:3px}
+
+.ga-embassy-certification-v2 .ed-sidebar{position:sticky;top:24px}
+
+.ga-embassy-certification-v2 .embassy-aux-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:20px}
+.ga-embassy-certification-v2 .ed-final .embassy-aux-link{font-size:15px;color:#c5e3fa;text-decoration:none}
+
+/* V3: independent Apostille resource cards; no Header/Footer selectors. */
+.ga-embassy-certification-v2 .embassy-related-guides{margin:28px 0}
+.ga-embassy-certification-v2 .embassy-related-guides>h3{font-size:12px;letter-spacing:.08em;color:#526d85;margin:0 0 14px}
+.ga-embassy-certification-v2 .embassy-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ga-embassy-certification-v2 .embassy-guide-card{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:18px;background:#f1f6fa;border:1px solid #d8e4ef;border-radius:11px;text-decoration:none;color:#102b49;transition:border-color .15s,background-color .15s}
+.ga-embassy-certification-v2 .embassy-guide-card svg{width:24px;height:24px;flex:none;fill:none;stroke:#34729c;stroke-width:1.6}
+.ga-embassy-certification-v2 .embassy-guide-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px}
+.ga-embassy-certification-v2 .embassy-guide-copy strong{font-size:16px;line-height:1.5;color:#102b49;text-decoration:none}
+.ga-embassy-certification-v2 .embassy-guide-copy>span{font-size:14px;line-height:1.6;color:#526b82}
+.ga-embassy-certification-v2 .embassy-guide-arrow{color:#0878c9;flex:none}
+.ga-embassy-certification-v2 .embassy-guide-card:hover{background:#e8f2fa;border-color:#6b9fc3;text-decoration:none}
+.ga-embassy-certification-v2 .embassy-guide-card:focus-visible{outline:3px solid #47a7e4;outline-offset:3px;text-decoration:none}
+.ga-embassy-certification-v2 .ed-final .embassy-final-actions{align-items:stretch;gap:12px;margin:24px 0}
+.ga-embassy-certification-v2 .ed-final .embassy-final-actions>a{min-height:48px;padding:12px 18px;border-radius:7px;font-size:15px;line-height:1.5;text-decoration:none}
+.ga-embassy-certification-v2 .ed-final .embassy-secondary .fa-whatsapp{color:#25d366;font-size:20px}
+.ga-embassy-certification-v2 .embassy-final-divider{border:0;border-top:1px solid #40566f;margin:24px 0 18px;opacity:1}
+.ga-embassy-certification-v2 .ed-final .embassy-aux-links{margin-top:0;align-items:center}
+.ga-embassy-certification-v2 .ed-final .embassy-aux-links a{font-size:14px;color:#c5e3fa;text-decoration:none}
+.ga-embassy-certification-v2 .ed-final .embassy-aux-links a:hover{text-decoration:underline}
+.ga-embassy-certification-v2 .embassy-important{margin:20px 0 42px;padding:20px 22px;background:#f3f6f9;border:1px solid #dce5ed;border-radius:9px;color:#53677b}
+.ga-embassy-certification-v2 .embassy-important p{font-size:14px;line-height:1.75;margin:0 0 12px}
+.ga-embassy-certification-v2 .embassy-important p:last-child{margin-bottom:0}
+@media(max-width:767.98px){.ga-embassy-certification-v2 .embassy-guide-grid{grid-template-columns:1fr}.ga-embassy-certification-v2 .ed-final .embassy-final-actions{flex-direction:column}.ga-embassy-certification-v2 .ed-final .embassy-final-actions>a{width:100%}}
+@media(prefers-reduced-motion:reduce){.ga-embassy-certification-v2 .embassy-guide-card{transition:none}}
+
+/* Keep the existing sticky sidebar at its content height instead of stretching the grid row. */
+.ga-embassy-certification-v2 .ed-sidebar{align-self:start}
+
+/* Phase0.2: mutually exclusive local content boundaries; never move/hide the public link. */
+body:has(>main.ga-embassy-certification-v2) [data-p02-mode="pad"][data-p02-active]{padding-inline-end:var(--p02-end,0px);min-inline-size:0;overflow-wrap:break-word}
+body:has(>main.ga-embassy-certification-v2) [data-p02-mode="margin"][data-p02-active]{margin-inline-end:var(--p02-end,0px);max-inline-size:min(var(--p02-native-max,100%),calc(100% - var(--p02-extra,0px)));min-inline-size:0;overflow-wrap:break-word}
+body:has(>main.ga-embassy-certification-v2) [data-p02-active] :is(button,input,select,textarea,a){max-inline-size:100%;min-inline-size:0}
+body:has(>main.ga-embassy-certification-v2) [data-p02-active] :is(button,a.btn,a[class*="button"],a.ed-review-link){white-space:normal;overflow-wrap:break-word}
+body:has(>main.ga-embassy-certification-v2) [data-p02-active] > *{min-inline-size:0}
+body:has(>main.ga-embassy-certification-v2) [data-p02-active] .hero-actions .btn{white-space:normal!important;min-inline-size:0!important;max-inline-size:100%}
+body:has(>main.ga-embassy-certification-v2) .ga-footer > .ga-footer-shell[data-p02-active]{padding-inline-end:var(--p02-end,0px)!important}
+body:has(>main.ga-embassy-certification-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-top,.ga-footer-brand,.ga-footer-columns,.ga-footer-column){min-width:0}
+body:has(>main.ga-embassy-certification-v2) .ga-footer-shell[data-p02-active] .ga-footer-column a{white-space:normal;overflow-wrap:break-word}
+body:has(>main.ga-embassy-certification-v2) .ed-sidebar nav[data-p02-toc]{max-height:var(--p02-toc-height,38vh);overflow-y:auto}
+body:has(>main.ga-embassy-certification-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-logo,.ga-footer-review-preview){max-width:100%;min-width:0}
+body:has(>main.ga-embassy-certification-v2) .ga-footer-shell[data-p02-active] :is(.ga-footer-logo img,.ga-footer-review-star-strip){max-width:100%;height:auto;object-fit:contain}
+body:has(>main.ga-embassy-certification-v2) .ga-footer-shell[data-p02-active] .ga-footer-review-row{flex-wrap:wrap;row-gap:8px;min-width:0}
+
+/* Chinese language adaptation only: keep the original English component structure. */
+body.embassy-zh-v2{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+body.embassy-zh-v2 .ed-page.ed-page :is(h1,h2,h3,h4,p,li,a,summary,button,label,dt,dd,select,input,textarea){font-family:inherit!important;letter-spacing:0!important}
+body.embassy-zh-v2 .ed-page{font-family:inherit}body.embassy-zh-v2 .ed-page .ed-article :is(p,li){font-size:19px;line-height:1.85}
+html body.embassy-zh-v2 .ed-page h1{font-size:38px!important;line-height:1.35!important}body.embassy-zh-v2 .ed-page .ed-deck{line-height:1.85}
+body.embassy-zh-v2 .ed-page .ed-article h2{line-height:1.45}body.embassy-zh-v2 .ed-page .ed-article h3{line-height:1.5}
+body.embassy-zh-v2 .ga-footer .ga-footer-review-row{flex-wrap:wrap;row-gap:6px}body.embassy-zh-v2 .ga-footer .ga-footer-review-brand{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex-shrink:0}body.embassy-zh-v2 .ga-footer .ga-footer-review-star-strip{flex-shrink:0}
+@media(max-width:767px){html body.embassy-zh-v2 .ed-page h1{font-size:30px!important;line-height:1.4!important}body.embassy-zh-v2 .ed-page .ed-article :is(p,li){font-size:17.5px;line-height:1.85}}
+/* Chinese system-font numeral widths: keep two-digit TOC markers inside its scrollport. */
+body.embassy-zh-v2 .embassy-sidebar-toc ol{padding-left:28px}
