@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 
 <html lang="en">
-<head>
+<head><script src="/assets/shared/analytics.js"></script>
 <meta charset="utf-8"/>
 <!-- GA4: initialization and non-blocking interaction tracking -->
-<script src="assets/globalattest-round1.js"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VDC1P9N84P"></script>
+<script src="/assets/shared/analytics-legacy-adapter.js"></script>
+
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
@@ -1023,7 +1023,8 @@ html[lang="en"] .guide-hero .guide-title {
 .ga-policy .policy-dates{font-size:.95rem;color:#526278;margin-bottom:24px;}
 .ga-policy nav ul{display:flex;flex-wrap:wrap;gap:12px 24px;padding-left:20px;}
 @media(max-width:575px){.ga-policy{padding:40px 24px;}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/shared/cookie-consent.css"><script defer src="/assets/shared/cookie-consent.js"></script>
+</head>
 <body class="ga-round1 ga-policy-page">
 <nav class="navbar navbar-expand-lg">
 <div class="container">
@@ -1129,6 +1130,8 @@ html[lang="en"] .guide-hero .guide-title {
 </div>
 </div>
 </nav>
+<section class="ga-cookie-panel" aria-labelledby="ga-cookie-title"><div class="ga-cookie-content"><h2 id="ga-cookie-title" tabindex="-1">Your Privacy Choices</h2><p>We use optional analytics cookies to understand how visitors use our website and improve our services. You can accept or decline analytics cookies without affecting access to our services.</p><div class="ga-cookie-actions"><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="accepted">Accept analytics</button><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="rejected">Reject optional cookies</button></div><p><a href="/privacy-policy.html#analytics-privacy">Privacy and analytics</a><button type="button" class="ga-cookie-close">Close without changing your choice</button></p><p class="ga-cookie-status" role="status" aria-live="polite"></p></div></section>
+
 <main class="ga-policy"><h1>Payment Information</h1>
 <p class="policy-dates">Effective date: 7 October 2026<br>Last updated: 7 October 2026</p>
 <p>Case eligibility and pricing are confirmed before payment. Please obtain confirmation of the service scope and final quotation for your case before making a payment.</p>
@@ -1207,6 +1210,8 @@ html[lang="en"] .guide-hero .guide-title {
     </div>
     <p class="ga-footer-disclaimer">Global Attest is an independent document support provider and is not affiliated with any government authority.</p>
   </div>
+
+<div class="ga-cookie-settings-row"><span class="ga-cookie-settings-inner"><a class="ga-cookie-settings" data-ga-cookie-settings="1" href="/privacy-policy.html#analytics-privacy">Cookie Settings</a></span></div>
 </footer>
 <script>
   document.getElementById("y").textContent = new Date().getFullYear();
