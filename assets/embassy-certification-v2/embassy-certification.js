@@ -22,6 +22,7 @@
  // The tool uses a button, not a message-bearing href. Auto outbound analytics cannot read the private message from an anchor.
  const handledWhatsAppEvents=new WeakSet();
  function onWhatsApp(e){if((e.type==='click'&&e.button!==0)||(e.type==='auxclick'&&e.button!==1)||handledWhatsAppEvents.has(e))return;const t=e.target instanceof Element?e.target:null;if(!t)return;const chat=t.closest('[data-embassy-chat]'),a=t.closest('a[href]');let url;if(chat&&root.contains(chat))url='https://wa.me/8617620130150?text='+encodeURIComponent(message());else if(a){try{const u=new URL(a.href,location.href);if(u.origin==='https://wa.me'&&u.pathname==='/8617620130150')url=a.href;}catch(_){}}
+ if(a&&!chat&&window.GlobalAttestAnalytics)return;
  if(!url)return;handledWhatsAppEvents.add(e);e.stopImmediatePropagation();if(chat)e.preventDefault();
  const label=chat?'embassy_review':a.closest('.navbar')?'embassy_nav':a.closest('footer')?'embassy_footer':a.closest('.wa-float')?'embassy_floating':'embassy_content';
  if(typeof window.trackGAEvent==='function')window.trackGAEvent('whatsapp_click',{event_label:label,link_url:'https://wa.me/8617620130150'});else if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',{event_label:label,link_url:'https://wa.me/8617620130150'});
