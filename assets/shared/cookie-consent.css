@@ -1,6 +1,6 @@
 /* One consent component; no site/Header/Footer theme overrides. */
 .ga-cookie-panel{display:none!important;position:relative!important;z-index:auto!important;box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:min(1288px,var(--ga-cookie-panel-max,1288px))!important;margin:16px auto 16px max(16px,calc((100% - 1288px)/2))!important;padding:20px!important;background:#0d2744!important;color:#e5efff!important;border:1px solid #36506b!important;border-radius:14px!important;font:15px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif!important;text-align:left!important}
-html[data-ga-privacy-ui][data-ga-consent="unknown"]:not([data-ga-cookie-dismissed]) .ga-cookie-panel,html[data-ga-privacy-ui][data-ga-cookie-open] .ga-cookie-panel{display:block!important}
+html[data-ga-privacy-ui][data-ga-cookie-open] .ga-cookie-panel{display:block!important}
 html[data-ga-cookie-nav-suspended] .ga-cookie-panel{display:none!important}
 .ga-cookie-panel .ga-cookie-content{box-sizing:border-box!important;width:auto!important;max-width:var(--ga-cookie-safe-max,100%)!important;margin:0!important;padding:0!important;min-width:0!important}
 .ga-cookie-panel h2{color:#a7dfff!important;font:700 19px/1.4 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif!important;margin:0 0 8px!important;padding:0!important;border:0!important;letter-spacing:normal!important;text-align:left!important}
