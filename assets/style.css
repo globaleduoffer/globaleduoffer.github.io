@@ -240,3 +240,78 @@ html:is([lang="en"], :where([lang="zh-CN"][data-service-template="legalization-e
   font-weight: 700;
   letter-spacing: 0.2px;
 }
+
+/* Stage 2H.2: opt-in English navigation safety, expanded states only. */
+nav.navbar[data-ga-nav-safe~="2H2"] .dropdown-menu.show,
+nav.navbar[data-ga-nav-safe~="2H2"] .dropdown:hover > .dropdown-menu,
+nav.navbar[data-ga-nav-safe~="2H2"] .dropdown:focus-within > .dropdown-menu {
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 991.98px) {
+  nav.navbar[data-ga-nav-safe~="2H2"] .navbar-collapse:is(.show, .collapsing) {
+    box-sizing: border-box;
+    padding-inline-end: 164px !important;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+  }
+  nav.navbar[data-ga-nav-safe~="2H2"] .navbar-collapse:is(.show, .collapsing) .dropdown-menu {
+    box-sizing: border-box;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  nav.navbar[data-ga-nav-safe~="2H2"] .navbar-collapse:is(.show, .collapsing) .dropdown-item {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 768px) {
+  nav.navbar[data-ga-nav-safe~="2H2"] .navbar-collapse:is(.show, .collapsing) {
+    padding-inline-end: 82px !important;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  nav.navbar.navbar-expand-xl[data-ga-nav-safe~="2H2"] .navbar-collapse:is(.show, .collapsing) {
+    box-sizing: border-box;
+    padding-inline-end: 164px !important;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+  }
+  nav.navbar.navbar-expand-xl[data-ga-nav-safe~="2H2"] .navbar-collapse:is(.show, .collapsing) .dropdown-menu {
+    box-sizing: border-box;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  nav.navbar.navbar-expand-xl[data-ga-nav-safe~="2H2"] .navbar-collapse:is(.show, .collapsing) .dropdown-item {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  nav.navbar.navbar-expand-lg[data-ga-nav-safe~="2H2"] .navbar-nav > .nav-item:nth-child(n+3).show > .dropdown-menu,
+  nav.navbar.navbar-expand-lg[data-ga-nav-safe~="2H2"] .navbar-nav > .nav-item:nth-child(n+3):hover > .dropdown-menu,
+  nav.navbar.navbar-expand-lg[data-ga-nav-safe~="2H2"] .navbar-nav > .nav-item:nth-child(n+3):focus-within > .dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+  }
+}
+
+/* Legacy compact float becomes a wider pill at 768px. */
+@media (min-width: 576px) and (max-width: 768px) {
+  nav.navbar[data-ga-nav-safe~="legacy"] .navbar-collapse:is(.show, .collapsing) {
+    padding-inline-end: 164px !important;
+  }
+}
+/* Keep body content below the viewport while either legacy menu is expanded.
+   The navigation itself scrolls in the reserved, unclipped safe channel. */
+@media (max-width: 991.98px) {
+  nav.navbar[data-ga-nav-safe~="legacy"]:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
+    min-height: 100dvh;
+    align-items: flex-start;
+  }
+}
