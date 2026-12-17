@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script src="/assets/shared/analytics.js"></script><script src="/assets/shared/zh-header.js"></script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>中国无犯罪证明服务 | 深圳环球学旅教育科技有限公司</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <style>
+
+    /* --- Hero section --- */
+    .hero-section {
+      background: linear-gradient(135deg, #1e3a8a, #020617);
+      color: #fff;
+      padding: 4.5rem 0 5.5rem;
+    }
+
+    .hero-kicker {
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      opacity: 0.85;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      max-width: 32rem;
+      opacity: 0.9;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+    }
+
+    .hero-btn {
+      background-color: #22c55e;
+      border-radius: 999px;
+      padding: 0.55rem 1.4rem;
+      font-weight: 500;
+      border: none;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(22, 163, 74, 0.35);
+    }
+
+    .hero-btn:hover {
+      background-color: #16a34a;
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .hero-illustration {
+      border-radius: 32px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow:
+        0 22px 50px rgba(15, 23, 42, 0.55),
+        0 0 0 1px rgba(148, 163, 184, 0.2);
+    }
+
+    .hero-illustration img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .navbar {
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+    }
+
+    .navbar-brand span {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 0.95rem;
+      padding: 0.4rem 0.9rem;
+    }
+
+    .navbar-nav .nav-link.active {
+      font-weight: 600;
+    }
+
+    .navbar .dropdown-menu {
+      background-color: #111827;
+      border-radius: 0;
+      border: none;
+      padding: 0.7rem 0;
+      min-width: 260px;
+    }
+
+    .navbar .dropdown-item {
+      color: #e5e7eb;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.92rem;
+      white-space: normal;
+    }
+
+    .navbar .dropdown-item:hover,
+    .navbar .dropdown-item:focus {
+      background-color: #1f2937;
+      color: #fff;
+    }
+
+    .lang-btn {
+      font-size: 0.9rem;
+      margin-left: 0.5rem;
+      text-decoration: none;
+    }
+
+    .lang-btn:hover {
+      text-decoration: underline;
+    }
+  
+
+    .page-hero {
+      background: linear-gradient(135deg, #1e3a8a, #020617);
+      color: #fff;
+      padding: 4rem 0 4.5rem;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .page-hero p {
+      max-width: 40rem;
+      opacity: 0.9;
+    }
+    .page-hero .hero-illustration {
+      border-radius: 32px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow:
+        0 22px 50px rgba(15, 23, 42, 0.55),
+        0 0 0 1px rgba(148, 163, 184, 0.2);
+      min-height: 260px;
+    }
+    .page-hero .hero-illustration img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section-note {
+      background-color: #f9fafb;
+      padding: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .section-note a {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    .steps-section {
+      padding: 3.5rem 0 3.8rem;
+      background-color: #ffffff;
+    }
+    .steps-section h2 {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .step-card {
+      text-align: center;
+      padding: 1.8rem 1.3rem;
+    }
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: #22c55e;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .step-text {
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    .fees-section {
+      padding: 3.5rem 0 4rem;
+      background-image: linear-gradient(to bottom, rgba(15,23,42,0.88), rgba(15,23,42,0.96)), url('https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #e5e7eb;
+    }
+    .fees-card {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .fees-card h2 {
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .fees-card p {
+      margin-bottom: 0.85rem;
+    }
+    .fees-divider {
+      width: 80px;
+      height: 2px;
+      background-color: #38bdf8;
+      margin: 0.5rem auto 1.5rem;
+    }
+
+  
+/* CTA buttons in navbar */
+.cta-btn,
+.cta-btn-outline {
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+  .cta-btn,
+  .cta-btn-outline {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+</style>
+
+  <style>
+    .cases-hero {
+      background: linear-gradient(135deg, #1e3a8a, #020617);
+      color: #fff;
+      padding: 3.5rem 0 3.5rem;
+    }
+    .cases-hero h1 {
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .cases-hero p {
+      max-width: 40rem;
+      opacity: 0.9;
+      margin-bottom: 0;
+    }
+    .case-list-section {
+      padding: 3rem 0 3.5rem;
+      background-color: #f9fafb;
+    }
+    .case-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 1.5rem 1.6rem;
+      margin-bottom: 1.3rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .case-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+    .case-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 0.35rem;
+    }
+    .case-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #0f172a;
+    }
+    .case-meta {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 0.4rem;
+    }
+    .case-excerpt {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 0.55rem;
+    }
+    .case-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .case-link i {
+      font-size: 0.8rem;
+      margin-left: 0.15rem;
+    }
+    .case-tag-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      margin-right: 0.3rem;
+      margin-top: 0.15rem;
+    }
+    .case-detail {
+      padding: 3rem 0 3.5rem;
+      background-color: #ffffff;
+    }
+    .case-detail h1 {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .case-detail-lead {
+      font-size: 1rem;
+      color: #4b5563;
+      margin-bottom: 1.5rem;
+    }
+    .case-detail-meta {
+      font-size: 0.88rem;
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+    .case-detail h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 1.8rem;
+      margin-bottom: 0.8rem;
+      color: #0f172a;
+    }
+    .case-detail h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 1.4rem;
+      margin-bottom: 0.45rem;
+    }
+    .case-detail p {
+      font-size: 0.97rem;
+      color: #374151;
+      line-height: 1.7;
+      margin-bottom: 0.65rem;
+    }
+    .case-detail ul,
+    .case-detail ol {
+      padding-left: 1.1rem;
+      margin-bottom: 0.85rem;
+    }
+    .case-detail li {
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 0.3rem;
+    }
+    .case-highlight {
+      border-left: 3px solid #2563eb;
+      background-color: #f3f4ff;
+      padding: 0.8rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      color: #1f2937;
+      margin: 1.3rem 0;
+    }
+    .breadcrumb-nav {
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+      color: #9ca3af;
+    }
+    .breadcrumb-nav a {
+      color: #9ca3af;
+      text-decoration: none;
+    }
+    .breadcrumb-nav a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+      .cases-hero {
+        padding: 2.7rem 0 2.9rem;
+      }
+      .case-card {
+        padding: 1.2rem 1.25rem;
+      }
+      .case-detail {
+        padding: 2.4rem 0 2.8rem;
+      }
+    }
+  </style>
+
+
+<style>
+/* Floating WhatsApp button (inline fallback so it works on every page) */
+.wa-float{
+  position:fixed; right:18px; bottom:18px; z-index:9999;
+  display:inline-flex; align-items:center; gap:10px;
+  padding:12px 14px; border-radius:999px;
+  background:#1f8f4d; color:#fff !important;
+  text-decoration:none !important;
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+  font-weight:600; font-size:14px;
+}
+.wa-float:hover{opacity:.92;}
+.wa-float .wa-ico{font-size:16px; line-height:1;}
+@media (max-width:640px){ .wa-float .wa-text{display:none;} .wa-float{padding:12px;} }
+
+/* Navbar WhatsApp: subtle pill (works even if external CSS missing) */
+.nav-wa-text{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(31,143,77,.55);
+  color:#1f8f4d !important;
+  text-decoration:none !important;
+  font-weight:600;
+}
+.nav-wa-text:hover{opacity:.9;}
+</style>
+
+<link rel="stylesheet" href="/assets/shared/zh-header.css"><link rel="stylesheet" href="/assets/shared/cookie-consent.css"><script defer src="/assets/shared/cookie-consent.js"></script>
+
+<link rel="stylesheet" href="/assets/globalattest-footer-phase1.css" data-ga-footer-resource="2H4">
+
+<style id="stage-2h4-footer-safety">
+footer.ga-footer[data-ga-footer="2H4"] { position: relative; height: auto !important; min-height: 0; box-sizing: border-box; padding-inline-end: clamp(0px, calc(164px - (100vw - 1440px) / 2), 164px) !important; }
+@media (max-width: 575px) { footer.ga-footer[data-ga-footer="2H4"] { padding-inline-end: 82px !important; } }
+footer.ga-footer[data-ga-footer="2H4"] .ga-footer-column { min-width: 0; }
+footer.ga-footer[data-ga-footer="2H4"] a { overflow-wrap: anywhere; }
+footer.ga-footer[data-ga-footer="2H4"] .ga-footer-review-row { flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header class="ga-zh-header" data-ga-zh-header="1.0"><div class="gzh-row"><a class="gzh-brand" href="https://globalattest.com/zh/"><img src="https://globalattest.com/assets/images/logo-global-attest.png" alt="Global Attest" width="1211" height="198" decoding="async"></a><button type="button" class="gzh-toggle" hidden aria-controls="gzh-panel" aria-expanded="false" aria-label="展开主导航"><span aria-hidden="true">☰</span></button><nav class="gzh-panel navbar-collapse" id="gzh-panel" aria-label="中文主导航"><a class="gzh-top" href="https://globalattest.com/zh/">首页</a><details class="gzh-dropdown" data-gzh-menu="services"><summary class="gzh-summary" aria-controls="gzh-services">服务</summary><div class="gzh-submenu" id="gzh-services"><a class="gzh-item" href="https://globalattest.com/china-police-certificate-zh.html">中国无犯罪证明（PCC）</a><p class="gzh-section-title">PCC 按国家</p><a class="gzh-item" href="https://globalattest.com/china-police-certificate-canada-pr.html">加拿大（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-usa.html">美国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-australia.html">澳大利亚（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-united-kingdom.html">英国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-germany.html">德国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-france.html">法国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-spain.html">西班牙（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-new-zealand.html">新西兰（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-by-country.html">全部国家（英文）</a><a class="gzh-item" href="https://globalattest.com/city-grid.html">按城市查看 PCC</a><p class="gzh-section-title">其他文件服务</p><a class="gzh-item" href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a><p class="gzh-section-title">海牙认证（附加证明书）</p><a class="gzh-item" href="https://globalattest.com/china-hague-apostille-services-zh.html">中国海牙认证服务</a><a class="gzh-item" href="https://globalattest.com/china-degree-apostille-zh.html">中国学历海牙认证</a><p class="gzh-section-title">领事认证</p><a class="gzh-item" href="https://globalattest.com/china-embassy-consular-legalization-zh.html">使馆 / 领事认证</a><a class="gzh-item" href="https://globalattest.com/study-in-china-zh.html">来华留学</a><a class="gzh-item" href="https://globalattest.com/wes-cn.html">WES 学历认证</a></div></details><details class="gzh-dropdown" data-gzh-menu="resources"><summary class="gzh-summary" aria-controls="gzh-resources">资源中心</summary><div class="gzh-submenu" id="gzh-resources"><a class="gzh-item" href="https://globalattest.com/resources-zh.html">全部资源</a><a class="gzh-item" href="https://globalattest.com/china-no-criminal-record-certificate-zh.html">中国无犯罪证明办理指南</a><a class="gzh-item" href="https://globalattest.com/china-police-clearance-certificate-samples-zh.html">中国无犯罪证明样本</a><a class="gzh-item" href="https://globalattest.com/china-temporary-residence-registration-form-samples-zh.html">临时住宿登记表样本</a><a class="gzh-item" href="https://globalattest.com/china-apostille-samples-zh.html">海牙认证样本</a><a class="gzh-item" href="https://globalattest.com/embassy-authentication-samples-zh.html">使馆认证样本</a><a class="gzh-item" href="https://globalattest.com/china-degree-transcript-verification-chsi-resource-center-zh.html">CHSI 学历认证资源</a><a class="gzh-item" href="https://globalattest.com/wes-evaluation-report-samples-zh.html">WES 评估报告样本</a><a class="gzh-item" href="https://globalattest.com/wes-guide-zh.html">WES加拿大ECA指南</a><a class="gzh-item" href="https://globalattest.com/certification-guides-zh.html">认证指南总览</a><a class="gzh-item" href="https://globalattest.com/faq.html">常见问题</a></div></details><details class="gzh-dropdown" data-gzh-menu="blog"><summary class="gzh-summary" aria-controls="gzh-blog">博客</summary><div class="gzh-submenu" id="gzh-blog"><a class="gzh-item" href="https://globalattest.com/blog-zh.html">所有文章</a><hr class="gzh-divider"><p class="gzh-section-title">中国无犯罪证明</p><a class="gzh-item" href="https://globalattest.com/china-police-certificate-guides.html">中国无犯罪证明指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-by-country.html">PCC 按国家（英文）</a><hr class="gzh-divider"><p class="gzh-section-title">文件认证</p><a class="gzh-item" href="https://globalattest.com/china-apostille-guides.html">中国海牙认证指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/china-hague-apostille-services-zh.html">海牙认证服务</a><a class="gzh-item" href="https://globalattest.com/embassy-certification-guide-zh.html">使馆 / 领事认证</a><hr class="gzh-divider"><p class="gzh-section-title">教育与学历</p><a class="gzh-item" href="https://globalattest.com/china-academic-document-guides.html">学历文件指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a><a class="gzh-item" href="https://globalattest.com/wes-cn.html">WES 学历认证</a></div></details><a class="gzh-top" href="https://globalattest.com/cases.html">成功案例</a><a class="gzh-top" href="https://globalattest.com/wfoe-china.html">公司注册（英文）</a><a class="gzh-top" href="https://globalattest.com/about.html">关于我们</a><a class="gzh-top" href="https://globalattest.com/reviews.html">客户评价</a><a class="gzh-contact" href="https://globalattest.com/contact-zh.html">联系我们</a><a class="gzh-whatsapp" href="https://wa.me/8617620130150" target="_blank" rel="noopener noreferrer">WhatsApp</a><div class="gzh-languages"><a class="gzh-lang" lang="zh-Hans" href="https://globalattest.com/case-pcc.html" aria-label="当前中文页面">中文</a><a class="gzh-lang" lang="en" href="https://globalattest.com/" title="没有已确认的逐页英文对应；打开现有英文入口">EN · Home</a></div></nav></div><span data-gzh-built hidden></span></header>
+<section class="ga-cookie-panel" aria-labelledby="ga-cookie-title"><div class="ga-cookie-content"><h2 id="ga-cookie-title" tabindex="-1">您的隐私选择</h2><p>我们使用可选的分析Cookie了解网站使用情况并改善服务。您可以接受或拒绝分析Cookie，这不会影响您正常浏览网站或联系我们。</p><div class="ga-cookie-actions"><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="accepted">接受分析Cookie</button><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="rejected">拒绝非必要Cookie</button></div><p><a href="/privacy-policy.html#analytics-zh">分析Cookie说明</a><button type="button" class="ga-cookie-close">暂不选择／关闭设置</button></p><p class="ga-cookie-status" role="status" aria-live="polite"></p></div></section>
+
+
+
+<section class="case-detail">
+  <div class="container col-lg-8">
+    <p class="breadcrumb-nav"><a href="index.html">首页</a> · <a href="cases.html">案例</a> · 中国无犯罪证明</p>
+    <h1>案例：人在海外，如何在不回国的情况下补办中国无犯罪记录证明？</h1>
+    <p class="case-detail-lead">
+      本案例基于我们日常经手的典型需求整理，已对个人信息和细节做匿名处理。
+      你可以把它当作一份“人在境外办理中国无犯罪证明”的标准流程参考。
+    </p>
+    <p class="case-detail-meta">
+      适用人群：曾在中国长期工作 / 学习、目前已在海外的外籍人士<br/>
+      办理用途：加拿大移民背景审查 · 出具材料：中国无犯罪记录证明（含英文翻译）
+    </p>
+
+    <h2>一、客户背景与难点</h2>
+    <p>
+      客户 A 是一名在华工作过 5 年的外籍人士，目前人在加拿大申请永久居民（PR）。
+      移民局要求他提供在中国期间的 <strong>无犯罪记录证明</strong>，覆盖所有在华居住年份。
+    </p>
+    <ul>
+      <li>客户已离开中国超过 4 年，不方便亲自回国办理；</li>
+      <li>在北京和深圳都有居住与工作记录，不确定应在哪个城市开具证明；</li>
+      <li>当年在中国的房屋租赁合同和工作证明已经找不到了；</li>
+      <li>移民局对出证时间有期限要求，希望 6–8 周内完成。</li>
+    </ul>
+
+    <h2>二、我们给出的整体方案</h2>
+    <p>
+      在初步评估后，我们给客户设计了一条“不回国、由代理全程代办”的路径，核心思路是：
+    </p>
+    <ol>
+      <li>根据在华时间轴，明确需要出具无犯罪记录的城市与年份；</li>
+      <li>用能取得的材料（护照出入境记录、旧工卡扫描件等）替代传统居住证明；</li>
+      <li>由我们在中国本地窗口递交申请、补充说明并负责取件寄送；</li>
+      <li>出具中英文版本，并按加拿大移民局要求附翻译/声明。</li>
+    </ol>
+
+    <div class="case-highlight">
+      小提示：很多城市并没有强制要求必须提供纸质房屋租赁合同，只要能合理证明在当地停留，
+      比如入境章、签证类型、社保或纳税记录，就有机会通过人工审核。
+    </div>
+
+    <h2>三、具体办理流程拆解</h2>
+
+    <h3>步骤 1：梳理在华时间与城市</h3>
+    <p>
+      我们让客户按年份回忆在中国的城市与单位，并结合护照上的入境章，整理出一条时间线。
+      最终确认：在北京工作 3 年，在深圳工作 2 年，均为合法就业签证。
+    </p>
+
+    <h3>步骤 2：确认出证城市与材料清单</h3>
+    <p>
+      结合当地政策，我们建议客户以最近工作地深圳作为主要出证城市，
+      同时预留北京的备选方案，以防审核部门认为需分别开具。
+    </p>
+    <ul>
+      <li>护照信息页、包含中国签证与出入境记录的页面扫描件；</li>
+      <li>在华工作单位开具的在职/离职证明扫描件（可由 HR 补开并盖章后传来）；</li>
+      <li>授权书与委托书，由客户在加拿大签字后扫描上传；</li>
+      <li>申请表和情况说明，由我们草拟后供客户确认签字。</li>
+    </ul>
+
+    <h3>步骤 3：由我们在中国窗口现场递交</h3>
+    <p>
+      材料确认无误后，我们在深圳的受理窗口以代理身份提交申请，
+      并当场说明客户已在境外、无法提供部分传统纸质居住证明的原因。
+    </p>
+
+    <h3>步骤 4：出具无犯罪记录证明并核对信息</h3>
+    <p>
+      大约 15 个工作日后，当地公安机关出具了中文版无犯罪记录证明。
+      我们在窗口领取后，第一时间核对：
+    </p>
+    <ul>
+      <li>姓名拼写是否完全与护照一致；</li>
+      <li>护照号码是否为当前有效护照号码；</li>
+      <li>覆盖的时间段是否包括移民局要求的年限。</li>
+    </ul>
+
+    <h3>步骤 5：翻译、公证及寄送</h3>
+    <p>
+      根据加拿大移民局的要求，客户只需提供经正规翻译机构翻译的英文版本即可，
+      无需另行做海牙或使馆认证。因此我们安排合作的翻译机构出具中英对照件，
+      并统一快递寄往客户在加拿大的住址。
+    </p>
+
+    <h2>四、时间与结果</h2>
+    <ul>
+      <li>材料准备与线上沟通：约 1 周；</li>
+      <li>公安机关受理与出证：约 3 周；</li>
+      <li>翻译与国际寄送：约 1–1.5 周。</li>
+    </ul>
+    <p>
+      从首次沟通到客户在加拿大收到全套文件，总共约 <strong>5 周左右</strong>，
+      符合移民局所给的时间窗口。后续客户顺利通过背景审查，完成永居申请。
+    </p>
+
+    <div class="case-highlight">
+      如果你也曾在中国居住或工作，现在人已经在海外，需要办理中国无犯罪记录证明，
+      可以先把：<strong>在华城市、停留年份、签证类型、目前国家与用途</strong> 发给我们，
+      我们会给出是否可行、预计时间以及是否需要做海牙 / 使馆认证的判断。
+    </div>
+
+  </div>
+</section>
+
+<footer aria-label="Global Attest 页脚" class="ga-footer" data-ga-footer="2H4">
+<div class="ga-footer-shell">
+<div class="ga-footer-top">
+<div class="ga-footer-brand">
+<a aria-label="Global Attest 首页" class="ga-footer-logo" href="https://globalattest.com/zh/">
+<img alt="Global Attest — 中国文件服务" decoding="async" height="208" loading="lazy" src="https://globalattest.com/assets/images/footer/global-attest-footer-logo.png" width="600">
+</a>
+<p class="ga-footer-intro">面向国际客户的中国文件服务、公司注册及教育支持。</p>
+<!-- Static local star artwork checked against the public Trustpilot page; not an auto-updating widget. -->
+<a aria-label="在 Trustpilot 阅读客户反馈（新标签页打开）" class="ga-footer-review-preview" href="https://www.trustpilot.com/review/globalattest.com" rel="noopener noreferrer" target="_blank">
+<span class="ga-footer-review-row"><span class="ga-footer-review-brand">Trustpilot</span><img alt="Trustpilot 星级图示" class="ga-footer-review-star-strip" height="23" src="https://globalattest.com/assets/images/footer/trustpilot-stars-4-5.svg" width="120"></span>
+<span class="ga-footer-review-cta">阅读客户反馈 <span aria-hidden="true" class="ga-footer-review-arrow">→</span></span>
+</a>
+</div>
+<nav aria-label="页脚服务导航" class="ga-footer-column">
+<h2>服务</h2>
+<ul><li><a href="https://globalattest.com/china-police-certificate-zh.html">中国无犯罪证明</a></li><li><a href="https://globalattest.com/china-hague-apostille-services-zh.html">中国海牙认证服务</a></li><li><a href="https://globalattest.com/china-embassy-consular-legalization-zh.html">使领馆认证</a></li><li><a href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a></li><li><a href="https://globalattest.com/wes-cn.html">WES学历认证支持</a></li><li><a href="https://globalattest.com/wfoe-china.html">公司注册（英文）</a></li><li><a href="https://globalattest.com/study-in-china-zh.html">来华留学</a></li></ul></nav>
+<nav aria-label="页脚公司导航" class="ga-footer-column">
+<h2>关于公司</h2>
+<ul><li><a href="https://globalattest.com/about.html">关于我们</a></li><li><a href="https://globalattest.com/about.html#our-team">我们的团队</a></li><li><a href="https://globalattest.com/cases.html">成功案例</a></li><li><a href="https://globalattest.com/reviews.html">客户评价</a></li></ul></nav>
+<nav aria-label="页脚资源导航" class="ga-footer-column">
+<h2>资源中心</h2>
+<ul><li><a href="https://globalattest.com/china-police-certificate-guides.html">中国无犯罪证明专题汇总（英文）</a></li><li><a href="https://globalattest.com/city-grid.html">城市办理指南</a></li><li><a href="https://globalattest.com/resources-zh.html">文件样本</a></li><li><a href="https://globalattest.com/contact-zh.html">联系我们</a></li><li><a href="https://wa.me/8617620130150" target="_blank" rel="noopener noreferrer">WhatsApp</a></li></ul></nav>
+</div>
+<section aria-labelledby="ga-footer-payment-heading" class="ga-footer-payments">
+<h2 id="ga-footer-payment-heading">支持的付款方式</h2>
+<ul aria-label="支持的付款方式" class="ga-footer-payment-list">
+<li>PayPal</li>
+<li>Visa</li>
+<li>Mastercard</li>
+<li>Wise</li>
+<li>银行转账</li>
+<li class="ga-footer-payment-bilingual ga-footer-payment-alipay"><span aria-hidden="true" class="ga-footer-payment-icon"></span><span>支付宝 · Alipay</span></li>
+<li class="ga-footer-payment-bilingual ga-footer-payment-wechat"><span aria-hidden="true" class="ga-footer-payment-icon"></span><span>微信支付 · WeChat Pay</span></li>
+</ul>
+<p>付款前先确认个案可行性与服务费用。</p>
+</section>
+<div class="ga-footer-bottom">
+<p class="ga-footer-copyright">© <span id="y">2026</span> 深圳市环球学旅教育科技有限公司 · Global Attest. 版权所有。</p><nav aria-label="页脚政策导航">
+<ul class="ga-footer-policies">
+<li><a href="https://globalattest.com/privacy-policy.html">隐私政策（英文）</a></li>
+<li><a href="https://globalattest.com/terms-of-service.html">服务条款（英文）</a></li>
+<li><a href="https://globalattest.com/refund-cancellation-policy.html">退款政策（英文）</a></li>
+<li><a href="https://globalattest.com/payment-information.html">付款说明（英文）</a></li>
+</ul>
+</nav>
+<p class="ga-footer-location">中国深圳</p>
+</div>
+<p class="ga-footer-disclaimer">Global Attest 为独立文件服务提供方，与任何政府机关均无隶属关系。</p>
+</div>
+
+<div class="ga-cookie-settings-row"><span class="ga-cookie-settings-inner"><a class="ga-cookie-settings" data-ga-cookie-settings="1" href="https://globalattest.com/privacy-policy.html#analytics-zh">Cookie设置</a></span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/main.js"></script>
+
+<a class="wa-float" href="https://wa.me/8618382170804" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+</body>
+</html>
