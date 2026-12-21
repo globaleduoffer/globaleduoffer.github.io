@@ -272,81 +272,342 @@ footer.ga-footer[data-ga-footer="2H4"] .ga-footer-column { min-width: 0; }
 footer.ga-footer[data-ga-footer="2H4"] a { overflow-wrap: anywhere; }
 footer.ga-footer[data-ga-footer="2H4"] .ga-footer-review-row { flex-wrap: wrap; }
 </style>
-</head>
+<style id="stage-2i3-summary-design">/* Canada country guide only. No shared declarations or other country pages changed. */
+#ga-city-summary-main { --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --font-formal-sans:var(--ga-font-en-body); --cp-font:var(--ga-font-en-body,"Source Sans 3",sans-serif); --cp-ink:#102b50; --cp-blue:#076bfa; background:#fff; }
+#ga-city-summary-main .city-guides-v2 { color:var(--cp-ink); font-family:var(--cp-font); }
+/* The shared English typography uses !important; this page follows the approved homepage sans-serif component hierarchy. */
+#ga-city-summary-main .city-guides-v2 :is(h1,h2,h3,p,li,a,span,summary,dt,dd) { font-family:var(--cp-font) !important; }
+#ga-city-summary-main .city-guides-v2 :is(h1,h2,h3) { font-weight:700 !important; letter-spacing:-.025em !important; }
+#ga-city-summary-main .cp-shell { width:89%; max-width:1320px; margin-inline:auto; }
+#ga-city-summary-main .city-guides-v2 p { line-height:1.65; }
+#ga-city-summary-main .city-guides-v2 a { color:#075fca; text-underline-offset:3px; }
+#ga-city-summary-main .city-guides-v2 :is(a,summary):focus-visible { outline:3px solid #24bce8; outline-offset:4px; }
+#ga-city-summary-main .cp-skip { position:absolute; top:-100px; left:16px; z-index:30; padding:12px 18px; background:#fff; color:#102b50; }
+#ga-city-summary-main .cp-skip:focus { top:8px; }
+#ga-city-summary-main .cp-hero { overflow:hidden; position:relative; padding:0; color:#fff; background:radial-gradient(ellipse at 80% 45%,#12416c,transparent 67%),linear-gradient(115deg,#04172e,#092a50); }
+#ga-city-summary-main .cp-hero-grid { display:grid; grid-template-columns:1fr 1.08fr; gap:28px; align-items:center; min-height:440px; padding:46px 0; position:relative; }
+#ga-city-summary-main .cp-hero-copy { position:relative; z-index:1; min-width:0; }
+#ga-city-summary-main .cp-eyebrow { color:#30e3ee; font-size:12px; font-weight:700; letter-spacing:.09em; margin:0 0 14px; }
+#ga-city-summary-main .cp-hero h1 { color:#fff; font-size:clamp(34px,3.4vw,50px); line-height:1.08; max-width:620px; margin:0 0 20px; }
+#ga-city-summary-main .cp-lead { color:#e2edfa; font-size:18px; max-width:570px; margin:0 0 25px; }
+#ga-city-summary-main .cp-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+#ga-city-summary-main .city-guides-v2 .cp-btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; padding:10px 18px; border:1px solid; border-radius:8px; font-size:16px; font-weight:600; line-height:1.5; text-decoration:none; white-space:nowrap; color:#fff; transition:background-color .18s,border-color .18s; }
+#ga-city-summary-main .city-guides-v2 .cp-primary { background:linear-gradient(110deg,#007bff,#0063f6); border-color:#168dff; box-shadow:0 5px 20px #0066ee30; }
+#ga-city-summary-main .city-guides-v2 .cp-primary:hover { background:#0874f1; border-color:#82c5ff; }
+#ga-city-summary-main .cp-primary span { display:inline-flex; align-items:center; justify-content:center; width:25px; height:25px; border-radius:50%; background:#fff; color:#086ff0; font-size:19px; line-height:1; }
+#ga-city-summary-main .city-guides-v2 .cp-secondary { background:#061e3ab8; border-color:#bed0e0; backdrop-filter:blur(5px); }
+#ga-city-summary-main .city-guides-v2 .cp-secondary:hover { background:#103760; border-color:#fff; }
+#ga-city-summary-main .cp-secondary svg { color:#6be859; width:25px; height:25px; flex-shrink:0; }
+#ga-city-summary-main .cp-promises { display:flex; flex-wrap:wrap; gap:8px 17px; list-style:none; padding:0; margin:23px 0 0; font-size:13px; color:#d6e8fa; }
+#ga-city-summary-main .cp-promises li::before { content:"✓"; color:#28e6ed; margin-right:7px; }
+#ga-city-summary-main .cp-hero-art { margin:0 -8% 0 -5%; min-width:0; position:relative; }
+#ga-city-summary-main .cp-hero-art img { display:block; width:100%; height:410px; object-fit:cover; object-position:center 56%; mix-blend-mode:screen; -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent),linear-gradient(0deg,transparent,#000 12%,#000 86%,transparent); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent),linear-gradient(0deg,transparent,#000 12%,#000 86%,transparent); mask-composite:intersect; }
+#ga-city-summary-main .cp-hero-art figcaption { position:absolute; right:11%; bottom:24px; color:#d5eaff; font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
+#ga-city-summary-main .cp-benefits { background:#04182e; border-block:1px solid #245076; color:#fff; }
+#ga-city-summary-main .cp-benefit-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding-block:23px; }
+#ga-city-summary-main .cp-benefit-grid>div { display:flex; align-items:center; gap:15px; padding-inline:23px; border-right:1px solid #35516b; min-width:0; }
+#ga-city-summary-main .cp-benefit-grid>div:first-child { padding-left:0; }
+#ga-city-summary-main .cp-benefit-grid>div:last-child { padding-right:0; border:0; }
+#ga-city-summary-main .cp-benefit-grid i { font-size:29px; color:#16d7e9; flex-shrink:0; }
+#ga-city-summary-main .cp-benefit-grid h2 { color:#fff; font-size:17px; line-height:1.25; margin:0 0 4px; }
+#ga-city-summary-main .cp-benefit-grid p { color:#c8dcef; font-size:13px; line-height:1.4; margin:0; }
+#ga-city-summary-main .cp-content { background:linear-gradient(#f6f9ff,#fff 60%); }
+#ga-city-summary-main .cp-section { padding-top:52px; }
+#ga-city-summary-main .cp-section h2 { color:#102b50; font-size:clamp(26px,2.3vw,34px); line-height:1.16; margin:0 0 19px; }
+#ga-city-summary-main .cp-section h3 { font-size:21px; color:#102b50; line-height:1.25; margin:0 0 12px; }
+#ga-city-summary-main .cp-section p,#ga-city-summary-main .cp-section li,#ga-city-summary-main .cp-section dd { font-size:16px; }
+#ga-city-summary-main .cp-section ul { padding-left:21px; margin-bottom:16px; }
+#ga-city-summary-main .cp-section li+li { margin-top:8px; }
+#ga-city-summary-main .cp-kicker { color:#076bfa; font-size:14px; line-height:1.3; font-weight:700; margin:0 0 8px; }
+#ga-city-summary-main .cp-overview { display:grid; grid-template-columns:1.5fr 1fr; gap:42px; align-items:start; }
+#ga-city-summary-main .cp-card { background:linear-gradient(135deg,#fff,#f2f6fd); border:1px solid #dee8f6; border-radius:12px; box-shadow:0 4px 15px #173d6c0b; padding:25px; min-width:0; }
+#ga-city-summary-main .cp-uses { position:relative; overflow:hidden; background:linear-gradient(120deg,#f0f5ff,#e6eefc); }
+#ga-city-summary-main .cp-uses li { position:relative; }
+#ga-city-summary-main .cp-country-mark { position:absolute; right:10px; top:-15px; font-size:110px; font-weight:700; color:#c9d9f04d; pointer-events:none; }
+#ga-city-summary-main .cp-uses :is(h3,ul,p) { position:relative; }
+#ga-city-summary-main .cp-uses p { font-size:13px; margin:12px 0 0; color:#52657b; }
+#ga-city-summary-main .cp-jump-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:28px; }
+#ga-city-summary-main .city-guides-v2 .cp-jump { color:#102b50; text-decoration:none; padding:24px 22px; position:relative; }
+#ga-city-summary-main .cp-jump>i { color:#0878ff; font-size:28px; margin-bottom:17px; }
+#ga-city-summary-main .cp-jump h3 { font-size:19px; margin-bottom:9px; }
+#ga-city-summary-main .cp-jump p { font-size:15px; line-height:1.45; margin:0 0 14px; }
+#ga-city-summary-main .cp-jump>span { display:block; text-align:right; color:#076bfa; }
+#ga-city-summary-main .cp-jump:hover { border-color:#9bc8ff; background:#eff6ff; }
+#ga-city-summary-main .cp-document-grid,#ga-city-summary-main .cp-two-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:23px; }
+#ga-city-summary-main .cp-document-grid h3 i { color:#0878ff; margin-right:9px; }
+#ga-city-summary-main .cp-document-grid ul { margin:0; }
+#ga-city-summary-main .cp-note { color:#52657b; font-size:14px !important; line-height:1.55; padding-top:16px; }
+#ga-city-summary-main .cp-section-intro { max-width:850px; }
+#ga-city-summary-main .cp-steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px; list-style:none; padding:7px 0 0; margin:0; }
+#ga-city-summary-main .cp-steps li { position:relative; text-align:center; margin:0; }
+#ga-city-summary-main .cp-step-icon { display:inline-flex; align-items:center; justify-content:center; width:58px; height:58px; border-radius:50%; color:#0878ff; background:#dfebff; font-size:25px; margin-bottom:15px; }
+#ga-city-summary-main .cp-steps li:not(:last-child)::after { content:""; position:absolute; border-top:1px dashed #a6c7f3; top:29px; left:calc(50% + 36px); width:calc(100% - 50px); }
+#ga-city-summary-main .cp-steps h3 { font-size:17px; margin-bottom:9px; }
+#ga-city-summary-main .cp-steps p { font-size:15px; line-height:1.45; margin:0; }
+#ga-city-summary-main .cp-practical { display:grid; grid-template-columns:1fr 1.15fr; gap:26px; align-items:start; }
+#ga-city-summary-main .cp-timing h2 { font-size:27px; }
+#ga-city-summary-main .cp-timing dl { margin:0 0 20px; }
+#ga-city-summary-main .cp-timing dl>div { display:grid; grid-template-columns:1fr 1.4fr; gap:18px; padding:14px 0; border-top:1px solid #dce6f5; }
+#ga-city-summary-main .cp-timing dt { font-size:15px; font-weight:700; }
+#ga-city-summary-main .cp-timing dd { margin:0; font-size:15px; line-height:1.45; }
+#ga-city-summary-main .cp-timing>p { font-size:15px; }
+#ga-city-summary-main .cp-faq-panel { min-width:0; }
+#ga-city-summary-main .cp-faq { margin:0 0 10px; border:1px solid #dfe8f4; border-radius:9px; background:#fff; box-shadow:0 3px 12px #13386d06; }
+#ga-city-summary-main .cp-faq summary { position:relative; cursor:pointer; list-style:none; padding:15px 42px 15px 18px; font-size:17px; font-weight:600; line-height:1.35; color:#102b50; }
+#ga-city-summary-main .cp-faq summary::-webkit-details-marker { display:none; }
+#ga-city-summary-main .cp-faq summary::after { content:"+"; position:absolute; right:17px; top:14px; color:#076bfa; font-size:22px; line-height:1; }
+#ga-city-summary-main .cp-faq[open] summary::after { content:"−"; }
+#ga-city-summary-main .cp-faq[open] summary { border-bottom:1px solid #e5edf7; }
+#ga-city-summary-main .cp-faq p { padding:16px 18px 18px; margin:0; color:#425c77; }
+#ga-city-summary-main .cp-related { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+#ga-city-summary-main .cp-related figure { margin:0; }
+#ga-city-summary-main .cp-related img { display:block; width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; border-radius:12px; }
+#ga-city-summary-main .cp-related figcaption { color:#62768e; font-size:12px; margin-top:8px; }
+#ga-city-summary-main .city-guides-v2 .cp-text-button { display:inline-flex; align-items:center; gap:15px; border:1px solid #0878ff; border-radius:7px; padding:10px 18px; text-decoration:none; font-weight:600; }
+#ga-city-summary-main .cp-other-cases { margin-top:28px; padding:24px; background:#f4f8fe; border-left:3px solid #0878ff; border-radius:0 10px 10px 0; }
+#ga-city-summary-main .cp-other-cases p:last-child { margin-bottom:0; }
+#ga-city-summary-main .cp-resource-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+#ga-city-summary-main .city-guides-v2 .cp-resource-grid>a { text-decoration:none; color:#52657b; }
+#ga-city-summary-main .cp-resource-grid h3 { font-size:21px; }
+#ga-city-summary-main .cp-resource-grid p { margin-bottom:0; }
+#ga-city-summary-main .cp-source-note { margin-top:22px; color:#52657b; font-size:14px; }
+#ga-city-summary-main .cp-source-note summary { cursor:pointer; padding-block:12px; min-height:44px; }
+#ga-city-summary-main .cp-source-note p,#ga-city-summary-main .cp-source-note li { font-size:14px; }
+#ga-city-summary-main .cp-resources { padding-bottom:45px; }
+#ga-city-summary-main .cp-bottom-cta { position:relative; overflow:hidden; background:radial-gradient(ellipse at 85% 85%,#0b4e87,transparent 58%),#041c37; padding:43px 0; color:#fff; }
+#ga-city-summary-main .cp-bottom-cta::after { content:""; position:absolute; inset:0 0 0 55%; background:url("https://globalattest.com/assets/cases-v2/success-stories-hero.webp") center 52%/cover no-repeat; opacity:.46; -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%); mask-image:linear-gradient(90deg,transparent,#000 45%); pointer-events:none; }
+#ga-city-summary-main .cp-bottom-cta .cp-shell { position:relative; z-index:1; }
+#ga-city-summary-main .cp-bottom-cta .cp-shell>div { max-width:780px; }
+#ga-city-summary-main .cp-bottom-cta h2 { font-size:clamp(27px,2.5vw,36px); line-height:1.15; color:#fff; margin:0 0 13px; }
+#ga-city-summary-main .cp-bottom-cta p { color:#e0ecfa; font-size:18px; max-width:650px; margin-bottom:23px; }
+#ga-city-summary-main .ga-footer { margin-top:0; }
+#ga-city-summary-main .cp-wa-float { position:fixed; z-index:20; right:20px; bottom:20px; display:flex; align-items:center; gap:8px; padding:12px 16px; border-radius:999px; background:#168346; color:#fff; font:600 15px/1.4 var(--cp-font); box-shadow:0 5px 20px #04182e33; text-decoration:none; }
+#ga-city-summary-main .cp-wa-float svg { width:25px; height:25px; }
+#ga-city-summary-main .cp-wa-float[hidden] { display:none; }
+#ga-city-summary-main .cp-wa-float:focus-visible { outline:3px solid #076bfa; outline-offset:4px; }
+#ga-city-summary-main .city-guides-v2 [id] { scroll-margin-top:20px; }
+@media(min-width:992px) and (max-width:1199.98px) {
+ #ga-city-summary-main .cp-actions .cp-btn { font-size:14px; min-height:44px; padding:9px 15px; gap:10px; }
+ #ga-city-summary-main .cp-hero h1 { font-size:38px; }
+ #ga-city-summary-main .cp-lead { font-size:17px; }
+}
+@media(max-width:991.98px) {
+ #ga-city-summary-main .cp-shell { width:calc(100% - 40px); }
+ #ga-city-summary-main .cp-hero-grid { grid-template-columns:1fr 1fr; gap:12px; padding-block:38px; }
+ #ga-city-summary-main .cp-hero h1 { font-size:36px; }
+ #ga-city-summary-main .cp-lead { font-size:16px; }
+ #ga-city-summary-main .cp-hero-art img { height:410px; }
+ #ga-city-summary-main .cp-actions { gap:10px; }
+ #ga-city-summary-main .cp-actions .cp-btn { white-space:normal; }
+ #ga-city-summary-main .cp-benefit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+ #ga-city-summary-main .cp-benefit-grid>div { padding:0; border:0; }
+ #ga-city-summary-main .cp-overview { grid-template-columns:1.25fr 1fr; gap:24px; }
+ #ga-city-summary-main .cp-jump-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #ga-city-summary-main .cp-steps { grid-template-columns:1fr; gap:19px; }
+ #ga-city-summary-main .cp-steps li { text-align:left; padding-left:78px; min-height:62px; }
+ #ga-city-summary-main .cp-step-icon { position:absolute; left:0; top:0; }
+ #ga-city-summary-main .cp-steps li:not(:last-child)::after { width:0; height:calc(100% - 38px); left:28px; top:64px; border-top:0; border-left:1px dashed #a6c7f3; }
+ #ga-city-summary-main .cp-practical { grid-template-columns:1fr; gap:32px; }
+ #ga-city-summary-main .cp-related { gap:24px; }
+ #ga-city-summary-main .cp-resource-grid { grid-template-columns:1fr; }
+}
+@media(max-width:575.98px) {
+ #ga-city-summary-main .cp-shell { width:calc(100% - 40px); }
+ #ga-city-summary-main .cp-hero-grid { grid-template-columns:1fr; padding:32px 0 10px; }
+ #ga-city-summary-main .cp-hero h1 { font-size:36px; line-height:1.08; }
+ #ga-city-summary-main .cp-eyebrow { font-size:11px; }
+ #ga-city-summary-main .cp-actions { flex-direction:column; align-items:stretch; }
+ #ga-city-summary-main .cp-actions .cp-btn { width:100%; min-height:50px; font-size:15px; padding:10px 14px; }
+ #ga-city-summary-main .cp-promises { gap:7px 13px; font-size:12px; margin-top:18px; }
+ #ga-city-summary-main .cp-hero-art { margin:0 -12px; }
+ #ga-city-summary-main .cp-hero-art img { height:auto; aspect-ratio:1.8/1; object-position:center 50%; }
+ #ga-city-summary-main .cp-hero-art figcaption { bottom:12px; right:8%; }
+ #ga-city-summary-main .cp-benefit-grid { gap:22px 16px; padding-block:22px; }
+ #ga-city-summary-main .cp-benefit-grid>div { align-items:flex-start; gap:9px; }
+ #ga-city-summary-main .cp-benefit-grid i { font-size:23px; }
+ #ga-city-summary-main .cp-benefit-grid h2 { font-size:15px; }
+ #ga-city-summary-main .cp-benefit-grid p { font-size:12px; }
+ #ga-city-summary-main .cp-section { padding-top:38px; }
+ #ga-city-summary-main .cp-overview,#ga-city-summary-main .cp-document-grid,#ga-city-summary-main .cp-two-grid,#ga-city-summary-main .cp-related { grid-template-columns:1fr; }
+ #ga-city-summary-main .cp-jump-grid { gap:12px; }
+ #ga-city-summary-main .cp-jump { padding:18px 15px; }
+ #ga-city-summary-main .cp-jump h3 { font-size:18px; }
+ #ga-city-summary-main .cp-jump p { font-size:14px; }
+ #ga-city-summary-main .cp-card { padding:21px; }
+ #ga-city-summary-main .cp-timing dl>div { grid-template-columns:1fr 1.25fr; gap:12px; }
+ #ga-city-summary-main .cp-faq summary { font-size:16px; }
+ #ga-city-summary-main .cp-bottom-cta::after { inset:0; opacity:.15; }
+ #ga-city-summary-main .cp-wa-float { padding:12px; right:14px; bottom:14px; }
+ #ga-city-summary-main .cp-wa-float span { display:none; }
+}
+@media(prefers-reduced-motion:reduce) { #ga-city-summary-main .cp-btn { transition:none; } }
+
+
+/* City hub: approved country-template tokens; every rule is page-scoped. */
+#ga-city-summary-main .city-guides-v2 {background:#f4f8ff;}
+#ga-city-summary-main .cg-hero {background:#041c38;}
+#ga-city-summary-main .cg-hero-media {position:absolute;inset:0 0 0 48%;margin:0;pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%);}
+#ga-city-summary-main .cg-hero-media::after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#041c3855,transparent 35%),linear-gradient(90deg,#041c3830,transparent 60%);}
+#ga-city-summary-main .cg-hero-media img {width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%;}
+#ga-city-summary-main .cg-hero .cp-hero-grid {grid-template-columns:minmax(0,48fr) minmax(0,52fr);min-height:460px;padding-block:48px;gap:20px;}
+#ga-city-summary-main .cg-hero .cp-lead {max-width:570px;font-size:17px;}
+#ga-city-summary-main .cg-hero .cp-eyebrow {display:inline-flex;align-items:center;gap:7px;color:#e3f5ff;background:#42729d66;border-radius:999px;padding:4px 10px;font-size:12px;}
+#ga-city-summary-main .cg-hero h1 {font-size:clamp(34px,3.4vw,48px);}
+#ga-city-summary-main .cp-benefit-grid {gap:20px;padding-block:22px;}
+#ga-city-summary-main .cp-benefit-grid>div {gap:12px;padding-right:12px;}
+#ga-city-summary-main .cp-benefit-grid i {color:#f0f8ff;font-size:27px;}
+#ga-city-summary-main .cp-benefit-grid h2 {font-size:17px;}
+#ga-city-summary-main .cp-benefit-grid p {font-size:14px;}
+#ga-city-summary-main .cg-overview p {max-width:1100px;margin-bottom:12px;}
+#ga-city-summary-main .cg-guides {padding-top:30px;}
+#ga-city-summary-main .cg-city-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;}
+#ga-city-summary-main .cg-city-card {min-width:0;border:1px solid #dce7f6;background:linear-gradient(135deg,#fff,#f1f7ff);border-radius:14px;box-shadow:0 4px 14px #183a6810;transition:transform .18s,border-color .18s;}
+#ga-city-summary-main .cg-city-card:hover {transform:translateY(-3px);border-color:#96bff4;}
+#ga-city-summary-main .city-guides-v2 .cg-card-link {display:grid;grid-template-columns:106px minmax(0,1fr);align-items:start;gap:16px;padding:15px;height:100%;color:#193a60;text-decoration:none;border-radius:14px;}
+#ga-city-summary-main .cg-card-link>img {width:106px;height:122px;object-fit:cover;border-radius:9px;display:block;background:#d9e7f4;color:#243f60;font-size:12px;}
+#ga-city-summary-main .cg-card-copy {display:flex;flex-direction:column;min-width:0;height:100%;}
+#ga-city-summary-main .cg-city-card h3 {font-size:23px;line-height:1.2;margin:0 0 8px;}
+#ga-city-summary-main .cg-city-card p {font-size:15px;line-height:1.5;margin:0 0 12px;color:#3f5773;}
+#ga-city-summary-main .cg-view {margin-top:auto;font-size:16px;font-weight:700;color:#076bfa;}
+#ga-city-summary-main .cg-other {display:flex;align-items:center;gap:24px;padding:25px 28px;margin-top:24px;background:#e2f0ff;border:1px solid #d1e4fb;border-radius:16px;}
+#ga-city-summary-main .cg-other>i {font-size:34px;color:#0878ff;flex-shrink:0;}
+#ga-city-summary-main .cg-other>div {flex:1;min-width:0;}
+#ga-city-summary-main .cg-other h3 {font-size:24px;margin:0 0 8px;}
+#ga-city-summary-main .cg-other p {margin:0;font-size:16px;color:#294b71;}
+#ga-city-summary-main .cg-resources {padding-top:30px;}
+#ga-city-summary-main .cg-resources h2 {font-size:25px;}
+#ga-city-summary-main .cg-resource-links {display:flex;flex-wrap:wrap;gap:10px 20px;}
+#ga-city-summary-main .cg-resource-links a {font-size:15px;font-weight:600;}
+#ga-city-summary-main .cg-credits {margin-top:18px;color:#536a83;font-size:13px;}
+#ga-city-summary-main .cg-credits summary {cursor:pointer;font-size:13px;width:fit-content;}
+#ga-city-summary-main .cg-credits p,#ga-city-summary-main .cg-credits li {font-size:13px;line-height:1.6;overflow-wrap:anywhere;}
+#ga-city-summary-main .cg-credits ul {margin-top:12px;}
+#ga-city-summary-main .cg-faq-section {padding-top:36px;padding-bottom:44px;}
+#ga-city-summary-main .cg-faq-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;align-items:start;}
+#ga-city-summary-main .cp-faq {border-radius:12px;background:#fff;box-shadow:0 2px 9px #183a680b;}
+#ga-city-summary-main .cp-bottom-cta {margin-top:0;}
+#ga-city-summary-main .cp-bottom-cta::after {background-image:url("https://globalattest.com/assets/country-hub-v2/digital-globe-3d.webp");background-size:contain;background-position:right center;opacity:.48;}
+#ga-city-summary-main .cp-bottom-cta .cp-shell>div {max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:30px;align-items:center;}
+#ga-city-summary-main .cp-bottom-cta h2 {grid-column:1;font-size:clamp(27px,2.5vw,35px);}
+#ga-city-summary-main .cp-bottom-cta p {grid-column:1;margin-bottom:0;max-width:680px;}
+#ga-city-summary-main .cp-bottom-cta .cp-actions {grid-column:2;grid-row:1 / span 2;}
+@media(max-width:1199px) {
+ #ga-city-summary-main .cg-city-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+ #ga-city-summary-main .cg-other {flex-wrap:wrap;}
+ #ga-city-summary-main .cg-other>.cp-btn {margin-left:58px;}
+ #ga-city-summary-main .cp-bottom-cta .cp-shell>div {display:block;}
+ #ga-city-summary-main .cp-bottom-cta p {margin-bottom:20px;}
+}
+@media(max-width:991.98px) {
+ #ga-city-summary-main .cg-hero .cp-hero-grid {grid-template-columns:minmax(0,54fr) minmax(0,46fr);min-height:440px;padding-block:38px;}
+ #ga-city-summary-main .cg-hero-media {left:44%;}
+ #ga-city-summary-main .cg-hero h1 {font-size:36px;}
+ #ga-city-summary-main .cp-benefit-grid {gap:20px;}
+}
+@media(max-width:767px) {
+ #ga-city-summary-main .cg-hero .cp-hero-grid {display:block;padding-block:32px 24px;min-height:0;}
+ #ga-city-summary-main .cg-hero-media {position:relative;inset:auto;height:245px;order:2;
+ -webkit-mask-image:linear-gradient(0deg,#000 80%,transparent);mask-image:linear-gradient(0deg,#000 80%,transparent);}
+ #ga-city-summary-main .cg-hero-media img {object-fit:cover;object-position:center 42%;}
+ #ga-city-summary-main .cg-hero {display:flex;flex-direction:column;}
+ #ga-city-summary-main .cg-hero .cp-hero-grid {order:1;}
+ #ga-city-summary-main .cg-hero h1 {font-size:35px;}
+ #ga-city-summary-main .cg-hero .cp-lead {font-size:16px;}
+ #ga-city-summary-main .cg-faq-grid {grid-template-columns:minmax(0,1fr);}
+ #ga-city-summary-main .cg-city-grid {grid-template-columns:minmax(0,1fr);}
+ #ga-city-summary-main .cg-other {display:block;padding:22px;}
+ #ga-city-summary-main .cg-other>i {margin-bottom:12px;}
+ #ga-city-summary-main .cg-other>.cp-btn {margin:18px 0 0;white-space:normal;}
+ #ga-city-summary-main .cg-other h3 {font-size:25px;}
+ #ga-city-summary-main .cp-benefit-grid h2 {font-size:16px;}
+ #ga-city-summary-main .cp-benefit-grid p {font-size:13px;}
+ #ga-city-summary-main .cp-benefit-grid i {font-size:23px;}
+}
+@media(max-width:400px) {
+ #ga-city-summary-main .city-guides-v2 .cg-card-link {grid-template-columns:90px minmax(0,1fr);gap:13px;padding:13px;}
+ #ga-city-summary-main .cg-card-link>img {width:90px;height:120px;}
+ #ga-city-summary-main .cg-city-card h3 {font-size:22px;}
+}
+
+@media(prefers-reduced-motion:reduce) {#ga-city-summary-main .cg-city-card {transition:none;}}
+
+/* Preserve the temple roof and white balustrade at wide desktop sizes. */
+@media(min-width:768px) {
+ #ga-city-summary-main .cg-hero-media {background:linear-gradient(90deg,transparent,#0c365b70);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);}
+ #ga-city-summary-main .cg-hero-media img {position:absolute;right:0;top:0;width:auto;max-width:none;height:100%;object-fit:contain;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 23%);mask-image:linear-gradient(90deg,transparent,#000 23%);}
+}
+@media(max-width:767px) {
+ #ga-city-summary-main .cg-hero-media img {object-fit:contain;object-position:center;}
+}
+
+/* Tablet copy stays above the photo; masks follow the actual image edges. */
+@media(min-width:768px) and (max-width:991.98px) {
+ #ga-city-summary-main .cg-hero {display:flex;flex-direction:column;}
+ #ga-city-summary-main .cg-hero .cp-hero-grid {display:block;min-height:0;padding-block:34px 20px;order:1;}
+ #ga-city-summary-main .cg-hero .cp-lead {max-width:650px;}
+ #ga-city-summary-main .cg-hero-media {position:relative;inset:auto;height:300px;order:2;background:none;
+ -webkit-mask-image:linear-gradient(0deg,#000 85%,transparent);mask-image:linear-gradient(0deg,#000 85%,transparent);}
+ #ga-city-summary-main .cg-hero-media img {position:static;display:block;width:auto;height:100%;max-width:100%;margin-inline:auto;object-fit:contain;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+}
+@media(max-width:767px) {
+ #ga-city-summary-main .cg-hero-media img {width:auto;height:100%;max-width:100%;margin-inline:auto;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+}
+/* Replacement-photo crop anchors only; original card boxes remain unchanged. */
+#ga-city-summary-main .cg-card-link>img[src="assets/city-guides-v2/shenzhen.webp"]{object-position:79% center;}
+#ga-city-summary-main .cg-card-link>img[src="assets/city-guides-v2/hangzhou.webp"]{object-position:10% center;}
+
+/* Related Resources only: clickable cards and a quiet credits link. */
+#ga-city-summary-main .cg-resources .cg-resources-intro {font-size:16px;line-height:1.65;color:#52657b;margin:0 0 22px;}
+#ga-city-summary-main .cg-resources .cg-resource-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;}
+#ga-city-summary-main .cg-resources .cg-resource-card {display:flex;flex-direction:column;gap:14px;min-width:0;min-height:178px;padding:22px;background:#fff;border:1px solid #dce7f6;border-radius:14px;box-shadow:0 4px 14px #183a6810;color:#102b50;text-decoration:none;transition:transform .18s,border-color .18s;}
+#ga-city-summary-main .cg-resources .cg-resource-card:hover {transform:translateY(-3px);border-color:#96bff4;}
+#ga-city-summary-main .cg-resources .cg-resource-card-heading {display:flex;align-items:center;gap:12px;}
+#ga-city-summary-main .cg-resources .cg-resource-card-heading svg {flex:0 0 28px;color:#0878ff;}
+#ga-city-summary-main .cg-resources .cg-resource-card h3 {font-size:21px;line-height:1.25;margin:0;color:#102b50;}
+#ga-city-summary-main .cg-resources .cg-resource-card p {font-size:15px;line-height:1.6;margin:0;color:#52657b;}
+#ga-city-summary-main .cg-resources .cg-resource-explore {margin-top:auto;color:#076bfa;font-size:15px;font-weight:600;line-height:1.5;}
+#ga-city-summary-main .cg-resources>.cg-credits {text-align:right;margin:18px 0 0;font-size:13px;line-height:1.6;}
+#ga-city-summary-main .cg-resources>.cg-credits a {color:#536a83;font-size:13px;font-weight:400;text-decoration:none;}
+#ga-city-summary-main .cg-resources>.cg-credits a:hover {text-decoration:underline;}
+@media(max-width:1199px) {#ga-city-summary-main .cg-resources .cg-resource-cards {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:767px) {#ga-city-summary-main .cg-resources .cg-resource-cards {grid-template-columns:minmax(0,1fr);}}
+@media(prefers-reduced-motion:reduce) {#ga-city-summary-main .cg-resources .cg-resource-card {transition:none;}}
+</style><style id="stage-2i3-summary-safety">
+/* Page-only safe corridor: actual geometry, never hidden-state overrides. */
+#ga-city-summary-main {padding:0;background:transparent;border-radius:0;box-shadow:none;--cg-safe:184px;--cg-left:max(20px,calc((100vw - 1320px)/2));--cp-ink:#102b50;--cp-font:"Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif;}
+#ga-city-summary-main .cp-shell {width:calc(100% - var(--cg-left) - max(var(--cg-safe),calc((100% - 1320px)/2))) !important;max-width:1320px !important;margin-left:var(--cg-left) !important;margin-right:max(var(--cg-safe),calc((100% - 1320px)/2)) !important;min-width:0;}
+#ga-city-summary-main :is(p,h1,h2,h3,a,summary,li){overflow-wrap:anywhere;}
+#ga-city-summary-main .cg-hero-media {right:var(--cg-safe);}
+#ga-city-summary-main .cg-city-card,#ga-city-summary-main .cg-resource-card {min-width:0;}
+body:has(#ga-city-summary-main) > a.wa-float {right:18px;bottom:18px;}
+@media(max-width:1023.98px){#ga-city-summary-main .cg-city-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:991.98px){#ga-city-summary-main {--cg-safe:82px;--cg-left:18px;}#ga-city-summary-main .cg-hero-media {position:relative;inset:auto;width:calc(100% - 100px);margin-left:18px;margin-right:82px;}body:has(#ga-city-summary-main) > a.wa-float {width:44px;height:44px;box-sizing:border-box;padding:12px;gap:0;}body:has(#ga-city-summary-main)>a.wa-float>span {position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);white-space:nowrap;overflow:clip;}body:has(#ga-city-summary-main)>a.wa-float>svg {width:20px;height:20px;flex-shrink:0;}}
+@media(max-width:767px){#ga-city-summary-main .cg-city-grid {grid-template-columns:1fr;}#ga-city-summary-main .cg-hero-media {width:calc(100% - 100px);margin-left:18px;margin-right:82px;right:auto;}#ga-city-summary-main .cg-hero-media img {max-width:100%;}#ga-city-summary-main .cp-benefit-grid {grid-template-columns:1fr;}#ga-city-summary-main .cg-card-link {grid-template-columns:1fr;}#ga-city-summary-main .cg-card-link>img {width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;}#ga-city-summary-main .cg-card-copy {height:auto;}#ga-city-summary-main .cp-faq summary{padding-right:34px;}#ga-city-summary-main .cg-other {padding:18px;}}
+body:has(#ga-city-summary-main) > a.wa-float > i {display:inline-block;width:20px;height:20px;font-size:0;line-height:0;background:url("data:image/svg+xml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDQ4IDUxMiI+PCEtLSEgRm9udCBBd2Vzb21lIEZyZWUgNi40LjAgYnkgQGZvbnRhd2Vzb21lIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20gTGljZW5zZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tL2xpY2Vuc2UvZnJlZSAoSWNvbnM6IENDIEJZIDQuMCwgRm9udHM6IFNJTCBPRkwgMS4xLCBDb2RlOiBNSVQgTGljZW5zZSkgQ29weXJpZ2h0IDIwMjMgRm9udGljb25zLCBJbmMuIC0tPjxwYXRoIGQ9Ik0zODAuOSA5Ny4xQzMzOSA1NS4xIDI4My4yIDMyIDIyMy45IDMyYy0xMjIuNCAwLTIyMiA5OS42LTIyMiAyMjIgMCAzOS4xIDEwLjIgNzcuMyAyOS42IDExMUwwIDQ4MGwxMTcuNy0zMC45YzMyLjQgMTcuNyA2OC45IDI3IDEwNi4xIDI3aC4xYzEyMi4zIDAgMjI0LjEtOTkuNiAyMjQuMS0yMjIgMC01OS4zLTI1LjItMTE1LTY3LjEtMTU3em0tMTU3IDM0MS42Yy0zMy4yIDAtNjUuNy04LjktOTQtMjUuN2wtNi43LTQtNjkuOCAxOC4zTDcyIDM1OS4ybC00LjQtN2MtMTguNS0yOS40LTI4LjItNjMuMy0yOC4yLTk4LjIgMC0xMDEuNyA4Mi44LTE4NC41IDE4NC42LTE4NC41IDQ5LjMgMCA5NS42IDE5LjIgMTMwLjQgNTQuMSAzNC44IDM0LjkgNTYuMiA4MS4yIDU2LjEgMTMwLjUgMCAxMDEuOC04NC45IDE4NC42LTE4Ni42IDE4NC42em0xMDEuMi0xMzguMmMtNS41LTIuOC0zMi44LTE2LjItMzcuOS0xOC01LjEtMS45LTguOC0yLjgtMTIuNSAyLjgtMy43IDUuNi0xNC4zIDE4LTE3LjYgMjEuOC0zLjIgMy43LTYuNSA0LjItMTIgMS40LTMyLjYtMTYuMy01NC0yOS4xLTc1LjUtNjYtNS43LTkuOCA1LjctOS4xIDE2LjMtMzAuMyAxLjgtMy43LjktNi45LS41LTkuNy0xLjQtMi44LTEyLjUtMzAuMS0xNy4xLTQxLjItNC41LTEwLjgtOS4xLTkuMy0xMi41LTkuNS0zLjItLjItNi45LS4yLTEwLjYtLjItMy43IDAtOS43IDEuNC0xNC44IDYuOS01LjEgNS42LTE5LjQgMTktMTkuNCA0Ni4zIDAgMjcuMyAxOS45IDUzLjcgMjIuNiA1Ny40IDIuOCAzLjcgMzkuMSA1OS43IDk0LjggODMuOCAzNS4yIDE1LjIgNDkgMTYuNSA2Ni42IDEzLjkgMTAuNy0xLjYgMzIuOC0xMy40IDM3LjQtMjYuNCA0LjYtMTMgNC42LTI0LjEgMy4yLTI2LjQtMS4zLTIuNS01LTMuOS0xMC41LTYuNnoiLz48L3N2Zz4=") center/contain no-repeat;flex-shrink:0;}
+body:has(#ga-city-summary-main) > a.wa-float > i::before {content:none;}
+</style></head>
 <body>
 <header class="ga-zh-header" data-ga-zh-header="1.0"><div class="gzh-row"><a class="gzh-brand" href="https://globalattest.com/zh/"><img src="https://globalattest.com/assets/images/logo-global-attest.png" alt="Global Attest" width="1211" height="198" decoding="async"></a><button type="button" class="gzh-toggle" hidden aria-controls="gzh-panel" aria-expanded="false" aria-label="展开主导航"><span aria-hidden="true">☰</span></button><nav class="gzh-panel navbar-collapse" id="gzh-panel" aria-label="中文主导航"><a class="gzh-top" href="https://globalattest.com/zh/">首页</a><details class="gzh-dropdown" data-gzh-menu="services"><summary class="gzh-summary" aria-controls="gzh-services">服务</summary><div class="gzh-submenu" id="gzh-services"><a class="gzh-item" href="https://globalattest.com/china-police-certificate-zh.html">中国无犯罪证明（PCC）</a><p class="gzh-section-title">PCC 按国家</p><a class="gzh-item" href="https://globalattest.com/china-police-certificate-canada-pr.html">加拿大（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-usa.html">美国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-australia.html">澳大利亚（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-united-kingdom.html">英国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-germany.html">德国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-france.html">法国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-spain.html">西班牙（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-new-zealand.html">新西兰（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-by-country.html">全部国家（英文）</a><a class="gzh-item" href="https://globalattest.com/city-grid.html">按城市查看 PCC</a><p class="gzh-section-title">其他文件服务</p><a class="gzh-item" href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a><p class="gzh-section-title">海牙认证（附加证明书）</p><a class="gzh-item" href="https://globalattest.com/china-hague-apostille-services-zh.html">中国海牙认证服务</a><a class="gzh-item" href="https://globalattest.com/china-degree-apostille-zh.html">中国学历海牙认证</a><p class="gzh-section-title">领事认证</p><a class="gzh-item" href="https://globalattest.com/china-embassy-consular-legalization-zh.html">使馆 / 领事认证</a><a class="gzh-item" href="https://globalattest.com/study-in-china-zh.html">来华留学</a><a class="gzh-item" href="https://globalattest.com/wes-cn.html">WES 学历认证</a></div></details><details class="gzh-dropdown" data-gzh-menu="resources"><summary class="gzh-summary" aria-controls="gzh-resources">资源中心</summary><div class="gzh-submenu" id="gzh-resources"><a class="gzh-item" href="https://globalattest.com/resources-zh.html">全部资源</a><a class="gzh-item" href="https://globalattest.com/china-no-criminal-record-certificate-zh.html">中国无犯罪证明办理指南</a><a class="gzh-item" href="https://globalattest.com/china-police-clearance-certificate-samples-zh.html">中国无犯罪证明样本</a><a class="gzh-item" href="https://globalattest.com/china-temporary-residence-registration-form-samples-zh.html">临时住宿登记表样本</a><a class="gzh-item" href="https://globalattest.com/china-apostille-samples-zh.html">海牙认证样本</a><a class="gzh-item" href="https://globalattest.com/embassy-authentication-samples-zh.html">使馆认证样本</a><a class="gzh-item" href="https://globalattest.com/china-degree-transcript-verification-chsi-resource-center-zh.html">CHSI 学历认证资源</a><a class="gzh-item" href="https://globalattest.com/wes-evaluation-report-samples-zh.html">WES 评估报告样本</a><a class="gzh-item" href="https://globalattest.com/wes-guide-zh.html">WES加拿大ECA指南</a><a class="gzh-item" href="https://globalattest.com/certification-guides-zh.html">认证指南总览</a><a class="gzh-item" href="https://globalattest.com/faq.html">常见问题</a></div></details><details class="gzh-dropdown" data-gzh-menu="blog"><summary class="gzh-summary" aria-controls="gzh-blog">博客</summary><div class="gzh-submenu" id="gzh-blog"><a class="gzh-item" href="https://globalattest.com/blog-zh.html">所有文章</a><hr class="gzh-divider"><p class="gzh-section-title">中国无犯罪证明</p><a class="gzh-item" href="https://globalattest.com/china-police-certificate-guides.html">中国无犯罪证明指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-by-country.html">PCC 按国家（英文）</a><hr class="gzh-divider"><p class="gzh-section-title">文件认证</p><a class="gzh-item" href="https://globalattest.com/china-apostille-guides.html">中国海牙认证指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/china-hague-apostille-services-zh.html">海牙认证服务</a><a class="gzh-item" href="https://globalattest.com/embassy-certification-guide-zh.html">使馆 / 领事认证</a><hr class="gzh-divider"><p class="gzh-section-title">教育与学历</p><a class="gzh-item" href="https://globalattest.com/china-academic-document-guides.html">学历文件指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a><a class="gzh-item" href="https://globalattest.com/wes-cn.html">WES 学历认证</a></div></details><a class="gzh-top" href="https://globalattest.com/cases.html">成功案例</a><a class="gzh-top" href="https://globalattest.com/wfoe-china.html">公司注册（英文）</a><a class="gzh-top" href="https://globalattest.com/about.html">关于我们</a><a class="gzh-top" href="https://globalattest.com/reviews.html">客户评价</a><a class="gzh-contact" href="https://globalattest.com/contact-zh.html">联系我们</a><a class="gzh-whatsapp" href="https://wa.me/8617620130150" target="_blank" rel="noopener noreferrer">WhatsApp</a><div class="gzh-languages"><a class="gzh-lang" lang="zh-Hans" href="https://globalattest.com/city-grid.html" aria-label="当前中文页面">中文</a><a class="gzh-lang" lang="en" href="https://globalattest.com/city-grid-en.html">EN</a></div></nav></div><span data-gzh-built hidden></span></header>
 <section class="ga-cookie-panel" aria-labelledby="ga-cookie-title"><div class="ga-cookie-content"><h2 id="ga-cookie-title" tabindex="-1">您的隐私选择</h2><p>我们使用可选的分析Cookie了解网站使用情况并改善服务。您可以接受或拒绝分析Cookie，这不会影响您正常浏览网站或联系我们。</p><div class="ga-cookie-actions"><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="accepted">接受分析Cookie</button><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="rejected">拒绝非必要Cookie</button></div><p><a href="/privacy-policy.html#analytics-zh">分析Cookie说明</a><button type="button" class="ga-cookie-close">暂不选择／关闭设置</button></p><p class="ga-cookie-status" role="status" aria-live="polite"></p></div></section>
 
-  <div class="page-wrapper">
-    <header class="page-header">
-      <div class="page-kicker">GUIDE · 办理指引</div>
-      <h1 class="page-title">外国人办理中国无犯罪记录证明指南</h1>
-      <p class="page-intro">
-        各地受理机关、材料和授权规则可能不同，离境后也不一定都能通过同一种方式办理。
-        本页帮助曾在中国工作、学习或居住的外国人按城市查找申请提示；提交前请以当地主管机关和境外接收机构的当前要求为准。
-        如需先判断整体路径，请查看<a href="china-police-certificate-zh.html" style="color:#fff;text-decoration:underline;">外国人中国无犯罪证明申请与远程协助</a>。
-      </p>
-    </header>
-
-    <div class="scroll-indicator">
-      <div class="scroll-indicator-circle">↓</div>
-    </div>
-
-    <section class="card-grid-wrapper" aria-label="按城市查看无犯罪记录办理指南">
-      <div class="card-grid">
-        <a href="contact-zh.html" class="city-card city-other">
-          <span class="city-name other-label">其他城市</span>
-        </a>
-        <a href="beijing-zh.html" class="city-card city-beijing">
-          <span class="city-name">北京</span>
-        </a>
-        <a href="shanghai-zh.html" class="city-card city-shanghai">
-          <span class="city-name">上海</span>
-        </a>
-
-        <a href="guangzhou-zh.html" class="city-card city-guangzhou">
-          <span class="city-name">广州</span>
-        </a>
-        <a href="shenyang-zh.html" class="city-card city-shenyang">
-          <span class="city-name">沈阳</span>
-        </a>
-        <a href="tianjin-zh.html" class="city-card city-tianjin">
-          <span class="city-name">天津</span>
-        </a>
-
-        <a href="shenzhen-zh.html" class="city-card city-shenzhen">
-          <span class="city-name">深圳</span>
-        </a>
-        <a href="chengdu-zh.html" class="city-card city-chengdu">
-          <span class="city-name">成都</span>
-        </a>
-        <a href="xiamen-zh.html" class="city-card city-xiamen">
-          <span class="city-name">厦门</span>
-        </a>
-
-        <a href="sanya-zh.html" class="city-card city-sanya">
-          <span class="city-name">三亚</span>
-        </a>
-        <a href="suzhou-zh.html" class="city-card city-suzhou">
-          <span class="city-name">苏州</span>
-        </a>
-        <a href="dalian-zh.html" class="city-card city-dalian">
-          <span class="city-name">大连</span>
-        </a>
-
-        <a href="chongqing-zh.html" class="city-card city-chongqing">
-          <span class="city-name">重庆</span>
-        </a>
-        <a href="wuhan-zh.html" class="city-card city-wuhan">
-          <span class="city-name">武汉</span>
-        </a>
-        <a href="hangzhou-zh.html" class="city-card city-hangzhou">
-          <span class="city-name">杭州</span>
-        </a>
-      </div>
-    </section>
-    <p class="phase1b-image-credits text-center small mt-3"><a href="city-guides-image-credits.html">城市图片来源与授权说明</a></p>
-  </div>
+  <div id="ga-city-summary-main" class="card-grid-wrapper"><main class="city-guides-v2" id="main-content"><section aria-labelledby="cg-title" class="cp-hero cg-hero"><figure class="cg-hero-media"><img alt="北京天坛祈年殿" decoding="async" fetchpriority="high" height="1203" src="assets/city-guides-v2/beijing-temple-of-heaven.webp" width="1600"></figure><div class="cp-shell cp-hero-grid"><div class="cp-hero-copy"><p class="cp-eyebrow"><i aria-hidden="true" class="fa-solid fa-location-dot"></i>中国无犯罪证明 · 城市指南</p><h1 id="cg-title">外国人办理中国无犯罪记录证明指南</h1><p class="cp-lead">查阅中国无犯罪记录证明（PCC）的城市办理指南，了解常见材料、当地申请程序、远程申请注意事项及境外使用所需的文件认证。</p><div class="cp-actions"><a class="cp-btn cp-primary" href="#city-guides">浏览城市指南<span aria-hidden="true">→</span></a><a class="cp-btn cp-secondary" href="contact-zh.html">免费咨询</a></div></div></div></section><section aria-label="Our approach" class="cp-benefits"><div class="cp-shell cp-benefit-grid"><div><i aria-hidden="true" class="fa-solid fa-people-group"></i><div><h2>城市专属指引</h2><p>中国主要城市的办理要点。</p></div></div><div><i aria-hidden="true" class="fa-solid fa-shield-halved"></i><div><h2>材料支持</h2><p>申请及证据材料评估。</p></div></div><div><i aria-hidden="true" class="fa-solid fa-layer-group"></i><div><h2>认证选择</h2><p>在适用时办理公证、海牙或领事认证。</p></div></div><div><i aria-hidden="true" class="fa-solid fa-headset"></i><div><h2>专业协助</h2><p>清晰、实用的申请支持。</p></div></div></div></section><section class="cp-section cp-shell cg-overview"><h2>概览</h2><p>中国无犯罪记录证明可能用于移民、就业、学习、居留、执业资格或其他背景审查。各城市主管机关的具体要求可能不同，因此申请程序和证明材料也可能存在差异。</p><p>如曾在多个中国城市居住，应先核对居住历史及接收机构要求的证明期间，再选择相应申请路径。</p></section><section class="cp-section cp-shell cg-guides" id="city-guides"><h2>城市指南</h2><div class="cg-city-grid"><article class="cg-city-card"><a aria-label="View Beijing guide" class="cg-card-link" href="beijing-zh.html"><img alt="北京天坛祈年殿" decoding="async" height="1203" loading="lazy" src="assets/city-guides-v2/beijing-temple-of-heaven.webp" width="1600"><div class="cg-card-copy"><h3>北京</h3><p>居住历史、大学与工作记录及正式要求函。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Shanghai guide" class="cg-card-link" href="shanghai-zh.html"><img alt="上海浦东滨江天际线与东方明珠" decoding="async" height="450" loading="lazy" src="assets/city-guides-v2/shanghai.webp" width="600"><div class="cg-card-copy"><h3>上海</h3><p>工作历史、移民材料及当地居住证据。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Guangzhou guide" class="cg-card-link" href="guangzhou-zh.html"><img alt="广州塔与城市天际线" decoding="async" height="400" loading="lazy" src="assets/city-guides-v2/guangzhou.webp" width="600"><div class="cg-card-copy"><h3>广州</h3><p>住宿登记、华南工作经历及家庭文件。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Shenzhen guide" class="cg-card-link" href="shenzhen-zh.html"><img alt="深圳人才公园与中国华润大厦蓝调天际线" decoding="async" height="800" loading="lazy" src="assets/city-guides-v2/shenzhen.webp" width="1200"><div class="cg-card-copy"><h3>深圳</h3><p>科技行业就业、跨境往来及短期派驻经历。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Tianjin guide" class="cg-card-link" href="tianjin-zh.html"><img alt="海河边亮灯的天津之眼" decoding="async" height="450" loading="lazy" src="assets/city-guides-v2/tianjin.webp" width="600"><div class="cg-card-copy"><h3>天津</h3><p>大学学习、滨海商务派驻及旧护照记录。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Shenyang guide" class="cg-card-link" href="shenyang-zh.html"><img alt="沈阳故宫大政殿庭院" decoding="async" height="800" loading="lazy" src="assets/city-guides-v2/shenyang.webp" width="1200"><div class="cg-card-copy"><h3>沈阳</h3><p>离境后的原教学、就业及学习记录。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Chengdu guide" class="cg-card-link" href="chengdu-zh.html"><img alt="成都大熊猫繁育研究基地的大熊猫" decoding="async" height="400" loading="lazy" src="assets/city-guides-v2/chengdu.webp" width="600"><div class="cg-card-copy"><h3>成都</h3><p>中国西部的学习、就业及长期居住记录。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Hangzhou guide" class="cg-card-link" href="hangzhou-zh.html"><img alt="杭州西湖与远处雷峰塔日落" decoding="async" height="800" loading="lazy" src="assets/city-guides-v2/hangzhou.webp" width="1200"><div class="cg-card-copy"><h3>杭州</h3><p>大学学习、科技行业就业及居住地址变更。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Xiamen guide" class="cg-card-link" href="xiamen-zh.html"><img alt="从鼓浪屿眺望厦门滨海天际线" decoding="async" height="450" loading="lazy" src="assets/city-guides-v2/xiamen.webp" width="600"><div class="cg-card-copy"><h3>厦门</h3><p>福建居住、沿海商务活动及学习或工作停留。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Sanya guide" class="cg-card-link" href="sanya-zh.html"><img alt="三亚湾沙滩与海面" decoding="async" height="402" loading="lazy" src="assets/city-guides-v2/sanya.webp" width="600"><div class="cg-card-copy"><h3>三亚</h3><p>酒店服务工作、家庭停留及海南季节性居住记录。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Suzhou guide" class="cg-card-link" href="suzhou-zh.html"><img alt="苏州狮子林亭阁与假山" decoding="async" height="401" loading="lazy" src="assets/city-guides-v2/suzhou.webp" width="600"><div class="cg-card-copy"><h3>苏州</h3><p>工业园区就业、学校及上海—江苏居住历史。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Dalian guide" class="cg-card-link" href="dalian-zh.html"><img alt="暮色中蓝灯亮起的大连星海湾大桥" decoding="async" height="800" loading="lazy" src="assets/city-guides-v2/dalian.webp" width="1200"><div class="cg-card-copy"><h3>大连</h3><p>辽宁求学、航运或贸易工作及较早居住经历。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Chongqing guide" class="cg-card-link" href="chongqing-zh.html"><img alt="重庆洪崖洞灯光建筑" decoding="async" height="600" loading="lazy" src="assets/city-guides-v2/chongqing.webp" width="400"><div class="cg-card-copy"><h3>重庆</h3><p>大学、制造业及中国西部就业记录。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article><article class="cg-city-card"><a aria-label="View Wuhan guide" class="cg-card-link" href="wuhan-zh.html"><img alt="武汉黄鹤楼" decoding="async" height="400" loading="lazy" src="assets/city-guides-v2/wuhan.webp" width="600"><div class="cg-card-copy"><h3>武汉</h3><p>大学学习、研究、教学及就业记录。</p><span class="cg-view">查看指南<span aria-hidden="true">→</span></span></div></a></article></div><aside class="cg-other"><i aria-hidden="true" class="fa-solid fa-location-dot"></i><div><h3>没有找到您的城市？</h3><p>我们也协助办理其他中国城市的无犯罪记录证明。可根据您的居住历史、现有材料及当地申请要求联系我们咨询。</p></div><a class="cp-btn cp-primary" href="contact-zh.html">免费咨询<span aria-hidden="true">→</span></a></aside></section><section class="cp-section cp-shell cg-resources" aria-labelledby="cg-resources-title">
+<h2 id="cg-resources-title">相关资源</h2>
+<p class="cg-resources-intro">查阅准备中国无犯罪记录证明的更多指南与服务。</p>
+<div class="cg-resource-cards">
+<a class="cg-resource-card" href="china-police-certificate-zh.html"><div class="cg-resource-card-heading"><svg aria-hidden="true" focusable="false" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 15l3 3 5-6"></path></svg><h3>中国无犯罪证明服务</h3></div><p>获取申请协助。</p><span class="cg-resource-explore">查看资源<span aria-hidden="true">→</span></span></a>
+<a class="cg-resource-card" href="china-police-clearance-certificate-samples-zh.html"><div class="cg-resource-card-heading"><svg aria-hidden="true" focusable="false" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 12h8 M8 16h8 M8 19h5"></path></svg><h3>中国无犯罪证明样本</h3></div><p>查看证明格式示例。</p><span class="cg-resource-explore">查看资源<span aria-hidden="true">→</span></span></a>
+<a class="cg-resource-card" href="china-temporary-residence-registration-form-samples-zh.html"><div class="cg-resource-card-heading"><svg aria-hidden="true" focusable="false" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7 M5 9v12h14V9 M9 21v-7h6v7"></path></svg><h3>住宿登记</h3></div><p>了解相关证明记录。</p><span class="cg-resource-explore">查看资源<span aria-hidden="true">→</span></span></a>
+<a class="cg-resource-card" href="china-police-certificate-by-country.html"><div class="cg-resource-card-heading"><svg aria-hidden="true" focusable="false" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3c5 5 5 13 0 18 M12 3c-5 5-5 13 0 18"></path></svg><h3>PCC按国家（英文）</h3></div><p>了解目的地要求。</p><span class="cg-resource-explore">查看资源<span aria-hidden="true">→</span></span></a>
+<a class="cg-resource-card" href="blog-china-police-certificate-after-leaving-china-zh.html"><div class="cg-resource-card-heading"><svg aria-hidden="true" focusable="false" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L9 15 M22 2l-7 20-4-9-9-4z"></path></svg><h3>离开中国后申请PCC</h3></div><p>了解远程申请。</p><span class="cg-resource-explore">查看资源<span aria-hidden="true">→</span></span></a>
+<a class="cg-resource-card" href="document-legalization-zh.html"><div class="cg-resource-card-heading"><svg aria-hidden="true" focusable="false" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3 2 4 1 1 4 1 3-3 3-1 4-5-1-5 1-1-4-3-3 1-3 1-4 4-1z M8 11l3 3 5-5"></path></svg><h3>文件认证</h3></div><p>公证及海牙认证指引。</p><span class="cg-resource-explore">查看资源<span aria-hidden="true">→</span></span></a>
+</div>
+<p class="cg-credits"><a href="city-guides-image-credits.html">图片来源与许可（英文）</a></p>
+</section><section class="cp-section cp-shell cg-faq-section" id="faq"><h2>城市申请常见问题</h2><div class="cg-faq-grid"><details class="cp-faq"><summary>各城市申请流程不同吗？</summary><p>是。当地主管机关的受理窗口、居住证据及文件处理程序可能不同。应确认与具体城市、辖区及申请期间有关的现行要求；本实用指南不能替代官方办事指引。</p></details><details class="cp-faq"><summary>通常需要哪些材料？</summary><p>可能涉及现用或旧护照、中国签证或居留许可、临时住宿登记、地址历史、学校或雇主记录及授权文件。具体清单取决于城市和个案情况，并非全国统一强制清单。</p></details><details class="cp-faq"><summary>曾在多个城市居住，可以申请吗？</summary><p>应从接收机构要求期间内实际居住、学习或工作的城市开始核对。在决定采用一种路径还是多地申请前，先评估每段居住期间及现有记录。</p></details><details class="cp-faq"><summary>离开中国后还能申请吗？</summary><p>是否仍有可行申请路径取决于城市、居住历史、证明材料及当地授权要求。有的机关允许代理，有的可能要求本人到场或额外核验。不能保证所有个案均可远程办理或签发。</p></details><details class="cp-faq"><summary>境外使用需要公证或海牙认证吗？</summary><p>应向实际接收机构确认文件形式、语种及认证要求。公安记录、中国公证书、翻译、海牙认证及领事认证是不同文件或程序，并非所有申请都需要每一步；海牙认证也不保证接收。</p></details><details class="cp-faq"><summary>一般需要多长时间？</summary><p>时间取决于城市、材料可得性及当地机关审核。记录缺失、多地居住、授权、翻译、公证、认证及寄送均可能增加时间，应获取个案预计时间，不依赖全国统一固定周期。</p></details></div></section><section class="cp-bottom-cta"><div class="cp-shell"><div><h2>需要协助申请中国无犯罪记录证明？</h2><p>获取城市要求、材料准备、翻译及认证方面的个性化指引，我们的团队可为您提供协助。</p><div class="cp-actions"><a class="cp-btn cp-primary" href="contact-zh.html">免费咨询<span aria-hidden="true">→</span></a><a class="cp-btn cp-secondary" href="https://wa.me/8617620130150" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i>WhatsApp咨询</a></div></div></div></section></main>
+</div>
 
 <footer aria-label="Global Attest 页脚" class="ga-footer" data-ga-footer="2H4">
 <div class="ga-footer-shell">
