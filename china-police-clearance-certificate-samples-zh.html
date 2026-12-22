@@ -240,66 +240,247 @@ footer.ga-footer[data-ga-footer="2H4"] .ga-footer-column { min-width: 0; }
 footer.ga-footer[data-ga-footer="2H4"] a { overflow-wrap: anywhere; }
 footer.ga-footer[data-ga-footer="2H4"] .ga-footer-review-row { flex-wrap: wrap; }
 </style>
-</head>
+
+<link rel="stylesheet" href="assets/pcc-samples-v2/samples.css">
+<style id="stage-2i5-page-safety">
+/* Stage 2I.5: page-local physical safe corridor; no suppression or overflow masking. */
+main:is(.ga-i5-page,.pcc-v3){--i5-left:max(20px,calc((100vw - 1320px)/2));--i5-right:max(184px,calc((100vw - 1320px)/2));}
+main:is(.ga-i5-page,.pcc-v3) :is(.ed-shell,.ed-body-shell,.ed-hero-shell,.ed-layout,.ed-hero-inner,.rr-shell,.p3-shell,.ps-hero>.container,.ps-trust>.container,.ps-section>.container,.ps-final>.container,.ps-related.container){width:calc(100% - var(--i5-left) - var(--i5-right)) !important;max-width:1320px !important;margin-left:var(--i5-left) !important;margin-right:var(--i5-right) !important;padding-left:0 !important;padding-right:0 !important;min-width:0;}
+main.ga-i5-page :is(p,h1,h2,h3,h4,a,summary,li,label,figcaption){overflow-wrap:anywhere;}
+main.ga-i5-page :is(article,aside,details,figure,fieldset,.ed-resource-card,.ps-card,.rr-card){min-width:0;}
+body:has(main:is(.ga-i5-page,.pcc-v3))>a.wa-float{right:18px;bottom:18px;}
+@media(max-width:991.98px){main:is(.ga-i5-page,.pcc-v3){--i5-left:18px;--i5-right:82px;}body:has(main:is(.ga-i5-page,.pcc-v3))>a.wa-float{width:44px;height:44px;min-width:44px;box-sizing:border-box;padding:12px;gap:0;}body:has(main:is(.ga-i5-page,.pcc-v3))>a.wa-float>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);white-space:nowrap;overflow:clip;}body:has(main:is(.ga-i5-page,.pcc-v3))>a.wa-float>svg{width:20px;height:20px;flex-shrink:0;}}
+body:has(main:is(.ga-i5-page,.pcc-v3)) > a.wa-float > i {display:inline-block;width:20px;height:20px;font-size:0;line-height:0;background:url("data:image/svg+xml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDQ4IDUxMiI+PCEtLSEgRm9udCBBd2Vzb21lIEZyZWUgNi40LjAgYnkgQGZvbnRhd2Vzb21lIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20gTGljZW5zZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tL2xpY2Vuc2UvZnJlZSAoSWNvbnM6IENDIEJZIDQuMCwgRm9udHM6IFNJTCBPRkwgMS4xLCBDb2RlOiBNSVQgTGljZW5zZSkgQ29weXJpZ2h0IDIwMjMgRm9udGljb25zLCBJbmMuIC0tPjxwYXRoIGQ9Ik0zODAuOSA5Ny4xQzMzOSA1NS4xIDI4My4yIDMyIDIyMy45IDMyYy0xMjIuNCAwLTIyMiA5OS42LTIyMiAyMjIgMCAzOS4xIDEwLjIgNzcuMyAyOS42IDExMUwwIDQ4MGwxMTcuNy0zMC45YzMyLjQgMTcuNyA2OC45IDI3IDEwNi4xIDI3aC4xYzEyMi4zIDAgMjI0LjEtOTkuNiAyMjQuMS0yMjIgMC01OS4zLTI1LjItMTE1LTY3LjEtMTU3em0tMTU3IDM0MS42Yy0zMy4yIDAtNjUuNy04LjktOTQtMjUuN2wtNi43LTQtNjkuOCAxOC4zTDcyIDM1OS4ybC00LjQtN2MtMTguNS0yOS40LTI4LjItNjMuMy0yOC4yLTk4LjIgMC0xMDEuNyA4Mi44LTE4NC41IDE4NC42LTE4NC41IDQ5LjMgMCA5NS42IDE5LjIgMTMwLjQgNTQuMSAzNC44IDM0LjkgNTYuMiA4MS4yIDU2LjEgMTMwLjUgMCAxMDEuOC04NC45IDE4NC42LTE4Ni42IDE4NC42em0xMDEuMi0xMzguMmMtNS41LTIuOC0zMi44LTE2LjItMzcuOS0xOC01LjEtMS45LTguOC0yLjgtMTIuNSAyLjgtMy43IDUuNi0xNC4zIDE4LTE3LjYgMjEuOC0zLjIgMy43LTYuNSA0LjItMTIgMS40LTMyLjYtMTYuMy01NC0yOS4xLTc1LjUtNjYtNS43LTkuOCA1LjctOS4xIDE2LjMtMzAuMyAxLjgtMy43LjktNi45LS41LTkuNy0xLjQtMi44LTEyLjUtMzAuMS0xNy4xLTQxLjItNC41LTEwLjgtOS4xLTkuMy0xMi41LTkuNS0zLjItLjItNi45LS4yLTEwLjYtLjItMy43IDAtOS43IDEuNC0xNC44IDYuOS01LjEgNS42LTE5LjQgMTktMTkuNCA0Ni4zIDAgMjcuMyAxOS45IDUzLjcgMjIuNiA1Ny40IDIuOCAzLjcgMzkuMSA1OS43IDk0LjggODMuOCAzNS4yIDE1LjIgNDkgMTYuNSA2Ni42IDEzLjkgMTAuNy0xLjYgMzIuOC0xMy40IDM3LjQtMjYuNCA0LjYtMTMgNC42LTI0LjEgMy4yLTI2LjQtMS4zLTIuNS01LTMuOS0xMC41LTYuNnoiLz48L3N2Zz4=") center/contain no-repeat;flex-shrink:0;}
+body:has(main:is(.ga-i5-page,.pcc-v3)) > a.wa-float > i::before {content:none;}
+
+body:has(main.ga-i5-page)>.footer-bottom{padding-right:184px;box-sizing:border-box;}
+@media(max-width:991.98px){body:has(main.ga-i5-page)>.footer-bottom{padding-right:82px;}}
+
+main.ga-i5-page .ga-i5-historical{max-width:380px;margin:28px 0 0;}main.ga-i5-page .ga-i5-historical img{max-width:100%;height:auto;display:block;}main.ga-i5-page .ga-i5-historical figcaption{font-size:14px;line-height:1.6;margin-top:12px;color:#52677f;}
+
+main.ps.ga-i5-page .ps-advantages>.container{width:calc(100% - var(--i5-left) - var(--i5-right))!important;max-width:1320px!important;margin-left:var(--i5-left)!important;margin-right:var(--i5-right)!important;padding-left:0!important;padding-right:0!important;}main.ps.ga-i5-page .ps-adv-grid>*{min-width:0;}main.ps.ga-i5-page .ps-adv-grid span{overflow-wrap:anywhere;white-space:normal;}
+
+/* Keep rotated document previews and their captions inside the physical lane. */
+main.ps.ga-i5-page .ps-hero-art{width:calc(100% - 24px);max-width:100%;margin-right:24px;}main.ps.ga-i5-page .ps-hero-page{height:auto;min-height:270px;}main.ps.ga-i5-page .ps-hero-page figcaption{white-space:normal;line-height:1.35;min-height:25px;padding:4px 2px;}@media(max-width:575.98px){main.ps.ga-i5-page .ps-hero-art{height:340px;}}
+
+main.ps.ga-i5-page .stage2i5-legacy-anchor{display:block;height:0;scroll-margin-top:100px;}main.ps.ga-i5-page .ps-hero h1 br{display:initial;}
+</style></head>
 <body>
 <header class="ga-zh-header" data-ga-zh-header="1.0"><div class="gzh-row"><a class="gzh-brand" href="https://globalattest.com/zh/"><img src="https://globalattest.com/assets/images/logo-global-attest.png" alt="Global Attest" width="1211" height="198" decoding="async"></a><button type="button" class="gzh-toggle" hidden aria-controls="gzh-panel" aria-expanded="false" aria-label="展开主导航"><span aria-hidden="true">☰</span></button><nav class="gzh-panel navbar-collapse" id="gzh-panel" aria-label="中文主导航"><a class="gzh-top" href="https://globalattest.com/zh/">首页</a><details class="gzh-dropdown" data-gzh-menu="services"><summary class="gzh-summary" aria-controls="gzh-services">服务</summary><div class="gzh-submenu" id="gzh-services"><a class="gzh-item" href="https://globalattest.com/china-police-certificate-zh.html">中国无犯罪证明（PCC）</a><p class="gzh-section-title">PCC 按国家</p><a class="gzh-item" href="https://globalattest.com/china-police-certificate-canada-pr.html">加拿大（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-usa.html">美国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-australia.html">澳大利亚（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-united-kingdom.html">英国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-germany.html">德国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-france.html">法国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-spain.html">西班牙（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-new-zealand.html">新西兰（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-by-country.html">全部国家（英文）</a><a class="gzh-item" href="https://globalattest.com/city-grid.html">按城市查看 PCC</a><p class="gzh-section-title">其他文件服务</p><a class="gzh-item" href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a><p class="gzh-section-title">海牙认证（附加证明书）</p><a class="gzh-item" href="https://globalattest.com/china-hague-apostille-services-zh.html">中国海牙认证服务</a><a class="gzh-item" href="https://globalattest.com/china-degree-apostille-zh.html">中国学历海牙认证</a><p class="gzh-section-title">领事认证</p><a class="gzh-item" href="https://globalattest.com/china-embassy-consular-legalization-zh.html">使馆 / 领事认证</a><a class="gzh-item" href="https://globalattest.com/study-in-china-zh.html">来华留学</a><a class="gzh-item" href="https://globalattest.com/wes-cn.html">WES 学历认证</a></div></details><details class="gzh-dropdown" data-gzh-menu="resources"><summary class="gzh-summary" aria-controls="gzh-resources">资源中心</summary><div class="gzh-submenu" id="gzh-resources"><a class="gzh-item" href="https://globalattest.com/resources-zh.html">全部资源</a><a class="gzh-item" href="https://globalattest.com/china-no-criminal-record-certificate-zh.html">中国无犯罪证明办理指南</a><a class="gzh-item" href="https://globalattest.com/china-police-clearance-certificate-samples-zh.html">中国无犯罪证明样本</a><a class="gzh-item" href="https://globalattest.com/china-temporary-residence-registration-form-samples-zh.html">临时住宿登记表样本</a><a class="gzh-item" href="https://globalattest.com/china-apostille-samples-zh.html">海牙认证样本</a><a class="gzh-item" href="https://globalattest.com/embassy-authentication-samples-zh.html">使馆认证样本</a><a class="gzh-item" href="https://globalattest.com/china-degree-transcript-verification-chsi-resource-center-zh.html">CHSI 学历认证资源</a><a class="gzh-item" href="https://globalattest.com/wes-evaluation-report-samples-zh.html">WES 评估报告样本</a><a class="gzh-item" href="https://globalattest.com/wes-guide-zh.html">WES加拿大ECA指南</a><a class="gzh-item" href="https://globalattest.com/certification-guides-zh.html">认证指南总览</a><a class="gzh-item" href="https://globalattest.com/faq.html">常见问题</a></div></details><details class="gzh-dropdown" data-gzh-menu="blog"><summary class="gzh-summary" aria-controls="gzh-blog">博客</summary><div class="gzh-submenu" id="gzh-blog"><a class="gzh-item" href="https://globalattest.com/blog-zh.html">所有文章</a><hr class="gzh-divider"><p class="gzh-section-title">中国无犯罪证明</p><a class="gzh-item" href="https://globalattest.com/china-police-certificate-guides.html">中国无犯罪证明指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-by-country.html">PCC 按国家（英文）</a><hr class="gzh-divider"><p class="gzh-section-title">文件认证</p><a class="gzh-item" href="https://globalattest.com/china-apostille-guides.html">中国海牙认证指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/china-hague-apostille-services-zh.html">海牙认证服务</a><a class="gzh-item" href="https://globalattest.com/embassy-certification-guide-zh.html">使馆 / 领事认证</a><hr class="gzh-divider"><p class="gzh-section-title">教育与学历</p><a class="gzh-item" href="https://globalattest.com/china-academic-document-guides.html">学历文件指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a><a class="gzh-item" href="https://globalattest.com/wes-cn.html">WES 学历认证</a></div></details><a class="gzh-top" href="https://globalattest.com/cases.html">成功案例</a><a class="gzh-top" href="https://globalattest.com/wfoe-china.html">公司注册（英文）</a><a class="gzh-top" href="https://globalattest.com/about.html">关于我们</a><a class="gzh-top" href="https://globalattest.com/reviews.html">客户评价</a><a class="gzh-contact" href="https://globalattest.com/contact-zh.html">联系我们</a><a class="gzh-whatsapp" href="https://wa.me/8617620130150" target="_blank" rel="noopener noreferrer">WhatsApp</a><div class="gzh-languages"><a class="gzh-lang" lang="zh-Hans" href="https://globalattest.com/china-police-clearance-certificate-samples-zh.html" aria-label="当前中文页面">中文</a><a class="gzh-lang" lang="en" href="https://globalattest.com/china-police-clearance-certificate-samples.html">EN</a></div></nav></div><span data-gzh-built hidden></span></header>
 <section class="ga-cookie-panel" aria-labelledby="ga-cookie-title"><div class="ga-cookie-content"><h2 id="ga-cookie-title" tabindex="-1">您的隐私选择</h2><p>我们使用可选的分析Cookie了解网站使用情况并改善服务。您可以接受或拒绝分析Cookie，这不会影响您正常浏览网站或联系我们。</p><div class="ga-cookie-actions"><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="accepted">接受分析Cookie</button><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="rejected">拒绝非必要Cookie</button></div><p><a href="/privacy-policy.html#analytics-zh">分析Cookie说明</a><button type="button" class="ga-cookie-close">暂不选择／关闭设置</button></p><p class="ga-cookie-status" role="status" aria-live="polite"></p></div></section>
 
-<header class="resource-hero">
-  <div class="container resource-shell">
-    <span class="resource-kicker"><i class="fa-solid fa-folder-open"></i> PCC 样本</span>
-    <h1 class="resource-title">中国无犯罪证明样本</h1>
-    <p class="resource-lead">查看中国无犯罪证明、China PCC、公证书、翻译件、海牙认证和使馆认证相关样本说明。</p>
-  </div>
-</header>
-<main class="resource-content">
-  <div class="container resource-shell resource-structure">
-    <section aria-labelledby="overview-title">
-      <h2 id="overview-title">Overview（资源介绍）</h2>
-      <p class="resource-intro">本资源页说明中国无犯罪记录证明样本可能包含哪些信息、PSB 证明和公证书的区别，以及在海外使用时什么时候需要海牙认证或领事认证。</p>
-      <div class="resource-note">不同城市、不同接收机构的文件格式和要求可能不同。此页面适合作为参考，正式递交前仍建议确认目的国或接收机构的具体要求。</div>
-    <div class="resource-definition"><h3>什么是中国无犯罪记录证明？</h3><p>中国无犯罪记录证明用于说明申请人在特定期间内是否有中国境内犯罪记录。不同城市和不同用途下，可能表现为公安机关证明、无犯罪记录证明或无犯罪公证书。</p></div>
-    </section>
-    <section aria-labelledby="who-needs-title">
-      <h2 id="who-needs-title">Who Needs This?（谁需要）</h2>
-      <div class="resource-grid"><div class="resource-mini-card"><h3>移民、PR 和签证申请人</h3><p>例如加拿大 PR、美国移民、澳洲签证、英国签证、欧洲居留等需要中国无犯罪记录证明的人。</p></div><div class="resource-mini-card"><h3>已经离开中国的外国人</h3><p>曾在中国居住、学习或工作的外国人，离境后仍可能需要补办中国无犯罪记录证明。</p></div><div class="resource-mini-card"><h3>学校、雇主和背景审查机构</h3><p>需要判断申请人提供的中国警察证明、公证书或翻译件是否符合用途。</p></div><div class="resource-mini-card"><h3>需要认证链的人</h3><p>如果文件要在海外使用，可能还需要翻译、海牙认证或使领馆认证。</p></div></div>
-    </section>
-    <section aria-labelledby="sample-title">
-      <h2 id="sample-title">Sample / Template（样本 / 模板）</h2>
-      <p>下方为已遮挡敏感信息的公安机关无犯罪记录证明样本。实际使用时也可能需要公证书、英文翻译、海牙认证页或使领馆认证页。</p>
-      <div class="sample-grid"><figure class="sample-frame sample-frame--compact">
-  <h3>公安机关无犯罪记录证明样本</h3>
-  <img src="assets/images/resources/china-police-clearance-certificate-sample-psb.png" alt="China Police Clearance Certificate Sample" width="1058" height="1486" loading="lazy" decoding="async">
-  <figcaption class="sample-source"><strong>Source: Global Attest.</strong> 样本仅供一般参考，敏感信息已做遮挡处理。</figcaption>
-</figure></div>
-    </section>
-    <section aria-labelledby="use-title">
-      <h2 id="use-title">How to Use It（如何使用）</h2>
-      <ol class="resource-steps"><li>核对姓名、护照号、国籍、查询时间范围、出具日期和公安机关印章。</li><li>确认接收机构要求的是公安证明、公证书、海牙认证文件，还是使领馆认证文件。</li><li>如果文件不是双语版本，根据接收机构要求准备英文翻译或公证翻译。</li><li>不要直接照搬样本格式，最终以出具城市和目的国接收机构要求为准。</li></ol>
-    </section>
-    <section aria-labelledby="mistakes-title">
-      <h2 id="mistakes-title">Common Mistakes（常见错误）</h2>
-      <div class="resource-grid"><div class="resource-mini-card"><h3>把公安证明当成公证书使用</h3><p>部分移民或签证机构要求的是无犯罪公证书，而不是单独的公安机关证明。</p></div><div class="resource-mini-card"><h3>忽略有效期</h3><p>有些文件本身有有效期，接收机构也可能另行规定可接受的签发时间。</p></div><div class="resource-mini-card"><h3>漏做翻译或认证</h3><p>中文证明本身真实有效，但海外使用时仍可能因为缺少翻译、海牙认证或领事认证被退回。</p></div><div class="resource-mini-card"><h3>认为所有城市都一样</h3><p>不同城市对居住记录、材料和文件格式的要求可能不一样。</p></div></div>
-    </section>
-    <section aria-labelledby="countries-title">
-      <h2 id="countries-title">Related Countries（适用国家）</h2>
-      <p>中国无犯罪记录证明常用于以下国家或地区申请，包括但不限于：</p>
-      <div class="country-pills"><span>加拿大</span><span>美国</span><span>澳大利亚</span><span>英国</span><span>德国</span><span>法国</span><span>西班牙</span><span>新西兰</span><span>意大利</span><span>爱尔兰</span><span>新加坡</span><span>阿联酋</span></div>
-    </section>
-    <section aria-labelledby="faq-title">
-      <h2 id="faq-title">FAQ</h2>
-      <div class="resource-faq"><details><summary>China Police Clearance Certificate 和 China PCC 是同一个意思吗？</summary><p>通常是同一类文件的不同叫法，也常被称为 China Police Certificate 或 China No Criminal Record Certificate。</p></details><details><summary>外国人离开中国后还能申请吗？</summary><p>很多情况下可以，但要看原居住城市、住宿登记、护照记录和当地受理规则。</p></details><details><summary>一定需要海牙认证或领事认证吗？</summary><p>不一定，取决于目的国和接收机构。海牙成员国可能要求 Apostille，其他国家可能要求领事认证。</p></details></div>
-    </section>
-    <section aria-labelledby="need-help-title">
-      <h2 id="need-help-title">Need Help?（需要帮助？）</h2>
-      <div class="cta-panel">
-        <h2>需要确认你的无犯罪证明格式吗？</h2>
-        <p>你可以发送目的国、曾居住城市、申请用途和接收机构说明，Global Attest 可以帮你判断需要公安证明、公证书、海牙认证还是领事认证。</p>
-        <a class="btn btn-success rounded-pill px-4 fw-bold" href="china-police-certificate-zh.html">查看无犯罪服务</a><a class="btn btn-outline-light rounded-pill px-4 fw-bold" href="china-police-certificate-by-country.html">查看国家入口</a>
-      </div>
-    </section>
-  </div>
-</main>
+<main class="ps ga-i5-page" id="main-content" tabindex="-1"><section class="ps-hero" aria-labelledby="ps-title"><div class="container ps-hero-grid"><div class="ps-hero-copy"><p class="ps-eyebrow">文件样本</p><h1 id="ps-title">中国无犯罪记录<br class="ps-desktop-break"> 证明样本</h1><p>查看中国无犯罪记录证明（PCC）、英文翻译及相关公证文件示例，了解应核对的关键信息及文件格式可能存在的差异。</p><div class="ps-actions"><a class="ps-button ps-primary" href="china-police-certificate-zh.html">了解无犯罪证明服务 <span aria-hidden="true">→</span></a><a class="ps-button ps-whatsapp" href="https://wa.me/8617620130150" target="_blank" rel="noopener" aria-label="通过WhatsApp咨询（在新标签页打开）"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> 通过WhatsApp咨询</a></div></div><div class="ps-hero-art" aria-label="现有脱敏文件示例"><figure class="ps-hero-page ps-page-0"><img src="assets/pcc-samples-v2/chinese.webp" width="760" height="1142" alt="中文无犯罪证明 · 已脱敏" fetchpriority="high"><figcaption>中文无犯罪证明 · 已脱敏</figcaption></figure><figure class="ps-hero-page ps-page-1"><img src="assets/pcc-samples-v2/translation.webp" width="760" height="1130" alt="英文翻译 · 已脱敏"><figcaption>英文翻译 · 已脱敏</figcaption></figure><figure class="ps-hero-page ps-page-2"><img src="assets/pcc-samples-v2/notarial.webp" width="760" height="1133" alt="公证页 · 已脱敏"><figcaption>公证页 · 已脱敏</figcaption></figure><span class="ps-hero-note">真实参考扫描件 · 个人信息已脱敏</span></div></div></section><section class="ps-advantages" aria-label="关于这些样本"><div class="container ps-adv-grid"><div class="ps-adv-item"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"></path><path d="m8 12 3 3 5-6"></path></svg><div><strong>真实文件样本</strong><span>中文证明、翻译及公证文件。</span></div></div><div class="ps-adv-item"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"></path></svg><div><strong>关键信息解读</strong><span>了解如何阅读中国无犯罪证明。</span></div></div><div class="ps-adv-item"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h7"></path></svg><div><strong>申请指引</strong><span>要求与流程。</span></div></div><div class="ps-adv-item"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H2v7h4v-7ZM20 12h2v7h-4v-7ZM20 19v2h-7"></path></svg><div><strong>专业支持</strong><span>专业协助。</span></div></div></div></section><section class="ps-section" aria-labelledby="samples-title"><div class="container"><span id="sample-title" class="stage2i5-legacy-anchor" aria-hidden="true"></span><h2 id="samples-title">中国无犯罪证明文件样本</h2><p class="ps-section-lead">以下展示中国无犯罪记录证明及相关文件的常见示例。格式及要求可能因出具城市与接收机构而异。</p><div class="ps-card-grid"><article class="ps-card"><a class="ps-card-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-original-sample.webp" target="_blank" rel="noopener" aria-label="查看完整中文无犯罪证明样本（在新标签页打开）"><img src="assets/pcc-samples-v2/chinese.webp" alt="用于加拿大相关用途的脱敏中国无犯罪证明样本" width="760" height="1142" loading="lazy"></a><div class="ps-card-copy"><h3><span class="ps-number">1</span>中国无犯罪证明（中文版）</h3><p>由中国相关公安机关出具的中文无犯罪记录证明示例。</p><a class="ps-image-link" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-original-sample.webp" target="_blank" rel="noopener" aria-label="查看样本（图片）↗（在新标签页打开）">查看样本（图片） <span aria-hidden="true">↗</span></a><small>来源：Global Attest · 脱敏参考资料</small></div></article><article class="ps-card"><a class="ps-card-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-english-translation-sample.webp" target="_blank" rel="noopener" aria-label="查看完整英文翻译（在新标签页打开）"><img src="assets/pcc-samples-v2/translation.webp" alt="用于加拿大相关用途的中国无犯罪证明脱敏英文翻译" width="760" height="1130" loading="lazy"></a><div class="ps-card-copy"><h3><span class="ps-number">2</span>英文翻译</h3><p>中国无犯罪记录证明英文翻译示例。</p><a class="ps-image-link" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-english-translation-sample.webp" target="_blank" rel="noopener" aria-label="查看样本（图片）↗（在新标签页打开）">查看样本（图片） <span aria-hidden="true">↗</span></a><small>来源：Global Attest · 脱敏参考资料</small></div></article><article class="ps-card"><a class="ps-card-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-notarial-chinese-sample.webp" target="_blank" rel="noopener" aria-label="查看完整公证文件样本（如有要求，在新标签页打开）"><img src="assets/pcc-samples-v2/notarial.webp" alt="加拿大相关中国无犯罪证明个案中的脱敏中文公证书" width="760" height="1133" loading="lazy"></a><div class="ps-card-copy"><h3><span class="ps-number">3</span>公证文件（如有要求）</h3><p>加拿大相关个案文件组中的公证页示例。部分接收机构可能要求公证。</p><a class="ps-image-link" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-notarial-chinese-sample.webp" target="_blank" rel="noopener" aria-label="查看样本（图片）↗（在新标签页打开）">查看样本（图片） <span aria-hidden="true">↗</span></a><small>来源：Global Attest · 脱敏参考资料</small></div></article></div><p class="ps-note">这三个示例来自同一加拿大相关个案，展示不同文件类型，并非通用提交清单。现有资源为图片，未提供PDF下载。</p><figure id="stage-2i5-preserved-sample" class="ga-i5-historical"><a href="assets/images/resources/china-police-clearance-certificate-sample-psb.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/resources/china-police-clearance-certificate-sample-psb.png" alt="另一份历史中国无犯罪证明脱敏样本"></a><figcaption>原中文资源页保留的另一份历史公安机关无犯罪证明样本。个人字段已脱敏。该个别文件的格式及印载有效期，不代表全国通用规则或接收机构的可接受时限。样本仅供参考，实际文件以出具机关提供的内容为准。</figcaption></figure></div></section><section class="ps-reading ps-section" aria-labelledby="read-title"><div class="container"><span id="use-title" class="stage2i5-legacy-anchor" aria-hidden="true"></span><span id="mistakes-title" class="stage2i5-legacy-anchor" aria-hidden="true"></span><h2 id="read-title">如何阅读中国无犯罪证明</h2><p class="ps-section-lead">中国无犯罪记录证明由相关公安机关出具，记录证明所覆盖时段或范围内的犯罪记录查询结果。</p><div class="ps-read-grid"><figure class="ps-reading-figure"><div class="ps-reading-image"><img src="assets/pcc-samples-v2/reading-detail.webp" width="860" height="420" alt="真实脱敏中文无犯罪证明的局部，展示姓名、护照号码、查询时段及结果；数字标记对应原有字段" loading="lazy"><span class="ps-marker ps-marker-1" aria-hidden="true">1</span><span class="ps-marker ps-marker-2" aria-hidden="true">2</span><span class="ps-marker ps-marker-3" aria-hidden="true">3</span><span class="ps-marker ps-marker-4" aria-hidden="true">4</span></div><figcaption>现有加拿大相关个案中文无犯罪证明的局部。数字指示实际字段，个人信息仍保持脱敏。 <a href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-original-sample.webp" target="_blank" rel="noopener" aria-label="查看完整样本 ↗（在新标签页打开）">查看完整样本 ↗</a></figcaption></figure><ol class="ps-fields"><li><span class="ps-number">1</span><div><h3>姓名</h3><p>证明上记录的申请人姓名。</p></div></li><li><span class="ps-number">2</span><div><h3>身份证件／护照号码</h3><p>适用时，证明上列出的身份证件号码。</p></div></li><li><span class="ps-number">3</span><div><h3>查询时段</h3><p>如有载明，指证明所覆盖的时间范围。</p></div></li><li><span class="ps-number">4</span><div><h3>查询结果</h3><p>出具机关载明的犯罪记录查询结果。</p></div></li></ol><aside class="ps-takeaways"><h3>要点</h3><ul><li>中国无犯罪证明由相关公安机关出具。</li><li>记录犯罪记录查询结果。</li><li>格式及所列信息可能因城市而异。</li><li>翻译或公证要求取决于接收机构。</li><li>适用时，应核对姓名、身份信息及覆盖时段。</li></ul></aside></div><p class="ps-note">本样本载明了查询时段，其他文件可能采用不同表述或不列出部分字段。该个别样本上印有的任何有效期文字，不应被视为适用于所有城市或接收机构的规则。</p></div></section><section class="ps-section ps-library" aria-labelledby="library-title"><div class="container"><span id="countries-title" class="stage2i5-legacy-anchor" aria-hidden="true"></span><h2 id="library-title">按文件使用国家查看PCC样本</h2><p class="ps-section-lead">下方共展示20页脱敏样本。国家分组表示个别个案的使用目的地，不代表官方认可或强制文件格式。选择分组可查看完整文件组。</p><details class="ps-country" id="canada-samples"><summary>加拿大相关中国无犯罪证明样本<span>6页</span></summary><div class="ps-country-content"><section aria-labelledby="canada-title" class="country-sample-section">
+<h3 id="canada-title">加拿大相关中国无犯罪证明样本</h3>
+<p class="country-sample-intro">加拿大相关个案的脱敏示例，展示中国无犯罪证明原件及随附公证文件组。</p>
+<div class="country-document-group">
+<h4>中国无犯罪证明原件</h4>
+<p class="country-document-group-note">这是该加拿大相关个案使用的中国无犯罪证明原件。</p>
+<div class="original-sample-grid">
+<figure class="document-sample-card">
+<a aria-label="查看完整加拿大相关个案无犯罪证明原件样本（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-original-sample.webp" rel="noopener" target="_blank">
+<img alt="用于加拿大相关用途的脱敏中国无犯罪证明样本" decoding="async" height="1584" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-canada-original-sample.webp" width="1054">
+</a>
+<figcaption><strong>中国无犯罪证明原件</strong><span>加拿大相关个案中的脱敏原始文件。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="country-document-group">
+<h4>最终公证文件组</h4>
+<p class="country-document-group-note">以下各页属于为同一加拿大相关个案准备的公证文件组。</p>
+<div class="document-sample-grid document-sample-grid--five">
+<figure class="document-sample-card">
+<h4>第1页 — 公证书封面</h4>
+<a aria-label="查看完整加拿大相关个案公证书封面（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-notarial-cover-sample.webp" rel="noopener" target="_blank">
+<img alt="加拿大相关中国无犯罪证明个案中的脱敏公证书封面" decoding="async" height="1475" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-canada-notarial-cover-sample.webp" width="993">
+</a>
+<figcaption><span>随附公证文件组中的脱敏封面。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第2页 — 无犯罪证明原件副本</h4>
+<a aria-label="查看完整加拿大相关个案无犯罪证明副本（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-original-copy-sample.webp" rel="noopener" target="_blank">
+<img alt="加拿大相关公证文件组中的脱敏中国无犯罪证明副本" decoding="async" height="1584" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-canada-original-copy-sample.webp" width="1054">
+</a>
+<figcaption><span>公证文件组内的脱敏副本。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第3页 — 中文公证书</h4>
+<a aria-label="查看完整加拿大相关个案中文公证书（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-notarial-chinese-sample.webp" rel="noopener" target="_blank">
+<img alt="加拿大相关中国无犯罪证明个案中的脱敏中文公证书" decoding="async" height="1568" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-canada-notarial-chinese-sample.webp" width="1052">
+</a>
+<figcaption><span>随无犯罪证明附带的脱敏中文公证页。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第4页 — 英文翻译</h4>
+<a aria-label="查看完整加拿大相关个案英文翻译（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-english-translation-sample.webp" rel="noopener" target="_blank">
+<img alt="用于加拿大相关用途的中国无犯罪证明脱敏英文翻译" decoding="async" height="1570" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-canada-english-translation-sample.webp" width="1056">
+</a>
+<figcaption><span>加拿大相关文件组中的脱敏英文翻译。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第5页 — 英文公证书</h4>
+<a aria-label="查看完整加拿大相关个案英文公证书（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-canada-notarial-english-sample.webp" rel="noopener" target="_blank">
+<img alt="加拿大相关中国无犯罪证明个案中的脱敏英文公证书" decoding="async" height="1576" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-canada-notarial-english-sample.webp" width="1056">
+</a>
+<figcaption><span>随翻译文件附带的脱敏英文公证页。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+</div>
+</div>
+<a class="country-guidance-link" href="china-police-certificate-canada-pr.html" aria-label="查看加拿大用途中国无犯罪证明指南 →（英文）">查看加拿大用途中国无犯罪证明指南 →（英文）</a>
+</section></div></details><details class="ps-country" id="usa-samples"><summary>美国相关中国无犯罪证明样本<span>6页</span></summary><div class="ps-country-content"><section aria-labelledby="usa-title" class="country-sample-section">
+<h3 id="usa-title">美国相关中国无犯罪证明样本</h3>
+<p class="country-sample-intro">美国相关个案的脱敏示例，展示中国无犯罪证明原件及随附公证文件组。</p>
+<div class="country-document-group">
+<h4>中国无犯罪证明原件</h4>
+<p class="country-document-group-note">这是该美国相关个案使用的中国无犯罪证明原件。</p>
+<div class="original-sample-grid">
+<figure class="document-sample-card">
+<a aria-label="查看完整美国相关个案无犯罪证明原件样本（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-usa-original-sample.webp" rel="noopener" target="_blank">
+<img alt="用于美国相关用途的脱敏中国无犯罪证明样本" decoding="async" height="1270" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-usa-original-sample.webp" width="850">
+</a>
+<figcaption><strong>中国无犯罪证明原件</strong><span>美国相关个案中的脱敏原始文件。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="country-document-group">
+<h4>最终公证文件组</h4>
+<p class="country-document-group-note">以下各页属于为同一美国相关个案准备的公证文件组。</p>
+<div class="document-sample-grid document-sample-grid--five">
+<figure class="document-sample-card">
+<h4>第1页 — 公证书封面</h4>
+<a aria-label="查看完整美国相关个案公证书封面（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-usa-notarial-cover-sample.webp" rel="noopener" target="_blank">
+<img alt="美国相关中国无犯罪证明个案中的脱敏公证书封面" decoding="async" height="1264" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-usa-notarial-cover-sample.webp" width="844">
+</a>
+<figcaption><span>随附美国相关公证文件组中的脱敏封面。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第2页 — 中文公证书</h4>
+<a aria-label="查看完整美国相关个案中文公证书（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-usa-notarial-chinese-sample.webp" rel="noopener" target="_blank">
+<img alt="美国相关中国无犯罪证明个案中的脱敏中文公证书" decoding="async" height="1274" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-usa-notarial-chinese-sample.webp" width="850">
+</a>
+<figcaption><span>美国相关文件组中的脱敏中文公证页。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第3页 — 公证书英文翻译</h4>
+<a aria-label="查看完整美国相关个案英文翻译（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-usa-english-translation-sample.webp" rel="noopener" target="_blank">
+<img alt="美国相关中国无犯罪证明个案中的脱敏公证书英文翻译" decoding="async" height="1274" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-usa-english-translation-sample.webp" width="850">
+</a>
+<figcaption><span>美国相关个案的脱敏英文公证翻译页。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第4页 — 中文译文相符公证书</h4>
+<a aria-label="查看完整美国相关个案中文译文相符公证书（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-usa-translation-conformity-chinese-sample.webp" rel="noopener" target="_blank">
+<img alt="美国相关无犯罪证明个案中的脱敏中文译文相符公证书" decoding="async" height="1270" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-usa-translation-conformity-chinese-sample.webp" width="854">
+</a>
+<figcaption><span>说明译文相符的脱敏中文公证页。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第5页 — 译文相符公证书</h4>
+<a aria-label="查看完整美国相关个案英文译文相符公证书（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-usa-translation-conformity-sample.webp" rel="noopener" target="_blank">
+<img alt="美国相关无犯罪证明个案中的脱敏英文译文相符公证书" decoding="async" height="1266" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-usa-translation-conformity-sample.webp" width="846">
+</a>
+<figcaption><span>确认译文相符的脱敏英文公证页。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+</div>
+</div>
+<a class="country-guidance-link" href="china-police-certificate-usa.html" aria-label="查看美国用途中国无犯罪证明指南 →（英文）">查看美国用途中国无犯罪证明指南 →（英文）</a>
+</section></div></details><details class="ps-country" id="australia-samples"><summary>澳大利亚相关中国无犯罪证明样本<span>4页</span></summary><div class="ps-country-content"><section aria-labelledby="australia-title" class="country-sample-section">
+<h3 id="australia-title">澳大利亚相关中国无犯罪证明样本</h3>
+<p class="country-sample-intro">澳大利亚相关个案的脱敏示例，展示中国无犯罪证明原件及随附公证文件组。</p>
+<div class="country-document-group">
+<h4>中国无犯罪证明原件</h4>
+<p class="country-document-group-note">这是该澳大利亚相关个案使用的中国无犯罪证明原件。</p>
+<div class="original-sample-grid">
+<figure class="document-sample-card">
+<a aria-label="查看完整澳大利亚相关个案无犯罪证明原件样本（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-australia-original-sample.webp" rel="noopener" target="_blank">
+<img alt="用于澳大利亚相关用途的脱敏中国无犯罪证明样本" decoding="async" height="1605" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-australia-original-sample.webp" width="1070">
+</a>
+<figcaption><strong>中国无犯罪证明原件</strong><span>澳大利亚相关个案中的脱敏原始文件。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="country-document-group">
+<h4>最终公证文件组</h4>
+<p class="country-document-group-note">以下各页属于为同一澳大利亚相关个案准备的公证文件组。</p>
+<div class="document-sample-grid document-sample-grid--three">
+<figure class="document-sample-card">
+<h4>第1页 — 公证书封面</h4>
+<a aria-label="查看完整澳大利亚相关个案公证书封面（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-australia-notarial-cover-sample.webp" rel="noopener" target="_blank">
+<img alt="澳大利亚相关中国无犯罪证明个案中的脱敏公证书封面" decoding="async" height="1272" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-australia-notarial-cover-sample.webp" width="846">
+</a>
+<figcaption><span>随附澳大利亚相关公证文件组中的脱敏封面。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第2页 — 中文公证书</h4>
+<a aria-label="查看完整澳大利亚相关个案中文公证书（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-australia-notarial-chinese-sample.webp" rel="noopener" target="_blank">
+<img alt="澳大利亚相关中国无犯罪证明个案中的脱敏中文公证书" decoding="async" height="1270" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-australia-notarial-chinese-sample.webp" width="844">
+</a>
+<figcaption><span>澳大利亚相关文件组中的脱敏中文公证页。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第3页 — 公证书英文翻译</h4>
+<a aria-label="查看完整澳大利亚相关个案英文翻译（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-australia-english-translation-sample.webp" rel="noopener" target="_blank">
+<img alt="澳大利亚相关中国无犯罪证明个案中的脱敏公证书英文翻译" decoding="async" height="1270" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-australia-english-translation-sample.webp" width="848">
+</a>
+<figcaption><span>本个案公证书的脱敏英文翻译。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+</div>
+</div>
+<a class="country-guidance-link" href="china-police-certificate-australia.html" aria-label="查看澳大利亚用途中国无犯罪证明指南 →（英文）">查看澳大利亚用途中国无犯罪证明指南 →（英文）</a>
+</section></div></details><details class="ps-country" id="new-zealand-samples"><summary>新西兰相关中国无犯罪证明样本<span>4页</span></summary><div class="ps-country-content"><section aria-labelledby="new-zealand-title" class="country-sample-section">
+<h3 id="new-zealand-title">新西兰相关中国无犯罪证明样本</h3>
+<p class="country-sample-intro">新西兰相关个案的脱敏示例，展示中国无犯罪证明原件及为境外使用准备的相关文件。</p>
+<div class="country-document-group">
+<h4>中国无犯罪证明原件</h4>
+<p class="country-document-group-note">这是该新西兰相关个案使用的中国无犯罪证明原件。</p>
+<div class="original-sample-grid">
+<figure class="document-sample-card">
+<a aria-label="查看完整新西兰相关个案无犯罪证明原件样本（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-new-zealand-original-sample.webp" rel="noopener" target="_blank">
+<img alt="用于新西兰相关用途的脱敏中国无犯罪证明样本" decoding="async" height="1577" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-new-zealand-original-sample.webp" width="1120">
+</a>
+<figcaption><strong>中国无犯罪证明原件</strong><span>新西兰相关个案中的脱敏原始文件。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="country-document-group">
+<h4>最终公证文件组</h4>
+<p class="country-document-group-note">以下各页属于为同一新西兰相关个案准备的公证文件组。</p>
+<div class="document-sample-grid document-sample-grid--three">
+<figure class="document-sample-card">
+<h4>第1页 — 公证书封面</h4>
+<a aria-label="查看完整新西兰相关个案公证书封面（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-new-zealand-notarial-cover-sample.webp" rel="noopener" target="_blank">
+<img alt="新西兰相关中国无犯罪证明个案中的脱敏公证书封面" decoding="async" height="1270" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-new-zealand-notarial-cover-sample.webp" width="840">
+</a>
+<figcaption><span>随附新西兰相关公证文件组中的脱敏封面。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第2页 — 中文公证书</h4>
+<a aria-label="查看完整新西兰相关个案中文公证书（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-new-zealand-notarial-chinese-sample.webp" rel="noopener" target="_blank">
+<img alt="新西兰相关中国无犯罪证明个案中的脱敏中文公证书" decoding="async" height="1268" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-new-zealand-notarial-chinese-sample.webp" width="842">
+</a>
+<figcaption><span>新西兰相关文件组中的脱敏中文公证页。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+<figure class="document-sample-card">
+<h4>第3页 — 公证书英文翻译</h4>
+<a aria-label="查看完整新西兰相关个案英文翻译（在新标签页打开）" class="document-sample-image" href="assets/pcc-samples-v2/redacted/china-police-certificate-new-zealand-english-translation-sample.webp" rel="noopener" target="_blank">
+<img alt="新西兰相关中国无犯罪证明个案中的脱敏公证书英文翻译" decoding="async" height="1270" loading="lazy" src="assets/pcc-samples-v2/redacted/china-police-certificate-new-zealand-english-translation-sample.webp" width="850">
+</a>
+<figcaption><span>本个案公证书的脱敏英文翻译。</span><span class="document-source">来源：Global Attest</span></figcaption>
+</figure>
+</div>
+</div>
+<a class="country-guidance-link" href="china-police-certificate-new-zealand.html" aria-label="查看新西兰用途中国无犯罪证明指南 →（英文）">查看新西兰用途中国无犯罪证明指南 →（英文）</a>
+</section></div></details><div class="ps-context"><section aria-labelledby="overview-title">
+<span id="who-needs-title" class="stage2i5-legacy-anchor" aria-hidden="true"></span><h2 id="overview-title">概览</h2>
+<p class="resource-intro">本资源展示中国无犯罪记录证明脱敏示例及为境外用途准备的相关公证文件组。</p>
+<p>具体文件格式与公证路径可能因出具机关、使用国家、公证机构及接收组织而异。</p>
+<div class="resource-note">样本文件仅供参考，姓名、护照或身份证件号码及二维码均已脱敏。</div>
+</section><h3>从中国无犯罪证明到境外提交</h3><ol class="ps-route"><li><strong>中国无犯罪证明原件</strong><span>由公安机关出具，作为基础记录的文件。</span></li><li><strong>公证书／翻译</strong><span>在有要求时，可能需要准备公证或翻译文件组。</span></li><li><strong>海牙认证或使领馆认证</strong><span>部分目的地或用途可能要求进一步认证。</span></li></ol><p>具体文件链条取决于使用国家、用途及接收机构的指示。</p><section aria-labelledby="privacy-title">
+<div class="privacy-notice">
+<h2 id="privacy-title">隐私说明</h2>
+<p>此处全部样本采用独立且进一步脱敏的副本。姓名、出生日期、身份信息、签名及文件识别信息已直接在图像像素中遮盖；姓名、护照或身份证件号码、二维码已移除或遮挡。样本仅供参考，不代表每个个案均必须采用同一种格式。</p>
+</div>
+</section></div></div></section><section class="ps-section ps-faq-section"><div class="container ps-faq-grid"><div><h2 id="faq-title">常见问题（FAQ）</h2><div class="ps-faq"><details><summary>离开中国后还能申请中国无犯罪证明吗？</summary><p>可能可以通过授权代理人或当地出具机关接受的其他程序申请。申请资格、授权材料及可行路径取决于中国城市和本人记录，不能保证每个个案都能远程办理。</p></details><details><summary>需要英文翻译及公证吗？</summary><p>应先核对接收机构的指示。它可能按用途和目的地要求翻译、公证文件组或进一步认证。这些是独立环节，并非每份申请都自动需要。</p></details><details><summary>各城市的无犯罪证明格式都相同吗？</summary><p>不相同。文字、版式、字段及覆盖时段或范围，可能因出具机关和日期而异。本页示例展示个别个案，不是全国强制模板。</p></details><details><summary>没有住宿登记记录怎么办？</summary><p>记录缺失本身不能直接确定是否能取得证明。当地机关需要评估资格及可用于核实居住经历的证据。请询问是否接受其他支持记录；证据不完整可能影响可行路径或可查询时段。</p></details></div></div><aside class="ps-consult" aria-labelledby="consult-title"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h7"></path></svg><span id="need-help-title" class="stage2i5-legacy-anchor" aria-hidden="true"></span><h2 id="consult-title">需要中国无犯罪证明？</h2><p>我们可协助梳理现有材料，并探讨中国无犯罪证明申请流程，包括适用时的翻译、公证及认证。</p><div class="ps-actions"><a class="ps-button ps-primary" href="contact-zh.html">联系我们 <span aria-hidden="true">→</span></a><a class="ps-button ps-whatsapp" href="https://wa.me/8617620130150" target="_blank" rel="noopener" aria-label="WhatsApp（在新标签页打开）"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></div><details class="ps-case-info"><summary>咨询时建议提供的信息</summary><p>请告知当前所在国家、中国居住城市及大致时段、文件使用地、接收机构和截止日期，并概述可提供或缺失的护照及居住记录。已有证明时，请说明出具日期及覆盖时段。Global Attest可评估中国端可能的申请路径，出具及接收仍由相关机关决定。</p></details></aside></div></section><nav class="ps-related container" aria-label="相关资源"><a href="resources-zh.html">全部资源 →</a><a href="china-temporary-residence-registration-form-samples-zh.html">住宿登记表 →</a><a href="china-apostille-samples-zh.html">海牙认证样本 →</a><a href="city-grid.html">城市指南 →</a><a href="blog-china-police-certificate-after-leaving-china-zh.html">离境后申请无犯罪证明 →</a></nav></main>
+
 <footer aria-label="Global Attest 页脚" class="ga-footer" data-ga-footer="2H4">
 <div class="ga-footer-shell">
 <div class="ga-footer-top">
@@ -358,5 +539,9 @@ footer.ga-footer[data-ga-footer="2H4"] .ga-footer-review-row { flex-wrap: wrap; 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/main.js"></script>
 <a class="wa-float" href="https://wa.me/8617620130150" rel="noopener" target="_blank"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+<script id="stage-2i5-sample-anchors">/* Native details remain fully usable without JavaScript. Stable anchors open their country group. */
+(function(){'use strict';var root=document.querySelector('main.ps');if(!root)return;function openHash(){var id=location.hash.slice(1);var group=id&&document.getElementById(id);if(group&&group.matches('.ps-country'))group.open=true;}openHash();addEventListener('hashchange',openHash);root.addEventListener('toggle',function(){document.dispatchEvent(new Event('samples:layout-changed'));},true);})();
+
+</script>
 </body>
 </html>
