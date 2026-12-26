@@ -1119,7 +1119,44 @@ html[lang="zh-CN"] strong{
 @media (max-width: 768px) { .ga-home > footer.ga-footer { padding-inline-end: 82px !important; } }
 @media (max-width: 575px) { .ga-home > footer.ga-footer .ga-footer-review-row { flex-wrap: wrap; } }
 </style>
-</head>
+<style id="homepage-team-visual-01">
+html[lang^="en"] .ga-home-team-preview[data-ga-team-visual="01"]{padding-inline-end:164px!important;}
+.ga-home-team-preview[data-ga-team-visual="01"]{background:#fff;}
+.ga-home-team-preview[data-ga-team-visual="01"]>.container.premium-shell{width:95%;max-width:1216px;padding-inline:0;margin-inline:auto;box-sizing:border-box;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:0;position:relative;isolation:isolate;background:#fff;border:0;border-radius:0;box-shadow:none;padding:0;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-grid::before,.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-grid::after{content:"";grid-column:1/-1;grid-row:1;align-self:stretch;background:#d5e7f3;border-radius:14px;z-index:-1;pointer-events:none;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-grid::after{display:none;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card{display:contents;--htv-photo-row:1;--htv-label-row:2;background:transparent;border:0;box-shadow:none;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(1){--htv-col:1;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(2){--htv-col:2;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(3){--htv-col:3;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(4){--htv-col:4;}
+.ga-home-team-preview[data-ga-team-visual="01"] .htv-portrait{display:block;grid-column:var(--htv-col);grid-row:var(--htv-photo-row);width:100%;aspect-ratio:4/4.7;overflow:clip;position:relative;min-width:0;min-height:0;align-self:stretch;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:first-of-type .htv-portrait{border-radius:14px 0 0 14px;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:last-of-type .htv-portrait{border-radius:0 14px 14px 0;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card .htv-portrait img{position:absolute;top:3.4%;left:50%;transform:translateX(-50%);display:block;width:110%;max-width:none;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center top;border:0;border-radius:0;margin:0;padding:0;background:transparent;box-shadow:none;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:first-of-type .htv-portrait img{width:94%;top:5.5%;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(2) .htv-portrait img{width:108%;top:4.5%;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details{grid-column:var(--htv-col);grid-row:var(--htv-label-row);min-width:0;margin:0;padding:20px 8px 0;background:#fff;text-align:center;border:0;box-shadow:none;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details h3{margin:0 0 7px;font-size:clamp(16px,1.3vw,19px);line-height:1.35;font-weight:650;letter-spacing:.015em;color:#102d4a;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details p{margin:0 auto;max-width:25ch;min-height:2.8em;font-size:14px;line-height:1.55;color:#476378;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-actions{margin-top:22px;}
+@media(max-width:991.98px){.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details{padding:16px 5px 0;}.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details p{font-size:12px;}.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details h3{font-size:15px;}}
+@media(max-width:768px){html[lang^="en"] .ga-home-team-preview[data-ga-team-visual="01"]{padding-inline-end:82px!important;}}
+@media(max-width:575.98px){.ga-home-team-preview[data-ga-team-visual="01"]>.container.premium-shell{width:calc(100% - 32px);}}
+@media(max-width:767.98px){.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-grid::after{display:block;grid-row:3;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(3){--htv-col:1;--htv-photo-row:3;--htv-label-row:4;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(4){--htv-col:2;--htv-photo-row:3;--htv-label-row:4;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(odd) .htv-portrait{border-radius:14px 0 0 14px;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(even) .htv-portrait{border-radius:0 14px 14px 0;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details{padding:14px 4px 24px;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-card:nth-of-type(n+3) .ga-home-team-details{padding-bottom:0;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details h3{font-size:15px;line-height:1.35;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-details p{font-size:12px;line-height:1.5;min-height:3em;}
+.ga-home-team-preview[data-ga-team-visual="01"] .ga-home-team-actions{margin-top:20px;}
+}
+</style></head>
 <body class="ga-round1 ga-home">
 <header class="ga-zh-header" data-ga-zh-header="1.0"><div class="gzh-row"><a class="gzh-brand" href="https://globalattest.com/zh/"><img src="https://globalattest.com/assets/images/logo-global-attest.png" alt="Global Attest" width="1211" height="198" decoding="async"></a><button type="button" class="gzh-toggle" hidden aria-controls="gzh-panel" aria-expanded="false" aria-label="展开主导航"><span aria-hidden="true">☰</span></button><nav class="gzh-panel navbar-collapse" id="gzh-panel" aria-label="中文主导航"><a class="gzh-top" href="https://globalattest.com/zh/">首页</a><details class="gzh-dropdown" data-gzh-menu="services"><summary class="gzh-summary" aria-controls="gzh-services">服务</summary><div class="gzh-submenu" id="gzh-services"><a class="gzh-item" href="https://globalattest.com/china-police-certificate-zh.html">中国无犯罪证明（PCC）</a><p class="gzh-section-title">PCC 按国家</p><a class="gzh-item" href="https://globalattest.com/china-police-certificate-canada-pr.html">加拿大（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-usa.html">美国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-australia.html">澳大利亚（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-united-kingdom.html">英国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-germany.html">德国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-france.html">法国（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-spain.html">西班牙（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-new-zealand.html">新西兰（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-by-country.html">全部国家（英文）</a><a class="gzh-item" href="https://globalattest.com/city-grid.html">按城市查看 PCC</a><p class="gzh-section-title">其他文件服务</p><a class="gzh-item" href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a><p class="gzh-section-title">海牙认证（附加证明书）</p><a class="gzh-item" href="https://globalattest.com/china-hague-apostille-services-zh.html">中国海牙认证服务</a><a class="gzh-item" href="https://globalattest.com/china-degree-apostille-zh.html">中国学历海牙认证</a><p class="gzh-section-title">领事认证</p><a class="gzh-item" href="https://globalattest.com/china-embassy-consular-legalization-zh.html">使馆 / 领事认证</a><a class="gzh-item" href="https://globalattest.com/study-in-china-zh.html">来华留学</a><a class="gzh-item" href="https://globalattest.com/wes-cn.html">WES 学历认证</a></div></details><details class="gzh-dropdown" data-gzh-menu="resources"><summary class="gzh-summary" aria-controls="gzh-resources">资源中心</summary><div class="gzh-submenu" id="gzh-resources"><a class="gzh-item" href="https://globalattest.com/resources-zh.html">全部资源</a><a class="gzh-item" href="https://globalattest.com/china-no-criminal-record-certificate-zh.html">中国无犯罪证明办理指南</a><a class="gzh-item" href="https://globalattest.com/china-police-clearance-certificate-samples-zh.html">中国无犯罪证明样本</a><a class="gzh-item" href="https://globalattest.com/china-temporary-residence-registration-form-samples-zh.html">临时住宿登记表样本</a><a class="gzh-item" href="https://globalattest.com/china-apostille-samples-zh.html">海牙认证样本</a><a class="gzh-item" href="https://globalattest.com/embassy-authentication-samples-zh.html">使馆认证样本</a><a class="gzh-item" href="https://globalattest.com/china-degree-transcript-verification-chsi-resource-center-zh.html">CHSI 学历认证资源</a><a class="gzh-item" href="https://globalattest.com/wes-evaluation-report-samples-zh.html">WES 评估报告样本</a><a class="gzh-item" href="https://globalattest.com/wes-guide-zh.html">WES加拿大ECA指南</a><a class="gzh-item" href="https://globalattest.com/certification-guides-zh.html">认证指南总览</a><a class="gzh-item" href="https://globalattest.com/faq.html">常见问题</a></div></details><details class="gzh-dropdown" data-gzh-menu="blog"><summary class="gzh-summary" aria-controls="gzh-blog">博客</summary><div class="gzh-submenu" id="gzh-blog"><a class="gzh-item" href="https://globalattest.com/blog-zh.html">所有文章</a><hr class="gzh-divider"><p class="gzh-section-title">中国无犯罪证明</p><a class="gzh-item" href="https://globalattest.com/china-police-certificate-guides.html">中国无犯罪证明指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/china-police-certificate-by-country.html">PCC 按国家（英文）</a><hr class="gzh-divider"><p class="gzh-section-title">文件认证</p><a class="gzh-item" href="https://globalattest.com/china-apostille-guides.html">中国海牙认证指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/china-hague-apostille-services-zh.html">海牙认证服务</a><a class="gzh-item" href="https://globalattest.com/embassy-certification-guide-zh.html">使馆 / 领事认证</a><hr class="gzh-divider"><p class="gzh-section-title">教育与学历</p><a class="gzh-item" href="https://globalattest.com/china-academic-document-guides.html">学历文件指南汇总（英文）</a><a class="gzh-item" href="https://globalattest.com/degree-verification-zh.html">学历学位认证</a><a class="gzh-item" href="https://globalattest.com/wes-cn.html">WES 学历认证</a></div></details><a class="gzh-top" href="https://globalattest.com/cases.html">成功案例</a><a class="gzh-top" href="https://globalattest.com/wfoe-china.html">公司注册（英文）</a><a class="gzh-top" href="https://globalattest.com/about.html">关于我们</a><a class="gzh-top" href="https://globalattest.com/reviews.html">客户评价</a><a class="gzh-contact" href="https://globalattest.com/contact-zh.html">联系我们</a><a class="gzh-whatsapp" href="https://wa.me/8617620130150" target="_blank" rel="noopener noreferrer">WhatsApp</a><div class="gzh-languages"><a class="gzh-lang" lang="zh-Hans" href="https://globalattest.com/zh/" aria-label="当前中文页面">中文</a><a class="gzh-lang" lang="en" href="https://globalattest.com/">EN</a></div></nav></div><span data-gzh-built hidden></span></header>
 <section class="ga-cookie-panel" aria-labelledby="ga-cookie-title"><div class="ga-cookie-content"><h2 id="ga-cookie-title" tabindex="-1">您的隐私选择</h2><p>我们使用可选的分析Cookie了解网站使用情况并改善服务。您可以接受或拒绝分析Cookie，这不会影响您正常浏览网站或联系我们。</p><div class="ga-cookie-actions"><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="accepted">接受分析Cookie</button><button class="ga-cookie-choice" type="button" data-ga-cookie-choice="rejected">拒绝非必要Cookie</button></div><p><a href="/privacy-policy.html#analytics-zh">分析Cookie说明</a><button type="button" class="ga-cookie-close">暂不选择／关闭设置</button></p><p class="ga-cookie-status" role="status" aria-live="polite"></p></div></section>
@@ -1348,26 +1385,26 @@ WES 学历评估支持
 </div>
 </div>
 </section>
-<section aria-labelledby="ga-home-team-title" class="ga-home-team-preview py-5 py-lg-6">
+<section aria-labelledby="ga-home-team-title" class="ga-home-team-preview py-5 py-lg-6" data-ga-team-visual="01">
 <div class="container premium-shell">
 <h2 class="premium-title display-6 mb-3" id="ga-home-team-title">认识为您协调个案的团队</h2>
 <p class="premium-lead ga-home-team-intro">我们的文件支持团队会评估您的需求，协调中国境内办理流程，并在交付前核对完成的文件。</p>
 <div class="ga-home-team-grid">
 <article class="ga-home-team-card">
-<img alt="David CHEN" decoding="async" height="1080" loading="lazy" src="/assets/images/founder-david-chen.webp" width="720"/>
-<div class="ga-home-team-details"><h3>David CHEN</h3><p>创始人兼首席执行官</p></div>
+<div class="htv-portrait"><img alt="David CHEN" decoding="async" height="1000" loading="lazy" src="/assets/images/home/team/team-david-chen-cutout.webp" width="800">
+</div><div class="ga-home-team-details"><h3>David CHEN</h3><p>创始人兼首席执行官</p></div>
 </article>
 <article class="ga-home-team-card">
-<img alt="Grace CHANG" decoding="async" height="900" loading="lazy" src="/assets/images/team-grace-chang.jpg" width="600"/>
-<div class="ga-home-team-details"><h3>Grace CHANG</h3><p>移民文件服务</p></div>
+<div class="htv-portrait"><img alt="Grace CHANG" decoding="async" height="1000" loading="lazy" src="/assets/images/home/team/team-grace-chang-cutout.webp" width="800">
+</div><div class="ga-home-team-details"><h3>Grace CHANG</h3><p>移民文件服务</p></div>
 </article>
 <article class="ga-home-team-card">
-<img alt="Alina XIAO" decoding="async" height="900" loading="lazy" src="/assets/images/team-alina-xiao.jpg" width="600"/>
-<div class="ga-home-team-details"><h3>Alina XIAO</h3><p>中国公司注册</p></div>
+<div class="htv-portrait"><img alt="Alina XIAO" decoding="async" height="1000" loading="lazy" src="/assets/images/home/team/team-alina-xiao-cutout.webp" width="800">
+</div><div class="ga-home-team-details"><h3>Alina XIAO</h3><p>中国公司注册</p></div>
 </article>
 <article class="ga-home-team-card">
-<img alt="Kris LI" decoding="async" height="900" loading="lazy" src="/assets/images/team-kris-li.jpg" width="600"/>
-<div class="ga-home-team-details"><h3>Kris LI</h3><p>文件质量核对</p></div>
+<div class="htv-portrait"><img alt="Kris LI" decoding="async" height="1000" loading="lazy" src="/assets/images/home/team/team-kris-li-cutout.webp" width="800">
+</div><div class="ga-home-team-details"><h3>Kris LI</h3><p>文件质量核对</p></div>
 </article>
 </div>
 <div class="ga-home-team-actions">
