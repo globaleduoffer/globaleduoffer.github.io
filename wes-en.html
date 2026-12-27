@@ -807,6 +807,15 @@ footer.ga-footer[data-ga-footer="2H4"] .ga-footer-column { min-width: 0; }
 footer.ga-footer[data-ga-footer="2H4"] a { overflow-wrap: anywhere; }
 footer.ga-footer[data-ga-footer="2H4"] .ga-footer-review-row { flex-wrap: wrap; }
 </style>
+<style id="stage-2i11-english-wes-safety">
+/* Stage 2I.11: real body clearance; preserve float, Header, Footer and scripts. */
+main.wes-v2 { --i11-wa-right:184px; --i11-wa-left:max(20px,calc((100vw - 1320px)/2)); }
+main.wes-v2 :is(.wv2-body-shell,.wv2-hero-shell) { width:calc(100% - var(--i11-wa-left) - max(var(--i11-wa-right),calc((100% - 1320px)/2))) !important; max-width:1320px !important; margin-left:var(--i11-wa-left) !important; margin-right:max(var(--i11-wa-right),calc((100% - 1320px)/2)) !important; padding-left:0 !important; padding-right:0 !important; min-width:0; }
+main.wes-v2 .wv2-evaluation-panel { left:auto; right:var(--i11-wa-right); max-width:calc(100vw - var(--i11-wa-left) - var(--i11-wa-right)); }
+main.wes-v2 :is(article,details,.card) { min-width:0; }
+main.wes-v2 :is(p,h1,h2,h3,a,summary,li) { overflow-wrap:anywhere; }
+@media (max-width:991.98px) { main.wes-v2 { --i11-wa-right:82px; --i11-wa-left:18px; } }
+</style>
 </head><body><nav class="navbar navbar-expand-xl ga-home-v2-nav" aria-label="Main navigation" data-ga-nav-safe="2H2">
 <div class="container">
 <a class="navbar-brand d-flex align-items-center" href="/">
