@@ -604,15 +604,29 @@
 <script src="/assets/shared/analytics-legacy-adapter.js"></script>
 
 <link rel="stylesheet" href="assets/round1-fixes/whatsapp-safe-position.css">
-<script defer src="assets/round1-fixes/whatsapp-safe-position.js"></script>
 <link rel="stylesheet" href="/assets/shared/cookie-consent.css"><script defer src="/assets/shared/cookie-consent.js"></script>
 
 <style id="stage-2h4-footer-safety">
-footer.ga-footer[data-ga-footer="2H4"] { position: relative; height: auto !important; min-height: 0; box-sizing: border-box; padding-inline-end: clamp(0px, calc(164px - (100vw - 1440px) / 2), 164px) !important; }
+footer.ga-footer[data-ga-footer="2H4"] { position: relative; height: auto !important; min-height: 0; box-sizing: border-box; padding-inline-end: 184px !important; }
 @media (max-width: 575px) { footer.ga-footer[data-ga-footer="2H4"] { padding-inline-end: 82px !important; } }
 footer.ga-footer[data-ga-footer="2H4"] .ga-footer-column { min-width: 0; }
 footer.ga-footer[data-ga-footer="2H4"] a { overflow-wrap: anywhere; }
 footer.ga-footer[data-ga-footer="2H4"] .ga-footer-review-row { flex-wrap: wrap; }
+</style>
+<style id="pcc-local-physical-safety-final">
+/* English PCC only: preserve the1320px cap and original left-gutter principle. */
+main.pcc-v3{--pcc-safe-left:max(5.5vw,calc((100vw - 1320px)/2));--pcc-safe-right:max(184px,var(--pcc-safe-left));}
+main.pcc-v3 .p3-shell{width:calc(100% - var(--pcc-safe-left) - var(--pcc-safe-right))!important;max-width:1320px!important;margin-left:var(--pcc-safe-left)!important;margin-right:var(--pcc-safe-right)!important;padding-left:0!important;padding-right:0!important;}
+@media(max-width:991.98px){main.pcc-v3{--pcc-safe-left:20px;--pcc-safe-right:100px;}}
+@media(max-width:768px){main.pcc-v3{--pcc-safe-right:82px;}}
+@media(max-width:575.98px){main.pcc-v3{--pcc-safe-left:22px;}}
+@media(max-width:359.98px){main.pcc-v3{--pcc-safe-left:18px;}}
+/* Preserve the legacy managed control appearance; no vertical-slot or suppression logic. */
+@media(max-width:768px){
+html:is([lang="en"],[lang="zh-CN"][data-service-template="pcc-en"]) body:has(>main.pcc-v3)>a.wa-float{
+width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center;right:calc(8px + env(safe-area-inset-right,0px));bottom:18px;transition:none;box-shadow:0 2px 8px rgba(0,0,0,.14);}
+html:is([lang="en"],[lang="zh-CN"][data-service-template="pcc-en"]) body:has(>main.pcc-v3)>a.wa-float>span{display:none;}
+}
 </style>
 </head>
 <body>
@@ -791,7 +805,7 @@ Global Attest checks these details before starting your application, so you unde
             Where the local authority permits authorized handling, our China-side team can coordinate submission to the relevant Public Security Bureau / Exit-Entry Administration and follow up on the authority's response.
           </p></li><li><strong>Certificate Issued & Details Checked</strong><p>
             If the China Police Certificate is issued, we will first send you a scanned copy for verification of your personal details and the covered residence period. Once the details are confirmed, we can proceed with the required translation, notarization, apostille or consular legalization, as applicable.
-          </p></li><li><strong>International Courier Delivery</strong><p>
+           <a href="certified-document-translation.html">Explore certified document translation services</a></p></li><li><strong>International Courier Delivery</strong><p>
             If the required documents are issued and cleared for delivery, the originals and any completed notarial certificate, apostille or consular legalization can be sent by trackable international courier.
           </p></li></ol></div></div></section><section class="p3-section p3-editorial p3-fees" id="fees-and-timing"><div class="p3-shell container"><div class="p3-editorial-heading"><p class="p3-eyebrow">Transparent planning</p><h2>Service Fee &amp; Processing Time</h2></div><div class="p3-editorial-body" data-nosnippet><p>
         Our China Police Certificate service fee usually starts from <strong>USD 450</strong>.
