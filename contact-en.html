@@ -940,7 +940,7 @@ html[lang="en"] .guide-hero .guide-title {
 <link rel="stylesheet" href="/assets/shared/cookie-consent.css"><script defer src="/assets/shared/cookie-consent.js"></script>
 
 <style id="stage-2h4-footer-safety">
-footer.ga-footer[data-ga-footer="2H4"] { position: relative; height: auto !important; min-height: 0; box-sizing: border-box; padding-inline-end: clamp(0px, calc(164px - (100vw - 1440px) / 2), 164px) !important; }
+footer.ga-footer[data-ga-footer="2H4"] { position: relative; height: auto !important; min-height: 0; box-sizing: border-box; padding-inline-end: 164px !important; }
 @media (max-width: 575px) { footer.ga-footer[data-ga-footer="2H4"] { padding-inline-end: 82px !important; } }
 footer.ga-footer[data-ga-footer="2H4"] .ga-footer-column { min-width: 0; }
 footer.ga-footer[data-ga-footer="2H4"] a { overflow-wrap: anywhere; }
@@ -951,6 +951,19 @@ main.contact-v2 .cv2-hero-shell, main.contact-v2 .container { max-width:none !im
 main.contact-v2 .cv2-columns > *, main.contact-v2 input, main.contact-v2 select, main.contact-v2 textarea { min-width:0; max-width:100%; }
 main.contact-v2 p, main.contact-v2 a, main.contact-v2 address { overflow-wrap:anywhere; }
 @media (max-width:768px) { main.contact-v2 .cv2-hero-shell, main.contact-v2 .container { margin-inline-start:16px !important; margin-inline-end:94px !important; } }
+</style>
+<style id="contact-hero-typography-local">
+/* Keep original flow width for breadcrumb/actions; widen only text boxes. */
+main.contact-v2 > header.cv2-hero > .cv2-hero-shell { flex:0 1 580px; min-width:0; }
+main.contact-v2 > header.cv2-hero .cv2-hero-copy > h1,
+main.contact-v2 > header.cv2-hero .cv2-hero-copy > p:not(.cv2-kicker) {
+ width:min(620px,calc(100vw - max(24px,calc((100vw - 1320px)/2)) - max(196px,calc((100vw - 1320px)/2))));
+ max-width:none;
+}
+@media(max-width:768px) {
+ main.contact-v2 > header.cv2-hero .cv2-hero-copy > h1,
+ main.contact-v2 > header.cv2-hero .cv2-hero-copy > p:not(.cv2-kicker) {width:min(620px,calc(100vw - 110px));}
+}
 </style>
 </head>
 <body class="ga-round1 ga-contact"><nav class="navbar navbar-expand-xl ga-home-v2-nav" aria-label="Main navigation" data-ga-nav-safe="2H2">
